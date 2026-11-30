@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 
@@ -12,99 +12,18 @@ import { styled } from '@mui/material/styles';
 
 import { SecondaryButton } from '@/components/common/Button';
 import { tokens } from '@/theme/theme';
-
-type ProjectCategory =
-    | 'Mobile Apps'
-    | 'Web Applications'
-    | 'SaaS Platforms'
-    | 'UI/UX Design'
-    | 'Other';
+import { approvedProjects } from '@/data/projects';
+import type { Project, ProjectCategory } from '@/data/projects/types';
+import { ScrollTrigger } from '@/lib/gsap';
 
 type FilterValue = 'All Projects' | ProjectCategory;
 
-interface PortfolioProject {
-    id: string;
-    title: string;
-    type: string;
-    description: string;
-    category: ProjectCategory;
-    href: string;
-    image: string;
-}
-
+const INITIAL_VISIBLE_PROJECTS = 6;
+const PROJECTS: Project[] = approvedProjects;
 const FILTERS: FilterValue[] = [
     'All Projects',
-    'Mobile Apps',
-    'Web Applications',
-    'SaaS Platforms',
-    'UI/UX Design',
-    'Other',
+    ...Array.from(new Set(PROJECTS.flatMap((project) => project.categories))),
 ];
-
-const PROJECTS: PortfolioProject[] = [
-    {
-        id: 'fittrack',
-        title: 'FitTrack',
-        type: 'Health & Fitness Mobile App',
-        description:
-            'A feature-rich fitness tracking app with real-time workouts, progress analytics, and personal insights.',
-        category: 'Mobile Apps',
-        href: '#',
-        image: '/images/Portfolio/FitTrack.jpg',
-    },
-    {
-        id: 'findash',
-        title: 'FinDash',
-        type: 'Financial Dashboard Platform',
-        description:
-            'A secure analytics platform that helps businesses visualize financial data and make informed decisions.',
-        category: 'SaaS Platforms',
-        href: '#',
-        image: '/images/Portfolio/FinDash.jpg',
-    },
-    {
-        id: 'cozyliving',
-        title: 'CozyLiving',
-        type: 'E-commerce Web Application',
-        description:
-            'An elegant e-commerce experience built for home decor with a focus on usability and seamless shopping.',
-        category: 'Web Applications',
-        href: '#',
-        image: '/images/Portfolio/CozyLiving.jpg',
-    },
-    {
-        id: 'writemate-ai',
-        title: 'WriteMate AI',
-        type: 'AI SaaS Platform',
-        description:
-            'An AI-powered content generation platform that helps users create, edit, and optimize content.',
-        category: 'SaaS Platforms',
-        href: '#',
-        image: '/images/Portfolio/WriteMate-AI.jpg',
-    },
-    {
-        id: 'quickbite',
-        title: 'QuickBite',
-        type: 'Food Delivery Mobile App',
-        description:
-            'A fast and intuitive food delivery app with real-time tracking, multiple payment options, and simple ordering.',
-        category: 'Mobile Apps',
-        href: '#',
-        image: '/images/Portfolio/QuickBite.jpg',
-    },
-    {
-        id: 'skillbridge',
-        title: 'SkillBridge',
-        type: 'Online Learning Platform',
-        description:
-            'A learning platform offering courses, certificates, and progress tracking for students and professionals.',
-        category: 'Web Applications',
-        href: '#',
-        image: '/images/Portfolio/SkillBridge.jpg',
-    },
-];
-
-const INITIAL_VISIBLE_PROJECTS = 6;
 
 const Section = styled('section')(({ theme }) => ({
     background: '#eff8fc',
@@ -539,7 +458,6 @@ const BottomAction = styled(Box)(({ theme }) => ({
 export default function PortfolioProjects() {
     const [activeFilter, setActiveFilter] =
         useState<FilterValue>('All Projects');
-
     const [showAll, setShowAll] = useState(false);
 
     const filteredProjects = useMemo(() => {
@@ -547,18 +465,22 @@ export default function PortfolioProjects() {
             return PROJECTS;
         }
 
-        return PROJECTS.filter(
-            (project) => project.category === activeFilter,
-        );
+        return PROJECTS.filter((project) => project.categories.includes(activeFilter));
     }, [activeFilter]);
 
     const visibleProjects = showAll
         ? filteredProjects
         : filteredProjects.slice(0, INITIAL_VISIBLE_PROJECTS);
 
+    useEffect(() => {
+        const frame = requestAnimationFrame(() => ScrollTrigger.refresh());
+
+        return () => cancelAnimationFrame(frame);
+    }, [activeFilter, showAll]);
+
     const projectColumns: Array<
         Array<{
-            project: PortfolioProject;
+            project: Project;
             order: number;
         }>
     > = [[], [], []];
@@ -572,11 +494,10 @@ export default function PortfolioProjects() {
 
     function handleFilterChange(filter: FilterValue) {
         setActiveFilter(filter);
-        setShowAll(false);
     }
 
     return (
-        <Section>
+        <Section id="portfolio-projects">
             <Inner>
                 <Filters
                     role="group"
@@ -599,21 +520,20 @@ export default function PortfolioProjects() {
                     })}
                 </Filters>
 
-                <ProjectsGrid>
+                <ProjectsGrid id="portfolio-projects-grid">
                     {projectColumns.map((column, columnIndex) => (
                         <ProjectColumn key={columnIndex}>
                             {column.map(({ project, order }) => (
                                 <Card
-                                    key={project.id}
-                                    href={project.href}
-                                    prefetch={project.href === '#' ? false : undefined}
+                                    key={project.slug}
+                                    href={`/projects/${project.slug}#case-study-top`}
                                     className="portfolio-project-card"
                                     style={{ order }}
                                 >
                                     <ProjectImage>
                                         <Image
-                                            src={project.image}
-                                            alt={`${project.title} project`}
+                                            src={project.featuredImage}
+                                            alt={project.hero.imageAlt ?? project.title}
                                             fill
                                             sizes="(max-width: 639px) 100vw, (max-width: 959px) 50vw, 33vw"
                                             style={{
@@ -640,11 +560,11 @@ export default function PortfolioProjects() {
                                         </CardTitle>
 
                                         <ProjectType>
-                                            {project.type}
+                                            {project.categories.join(' / ')}
                                         </ProjectType>
 
                                         <Description>
-                                            {project.description}
+                                            {project.shortDescription}
                                         </Description>
                                     </Content>
                                 </Card>
@@ -657,6 +577,9 @@ export default function PortfolioProjects() {
                     <SecondaryButton
                         type="button"
                         onClick={() => setShowAll(true)}
+                        aria-expanded={showAll}
+                        aria-controls="portfolio-projects-grid"
+                        disabled={showAll}
                         sx={{
                             minHeight: '54px',
                             padding: '12px 28px',
@@ -664,7 +587,7 @@ export default function PortfolioProjects() {
                             fontSize: '18px',
                         }}
                     >
-                        View All Projects
+                        {showAll ? 'All case studies shown' : 'View all case studies'}
                     </SecondaryButton>
                 </BottomAction>
             </Inner>

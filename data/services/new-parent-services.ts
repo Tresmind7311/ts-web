@@ -21,7 +21,7 @@ export const staffAugmentationService: ServiceData = {
     listing: {
         shortDescription: 'Explore developer and design capacity for your team.',
         showcaseImage: decorativeImage,
-        offerImage: decorativeImage,
+        offerImage: staffParent.hero.image ?? decorativeImage,
         order: 7,
     },
     detail: {
@@ -46,7 +46,7 @@ export const blockchainDevelopmentService: ServiceData = {
     listing: {
         shortDescription: 'Assess blockchain ideas, smart contracts and digital ownership.',
         showcaseImage: decorativeImage,
-        offerImage: decorativeImage,
+        offerImage: blockchainParent.hero.image ?? decorativeImage,
         order: 8,
     },
     detail: {
@@ -71,7 +71,7 @@ export const digitalMarketingService: ServiceData = {
     listing: {
         shortDescription: 'Plan visibility across search, AI answers and social channels.',
         showcaseImage: decorativeImage,
-        offerImage: decorativeImage,
+        offerImage: digitalMarketingParent.hero.image ?? decorativeImage,
         order: 9,
     },
     detail: {

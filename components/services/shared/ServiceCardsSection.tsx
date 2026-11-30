@@ -12,6 +12,7 @@ import ServiceContentCard, {
 } from './ServiceContentCard';
 import { tokens } from '@/theme/theme';
 import Heading from '@/components/common/Heading';
+import { ScrollTrigger } from '@/lib/gsap';
 
 interface ServiceCardsSectionProps {
     id?: string;
@@ -24,6 +25,7 @@ interface ServiceCardsSectionProps {
     columns?: 3 | 4;
     showTextLink?: boolean;
     textLinkLabel?: string;
+    expandLabel?: string;
     backgroundImage?: string;
     marginTop?: string;
 }
@@ -171,6 +173,7 @@ export default function ServiceCardsSection({
     columns = 3,
     showTextLink = false,
     textLinkLabel,
+    expandLabel = 'See more',
     backgroundImage = '/footer-bg.jpg',
     marginTop = '4px',
 }: ServiceCardsSectionProps) {
@@ -213,6 +216,16 @@ export default function ServiceCardsSection({
 
         return () => observer.disconnect();
     }, []);
+
+    useEffect(() => {
+        if (!expanded) {
+            return;
+        }
+
+        const frame = requestAnimationFrame(() => ScrollTrigger.refresh());
+
+        return () => cancelAnimationFrame(frame);
+    }, [expanded]);
 
     return (
         <Section
@@ -257,6 +270,7 @@ export default function ServiceCardsSection({
                 </Header>
 
                 <Grid
+                    id={`${id}-grid`}
                     style={
                         {
                             '--section-columns': columns,
@@ -289,11 +303,14 @@ export default function ServiceCardsSection({
                 {canExpand ? (
                     <ButtonWrap>
                         <SecondaryButton
+                            type="button"
                             textColor="#FFFFFF"
                             borderColor="#FFFFFF"
                             onClick={() => setExpanded(true)}
+                            aria-expanded={expanded}
+                            aria-controls={`${id}-grid`}
                         >
-                            See more
+                            {expandLabel}
                         </SecondaryButton>
                     </ButtonWrap>
                 ) : null}

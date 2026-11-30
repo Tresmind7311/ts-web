@@ -6,13 +6,9 @@ import Link from 'next/link';
 import { styled } from '@mui/material/styles';
 import { gsap, ScrollTrigger } from '@/lib/gsap';
 import { tokens } from '@/theme/theme';
+import { approvedProjects } from '@/data/projects';
 
-const WORKS = [
-    { title: 'Market Motion', date: 'September - 2024', dateTime: '2024-09' },
-    { title: 'Market Magnet', date: 'March - 2020', dateTime: '2020-03' },
-    { title: 'Growth Engine', date: 'June - 2022', dateTime: '2022-06' },
-    { title: 'Tidal Strategy', date: 'September - 2025', dateTime: '2025-09' },
-];
+const WORKS = approvedProjects.slice(6, 10);
 
 const Section = styled('section')(({ theme }) => ({
     background: '#f2fcff',
@@ -99,14 +95,13 @@ const Metadata = styled('div')(({ theme }) => ({
     gap: 24, minHeight: 90,
     color: '#161c1c', fontFamily: tokens.font.body,
     '& h3': { margin: 0, fontSize: 22.8, fontWeight: 600, lineHeight: 1.24 },
-    '& time': { color: '#78828d', fontSize: 17.1, lineHeight: 1.4 },
     [theme.breakpoints.down('md')]: {
         gap: 16, minHeight: 90,
-        '& h3': { fontSize: 20 }, '& time': { fontSize: 15 },
+        '& h3': { fontSize: 20 },
     },
     [theme.breakpoints.down('sm')]: {
         gap: 12, minHeight: 108,
-        '& h3': { fontSize: 17 }, '& time': { fontSize: 13 },
+        '& h3': { fontSize: 17 },
     },
 }));
 const Identity = styled('div')(({ theme }) => ({
@@ -233,14 +228,14 @@ export default function PortfolioRecentWorks() {
                         <CardSlot data-work-slot key={work.title} style={{ zIndex: index + 1 }}>
                             <Card>
                                 <Media>
-                                    <Image src={`/images/Portfolio/our-work/our-work-${index + 1}.png`}
-                                        alt={`${work.title} project`} fill
+                                    <Image src={work.featuredImage}
+                                        alt={work.hero.imageAlt ?? work.title} fill
                                         sizes="(max-width: 639px) calc(100vw - 64px), (max-width: 959px) calc(100vw - 96px), (max-width: 1439px) calc(100vw - 160px), 1280px"
                                         style={{ objectFit: 'cover' }} />
                                 </Media>
                                 <Metadata>
-                                    <Identity><h3>{work.title}</h3><time dateTime={work.dateTime}>{work.date}</time></Identity>
-                                    <ProjectLink href="#" aria-label={`View ${work.title} project`}>
+                                    <Identity><h3>{work.title}</h3></Identity>
+                                    <ProjectLink href={`/projects/${work.slug}#case-study-top`} aria-label={`View ${work.title} project`}>
                                         <span>View Project</span><span aria-hidden="true">→</span>
                                     </ProjectLink>
                                 </Metadata>
@@ -248,7 +243,7 @@ export default function PortfolioRecentWorks() {
                         </CardSlot>
                     ))}
                 </Stack>
-                <BottomAction><WorksLink href="#">View Works <span aria-hidden="true">→</span></WorksLink></BottomAction>
+                <BottomAction><WorksLink href="#portfolio-projects">View case studies <span aria-hidden="true">→</span></WorksLink></BottomAction>
             </Content>
         </Section>
     );

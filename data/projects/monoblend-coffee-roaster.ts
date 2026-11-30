@@ -1,7 +1,7 @@
 import type { Project } from './types';
 
 // Source: Monoblend response sheet in Tresmind_Case_Study_Content_Requirements.docx.pdf.
-// Internal response has pending evidence and approval; image is conceptual, not client work.
+// Internal response has pending evidence and approval.
 export const monoblendCoffeeRoasterProject: Project = {
   slug: 'monoblend-coffee-roaster',
   title: 'Monoblend Coffee Roaster',
@@ -11,11 +11,11 @@ export const monoblendCoffeeRoasterProject: Project = {
     title: 'Monoblend Coffee Roaster Case Study | Tresmind Solutions',
     description: 'Shopify theme customization and brand-focused storefront layouts for Monoblend Coffee Roaster.',
   },
-  featuredImage: '/images/projects/monoblend-coffee-roaster/concept.svg',
+  featuredImage: '/images/projects/monoblend-coffee-roaster/hero.jpg',
   shortDescription: 'A customized Shopify storefront presentation for a specialty coffee brand.',
   hero: {
-    image: '/images/projects/monoblend-coffee-roaster/concept.svg',
-    imageAlt: 'Concept illustration of coffee packaging and a storefront layout; not Monoblend client work or a product screenshot',
+    image: '/images/projects/monoblend-coffee-roaster/hero.jpg',
+    imageAlt: 'Monoblend Coffee Roaster homepage and coffee collection displayed on a laptop mockup',
   },
   overview: {
     description: 'Monoblend Coffee Roaster sought an e-commerce presentation with a distinct visual identity for specialty coffee. Tresmind customized a Shopify theme, developing brand-focused storefront sections and layouts with responsive presentation across desktop, tablet, and mobile.',
@@ -25,7 +25,15 @@ export const monoblendCoffeeRoasterProject: Project = {
   },
   challenge: 'The client wanted a modern, interactive e-commerce experience that would give its coffee roasting brand a distinctive presentation. The response sheet identifies custom Shopify Liquid development, tailored visual layouts, and responsive behavior as project requirements.',
   solution: 'Tresmind used Shopify as the platform and customized a theme with Liquid, JavaScript, HTML, and CSS. The team developed custom storefront sections and layouts tailored to the brand, adjusted frontend components and styling, and worked on desktop, tablet, and mobile presentation.',
-  gallery: [],
+  gallery: [
+    '/images/projects/monoblend-coffee-roaster/gallery-01.jpg',
+  ],
+  galleryDimensions: [
+    { width: 1999, height: 1333 },
+  ],
+  galleryAlts: [
+    'Monoblend Coffee Roaster storefront pages displayed around a laptop mockup',
+  ],
   results: [],
   technologies: ['Shopify', 'Liquid', 'JavaScript', 'HTML', 'CSS'],
   technologyGroups: [

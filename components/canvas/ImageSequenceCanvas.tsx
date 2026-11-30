@@ -1,5 +1,5 @@
 'use client';
-import { useRef, useEffect, useCallback } from 'react';
+import { useRef, useEffect, useState } from 'react';
 import { ImageSequenceProps } from '@/types/canvas';
 import { gsap, ScrollTrigger } from '@/lib/gsap';
 
@@ -45,6 +45,7 @@ const MAX_BACKGROUND_LOADS = 6;
 const PRELOAD_AHEAD_VIEWPORTS = 1.5;
 const FRAME_RETRY_LIMIT = 2;
 const FRAME_RETRY_BASE_DELAY_MS = 500;
+const EMPTY_FRAMES: string[] = [];
 
 export default function ImageSequenceCanvas({
     desktopFrames,
@@ -57,7 +58,8 @@ export default function ImageSequenceCanvas({
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const imagesRef = useRef<HTMLImageElement[]>([]);
     const loadedRef = useRef<Set<number>>(new Set());
-    const isMobileRef = useRef(false);
+    const [isMobile, setIsMobile] = useState(() =>
+        typeof window !== 'undefined' && window.innerWidth < 768);
     const requestFrameRef = useRef<(index: number) => void>(() => {});
 
     // mouse / auto-pilot
@@ -85,20 +87,16 @@ export default function ImageSequenceCanvas({
     const isVisibleRef = useRef(false);
 
     // ── frame list ────────────────────────────────────────────────────────────
-    const getFrames = useCallback(() => {
-        const mobile = isMobileRef.current;
-        if (mobile && mobileFrames?.length) return mobileFrames;
-        if (desktopFrames?.length) return desktopFrames;
-        if (mobileFrames?.length) return mobileFrames;
-        return [] as string[];
-    }, [desktopFrames, mobileFrames]);
+    const activeFrames = isMobile && mobileFrames?.length
+        ? mobileFrames
+        : desktopFrames?.length ? desktopFrames : mobileFrames ?? EMPTY_FRAMES;
 
     // ── resize + canvas sizing ────────────────────────────────────────────────
     useEffect(() => {
         const canvas = canvasRef.current;
         if (!canvas) return;
         const resize = () => {
-            isMobileRef.current = window.innerWidth < 768;
+            setIsMobile(window.innerWidth < 768);
             const dpr = Math.min(window.devicePixelRatio || 1, 2);
             canvas.width = Math.round(window.innerWidth * dpr);
             canvas.height = Math.round(window.innerHeight * dpr);
@@ -148,7 +146,7 @@ export default function ImageSequenceCanvas({
         const container = containerRef.current;
         if (!container) return;
 
-        const frames = getFrames();
+        const frames = activeFrames;
         if (!frames.length) return;
 
         let cancelled = false;
@@ -336,8 +334,11 @@ export default function ImageSequenceCanvas({
                 img.onload = null;
                 img.onerror = null;
             });
+            imagesRef.current = [];
+            loadedRef.current = new Set();
+            lastDrawnIdxRef.current = -1;
         };
-    }, [containerRef, getFrames]);
+    }, [containerRef, activeFrames]);
 
     // ── visibility gate (IntersectionObserver on scroll container) ────────────
     // Persists and gates the tick() render loop so no canvas work runs when
@@ -392,7 +393,7 @@ export default function ImageSequenceCanvas({
             const ctx = canvas.getContext('2d');
             if (!ctx) return;
 
-            const frames = getFrames();
+            const frames = activeFrames;
             if (!frames.length) return;
 
             const cw = canvas.width;
@@ -521,14 +522,14 @@ export default function ImageSequenceCanvas({
                 lastDrawnIdxRef.current = drawIdx;
 
                 ctx.clearRect(0, 0, cw, ch);
-                if ((isMobileRef.current ? mobileObjectFit ?? objectFit : objectFit) === 'cover') drawCover(ctx, img, cw, ch);
+                if ((isMobile ? mobileObjectFit ?? objectFit : objectFit) === 'cover') drawCover(ctx, img, cw, ch);
                 else drawContain(ctx, img, cw, ch);
             }
         };
 
         gsap.ticker.add(tick);
         return () => gsap.ticker.remove(tick);
-    }, [containerRef, getFrames, objectFit, mobileObjectFit, mouseInteraction]);
+    }, [containerRef, activeFrames, objectFit, mobileObjectFit, mouseInteraction, isMobile]);
 
     return (
         <canvas

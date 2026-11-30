@@ -7,9 +7,6 @@ import Heading from '@/components/common/Heading';
 import { PrimaryButton, SecondaryButton } from '@/components/common/Button';
 import { tokens } from '@/theme/theme';
 
-// Re-enable only after the client counts and countries are verified.
-const showVerifiedPortfolioStats = false;
-
 const Section = styled('section')({
     backgroundColor: '#eef8fc',
     backgroundImage: 'url("/images/services/Main/hero-background.jpg")',
@@ -67,9 +64,7 @@ const Actions = styled('div')(({ theme }) => ({
 
 const Cards = styled('div')(({ theme }) => ({
     display: 'grid',
-    gridTemplateColumns: showVerifiedPortfolioStats
-        ? '325fr 210fr 210fr 210fr 325fr'
-        : '325fr 210fr 210fr',
+    gridTemplateColumns: '325fr 210fr 210fr 210fr 325fr',
     alignItems: 'end',
     gap: 20,
     width: '100%',
@@ -199,10 +194,10 @@ export default function PortfolioHero() {
             </Content>
             <Cards>
                 <ImageCard src="/images/Portfolio/Next-Generation.png" alt="Two colleagues reviewing ideas on a tablet" width={325} height={338} />
-                {showVerifiedPortfolioStats ? <ClientsCard /> : null}
+                <ClientsCard />
                 <ImageCard src="/images/Portfolio/Transparent-Growth.png" alt="" width={210} height={211} />
                 <ImageCard src="/images/Portfolio/Trusted-Growth.png" alt="" width={210} height={258} />
-                {showVerifiedPortfolioStats ? <GlobalCard /> : null}
+                <GlobalCard />
             </Cards>
         </Section>
     );

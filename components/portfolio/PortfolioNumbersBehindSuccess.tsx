@@ -318,7 +318,7 @@ export default function PortfolioNumbersBehindSuccess() {
                 <Header>
                     <Title id="portfolio-numbers-heading" variant="h2" gradient={false} data-numbers-reveal>The Numbers<br />Behind Success</Title>
                     <div data-numbers-reveal>
-                        <Intro>Strategy, creativity, and growth -the engine for every bold idea.</Intro>
+                        <Intro>Strategy, creativity, and growth - the engine for every bold idea.</Intro>
                         <PrimaryButton component="a" href="/contact" backgroundColor={tokens.color.uv300} textColor="#000" sx={{ fontSize: 18, minHeight: 52, padding: '12px 15px' }}>
                             Get Started&nbsp;<span aria-hidden="true">→</span>
                         </PrimaryButton>

@@ -60,11 +60,14 @@ export default function WhatWeOffer({
             id="what-we-offer-heading"
             eyebrow="Our Services"
             title="What We Offer"
-            description="Six services that work on their own or together, so your app, website and infrastructure stay consistent."
+            description="Services that work on their own or together, so your app, website and infrastructure stay consistent."
             items={items}
+            initialVisibleCount={6}
+            expandable
             columns={3}
             showTextLink
             textLinkLabel="Explore service"
+            expandLabel="View More"
         />
     );
 }
