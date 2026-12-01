@@ -81,10 +81,9 @@ const HeroContainer = styled(Container)(({ theme }) => ({
 const BreadcrumbSlot = styled(Box)(({ theme }) => ({
     position: 'absolute',
     top: '16px',
-    left: 0,
+    left: theme.spacing(3),
     zIndex: 2,
     '& ol': { marginBottom: 0 },
-    [theme.breakpoints.down('md')]: { left: '24px' },
     [theme.breakpoints.down('sm')]: { top: '4px' },
 }));
 
