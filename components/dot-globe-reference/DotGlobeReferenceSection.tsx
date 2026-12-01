@@ -20,11 +20,11 @@ import { PrimaryButton } from "../common/Button";
 
 // Scroll distances in viewport-height equivalents (not seconds).
 const CONTACT_FADE_IN_VH = 70;
-const CONTACT_HOLD_VH = 260;
-const CONTACT_FADE_OUT_VH = 90;
+const CONTACT_HOLD_VH = 50;
+const CONTACT_FADE_OUT_VH = 60;
 const CONTACT_SCROLL_DISTANCE_VH =
     CONTACT_FADE_IN_VH + CONTACT_HOLD_VH + CONTACT_FADE_OUT_VH;
-const ANIMATION_SCROLL_DISTANCE_VH = 200;
+const ANIMATION_SCROLL_DISTANCE_VH = 260;
 const GLOBE_END_HOLD_VH = 70;
 const SECTION_SCROLL_DISTANCE_VH =
     CONTACT_SCROLL_DISTANCE_VH + ANIMATION_SCROLL_DISTANCE_VH + GLOBE_END_HOLD_VH;
@@ -50,6 +50,46 @@ const LOCATIONS: EarthLocation[] = [
         lat: 34.0522,
         lng: -118.2437,
         side: "right",
+    },
+    {
+        id: "europe",
+        title: "Europe",
+        lines: [
+            "Market we serve",
+        ],
+        lat: 50.1109,
+        lng: 8.6821,
+        side: "right",
+    },
+    {
+        id: "australia",
+        title: "Australia",
+        lines: [
+            "Market we serve",
+        ],
+        lat: -33.8688,
+        lng: 151.2093,
+        side: "left",
+    },
+    {
+        id: "uae",
+        title: "UAE",
+        lines: [
+            "Market we serve",
+        ],
+        lat: 25.2048,
+        lng: 55.2708,
+        side: "right",
+    },
+    {
+        id: "saudi-arabia",
+        title: "Saudi Arabia",
+        lines: [
+            "Market we serve",
+        ],
+        lat: 24.7136,
+        lng: 46.6753,
+        side: "left",
     },
 ];
 

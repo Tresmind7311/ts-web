@@ -48,9 +48,9 @@
     );
 }
 
-/* 100svh section + 690svh-equivalent pin distance. */
+/* 100svh section + 510svh-equivalent pin distance. */
 .globeReserve {
-    min-height: 790svh;
+    min-height: 610svh;
 }
 
 /* ServicesOverview intentionally disables its pin for reduced motion. */
