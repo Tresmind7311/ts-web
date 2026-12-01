@@ -142,7 +142,7 @@ const CardDescription = styled('p')({
 function ClientsCard() {
     return (
         <Clients>
-            <Number>200+</Number>
+            <Number>1100+</Number>
             <CardDescription>Our Esteemed<br />Clients and<br />Partners</CardDescription>
         </Clients>
     );
@@ -172,7 +172,7 @@ const Countries = styled('div')({
 function GlobalCard() {
     return (
         <Global>
-            <Number>20+</Number>
+            <Number>15+</Number>
             <CardDescription>Global Enterprise drives innovation</CardDescription>
             <Countries><span>Mexico</span><span>Australia</span></Countries>
         </Global>

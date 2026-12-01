@@ -10,8 +10,8 @@ interface ServicesShowcaseProps {
     services: ServiceData[];
 }
 
-const CARD_TILTS = [-2.2, -0.7, 2.1, -0.9, 1.5, 2.7];
-const CARD_OFFSETS = [18, 9, 0, 10, 0, 12];
+const CARD_TILTS = [-2.2, -0.7, 0.3, 1.5, 1.5, 2.7];
+const CARD_OFFSETS = [18, 9, 0, 5, 0, 12];
 
 const cardIn = keyframes`
     from {

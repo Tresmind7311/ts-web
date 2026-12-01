@@ -9,6 +9,7 @@ import {
 } from 'react';
 
 import { ScrollTrigger } from '@/lib/gsap';
+import ClientLogosSection from './ClientLogosSection';
 
 import styles from './DeferredHomeSections.module.css';
 
@@ -244,6 +245,8 @@ export default function DeferredHomeSections() {
                 reserveClassName={styles.servicesOverviewReserve}
                 anchorId="services-v2"
             />
+
+            <ClientLogosSection />
 
             <DeferredSection
                 loader={loadTestimonialsSection}

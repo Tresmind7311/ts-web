@@ -1,6 +1,6 @@
 import type { Project } from './types';
 
-// Content sourced from Mind Vault - Case Study.docx. Visual is conceptual, not product UI.
+// Content sourced from Mind Vault - Case Study.docx.
 export const mindVaultProject: Project = {
   slug: 'mind-vault',
   title: 'Mind Vault',
@@ -10,11 +10,11 @@ export const mindVaultProject: Project = {
     title: 'Mind Vault Case Study | Tresmind Solutions',
     description: 'A connected digital resource library with a member portal, responsive PDF reader, administrator dashboard, and backend API built by Tresmind Solutions.',
   },
-  featuredImage: '/images/projects/mind-vault/concept.svg',
+  featuredImage: '/images/projects/mind-vault/hero.png',
   shortDescription: 'A connected digital resource library and reading experience for members and administrators.',
   hero: {
-    image: '/images/projects/mind-vault/concept.svg',
-    imageAlt: 'Concept illustration of a digital library and open book; not a Mind Vault product screenshot',
+    image: '/images/projects/mind-vault/hero.png',
+    imageAlt: 'Mind Vault dashboard displayed on a laptop mockup',
   },
   overview: {
     description: 'Mind Vault brings a digital resource catalogue and member reading experience together with tools to operate the platform. Tresmind delivered a member-facing web portal, a separate administrator dashboard, and a backend API managing users, resources, reading activity, and favorites.',
@@ -23,7 +23,9 @@ export const mindVaultProject: Project = {
   },
   challenge: 'Members need to discover resources and read across screen sizes, while administrators need dependable content and account workflows. PDF resources also need page navigation, a page-turn experience, and saved reading progress connected through shared data and services.',
   solution: 'Tresmind connected the member portal and administrator dashboard through a shared API and MongoDB database. Amazon S3 stores resource PDFs and cover images, while the API manages catalogue metadata, accounts, favorites, orders, and reading activity.',
-  gallery: [],
+  gallery: ['/images/projects/mind-vault/gallery-01.png', '/images/projects/mind-vault/gallery-02.png', '/images/projects/mind-vault/gallery-03.png'],
+  galleryDimensions: [{ width: 7500, height: 5000 }, { width: 6000, height: 4000 }, { width: 4852, height: 2729 }],
+  galleryAlts: ['Mind Vault content management page displayed on a laptop mockup', 'Mind Vault resource detail dialog displayed on a laptop mockup', 'Mind Vault resource list displayed on a laptop mockup'],
   results: [],
   technologies: ['Next.js', 'React', 'TypeScript', 'Material UI', 'Redux Toolkit', 'Recharts', 'NestJS', 'Node.js', 'REST API', 'JWT', 'MongoDB', 'Mongoose', 'Amazon S3', 'Mailchimp Transactional API', 'PDF.js', 'React PageFlip', 'LogRocket'],
   technologyGroups: [

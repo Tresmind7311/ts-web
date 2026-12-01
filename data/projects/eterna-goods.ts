@@ -1,6 +1,6 @@
 import type { Project } from './types';
 
-// Content sourced from ETERNA_GOODS_CASE_STUDY.docx. Visual is conceptual, not product UI.
+// Content sourced from ETERNA_GOODS_CASE_STUDY.docx.
 export const eternaGoodsProject: Project = {
   slug: 'eterna-goods',
   title: 'Eterna Goods Custom Calendar',
@@ -10,11 +10,11 @@ export const eternaGoodsProject: Project = {
     title: 'Eterna Goods Custom Calendar Case Study | Tresmind Solutions',
     description: 'A personalized 365-day photo calendar builder connecting customer creation, Shopify checkout, print-file processing, and fulfillment.',
   },
-  featuredImage: '/images/projects/eterna-goods/concept.svg',
+  featuredImage: '/images/projects/eterna-goods/hero.png',
   shortDescription: 'A personalized photo calendar experience connected to Shopify checkout and print fulfillment.',
   hero: {
-    image: '/images/projects/eterna-goods/concept.svg',
-    imageAlt: 'Concept illustration of a photo calendar and print workflow; not an Eterna Goods product screenshot',
+    image: '/images/projects/eterna-goods/hero.png',
+    imageAlt: 'Eterna Goods calendar builder options displayed on a laptop mockup',
   },
   overview: {
     description: 'Eterna Goods customers create a personalized 365-day photo calendar through a guided builder, then preview it before Shopify checkout. An operations portal and asynchronous processing pipeline prepare print files and pass order information to fulfillment.',
@@ -23,7 +23,9 @@ export const eternaGoodsProject: Project = {
   },
   challenge: 'A personalized calendar can contain hundreds of family photos, each with its own placement and crop. Customers need a clear way to create and review the calendar, while the platform must securely handle large photo collections, produce print-ready output, and connect each finished design to the correct Shopify order and fulfillment files.',
   solution: 'Tresmind Solutions delivered a connected customer, admin, and backend system. The Shopify storefront provides the entry point and checkout. The customer app manages calendar creation and preview, while backend services coordinate user data, images, background jobs, order processing, and fulfillment.',
-  gallery: [],
+  gallery: ['/images/projects/eterna-goods/gallery-01.png', '/images/projects/eterna-goods/gallery-02.png'],
+  galleryDimensions: [{ width: 3000, height: 3000 }, { width: 5000, height: 3903 }],
+  galleryAlts: ['Eterna Goods calendar setup page displayed on a laptop mockup', 'Eterna Goods photo selection page displayed on a laptop mockup'],
   results: [],
   technologies: ['Next.js', 'React', 'TypeScript', 'Material UI', 'Redux Toolkit', 'Node.js', 'Express', 'MongoDB Atlas', 'Mongoose', 'Redis', 'Bull', 'Socket.IO', 'Shopify', 'AWS S3', 'Amazon SQS', 'AWS Lambda', 'AWS Amplify', 'Amazon EC2', 'Sharp', 'Puppeteer Core', 'Chromium', 'pdf-lib', 'Google Photos Picker'],
   technologyGroups: [

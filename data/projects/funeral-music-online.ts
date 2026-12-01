@@ -1,6 +1,6 @@
 import type { Project } from './types';
 
-// Content sourced from funeral-music-online-case-study.docx. Visual is conceptual, not product UI.
+// Content sourced from funeral-music-online-case-study.docx.
 export const funeralMusicOnlineProject: Project = {
   slug: 'funeral-music-online',
   title: 'Funeral Music Online',
@@ -10,11 +10,11 @@ export const funeralMusicOnlineProject: Project = {
     title: 'Funeral Music Online Case Study | Tresmind Solutions',
     description: 'A custom web platform connecting funeral tribute planning, media preparation, online payment, AV operator access, and service-day playback.',
   },
-  featuredImage: '/images/projects/funeral-music-online/concept.svg',
+  featuredImage: '/images/projects/funeral-music-online/hero.png',
   shortDescription: 'A connected digital experience for planning and presenting personal funeral tributes.',
   hero: {
-    image: '/images/projects/funeral-music-online/concept.svg',
-    imageAlt: 'Concept illustration of tribute media and service-day playback; not a Funeral Music Online product screenshot',
+    image: '/images/projects/funeral-music-online/hero.png',
+    imageAlt: 'Funeral Music Online homepage displayed on a laptop mockup',
   },
   overview: {
     description: 'Funeral Music Online brings service planning, tribute media preparation, payment, AV-team access and service-day playback together in one web platform. The responsive experience serves families, administrators and AV operators.',
@@ -24,7 +24,9 @@ export const funeralMusicOnlineProject: Project = {
   },
   challenge: 'Preparing a tribute involves selecting a service package, sharing family and service details, choosing music and photos, arranging presentation media, completing payment and coordinating playback at the venue. The experience needed to carry those steps from online planning through to the AV operator’s service-day controls.',
   solution: 'Tresmind Solutions built a custom web platform connecting the customer order journey with media preparation and playback. Families can select a package, submit information and media, and pay online. Automated slideshow rendering prepares presentation media, while authorized AV operators access order media through a dedicated player.',
-  gallery: [],
+  gallery: ['/images/projects/funeral-music-online/gallery-01.png', '/images/projects/funeral-music-online/gallery-02.png'],
+  galleryDimensions: [{ width: 4500, height: 3000 }, { width: 4500, height: 3000 }],
+  galleryAlts: ['Funeral Music Online website service information displayed on a laptop mockup', 'Funeral Music Online website overview displayed on a laptop mockup'],
   results: [],
   technologies: ['Next.js', 'React', 'TypeScript', 'MySQL', 'Prisma ORM', 'AWS Amplify', 'Amazon S3', 'Amazon SQS', 'AWS Lambda', 'Amazon CloudFront', 'Amazon SES', 'FFmpeg', 'Stripe', 'QuickBooks Online'],
   technologyGroups: [

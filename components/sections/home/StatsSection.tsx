@@ -40,9 +40,9 @@ const MOBILE_FRAMES = generateFrameUrls(
 const SCROLL_HEIGHT = '600vh';
 
 const STATS = {
-    satisfaction: 98,
-    projects: 150,
-    countries: 12,
+    satisfaction: 90,
+    projects: 1500,
+    countries: 15,
 };
 
 /* ============================================
