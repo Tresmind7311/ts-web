@@ -81,9 +81,10 @@ const CanvasLayer = styled(Box)({
 });
 
 const ScrollIndicator = styled(Box)({
-    position: 'absolute',
+    position: 'fixed',
     bottom: 'clamp(20px, 4vh, 40px)',
     left: '50%',
+    zIndex: 10,
     transform: 'translateX(-50%)',
     display: 'flex',
     flexDirection: 'column',
@@ -219,10 +220,11 @@ export default function HeroSection() {
         const overlay = overlayRef.current;
         const indicator = indicatorRef.current;
         if (!container || !frame || !overlay || !indicator) return;
+        const footer = document.getElementById('contact');
 
         const onScroll = () => {
             const rect = container.getBoundingClientRect();
-            indicator.style.opacity = rect.top < -20 ? '0' : '1';
+            indicator.style.opacity = footer && footer.getBoundingClientRect().top <= window.innerHeight ? '0' : '1';
             const scrollable =
                 container.offsetHeight - window.innerHeight;
 
@@ -289,7 +291,7 @@ export default function HeroSection() {
                     </Eyebrow>
 
                     <Headline component={'h1' as React.ElementType}>
-                        Software, <br></br>apps and AI, <br></br>built to last
+                        Software, <br></br>Apps and AI <br></br>built to last.
                     </Headline>
 
                     <SubCopy>
@@ -323,12 +325,11 @@ export default function HeroSection() {
                     </SecondaryButton>
                 </ContentOverlay>
 
-                <ScrollIndicator ref={indicatorRef} aria-hidden="true">
-                    Scroll Down
-                    <Box component="img" src="/images/scroll-icon.svg" alt="" />
-                </ScrollIndicator>
-
             </StickyFrame>
+            <ScrollIndicator ref={indicatorRef} aria-hidden="true">
+                Scroll Down
+                <Box component="img" src="/images/scroll-icon.svg" alt="" />
+            </ScrollIndicator>
         </ScrollContainer>
     );
 }
