@@ -928,7 +928,7 @@ export default class DotGlobeReferenceCanvasRenderer {
 
         const scrollRotationY = this.reducedMotion
             ? 0
-            : (TAU / 8) * smoothstep(0, 1, this.currentRotationProgress);
+            : (TAU / 6) * smoothstep(0, 1, this.currentRotationProgress);
         const rotationY =
             baseRotationY +
             scrollRotationY +

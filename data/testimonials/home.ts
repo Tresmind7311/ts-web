@@ -3,7 +3,7 @@ import type { Testimonial } from '@/components/sections/home/TestimonialsSection
 // Manager-provided client feedback. Keep quotation text verbatim.
 export const homeTestimonials: Testimonial[] = [
     { id: 0, initials: 'PG', name: 'Paul G', quote: 'Finished job in great time and great quality! Would defiantly work with Tresmind again' },
-    { id: 1, initials: 'GE', name: 'Gretar Elfarson', quote: 'Communication was smooth, deadlines were respected, and they were always willing to make adjustments when needed. The quality of their work was excellent, and we are very satisfied with the final outcome.\n\nI would gladly work with Tresmind again and highly recommend them to anyone looking for a reliable and skilled developer.' },
+    { id: 1, initials: 'GE', name: 'Gretar Elfarson', quote: 'Communication was smooth, deadlines were respected, and they were always willing to make adjustments when needed. The quality of their work was excellent, and we are very satisfied with the final outcome. I would gladly work with Tresmind again and highly recommend them to anyone looking for a reliable and skilled developer.' },
     { id: 2, initials: 'SB', name: 'Solomon Bass', quote: 'Really quick turn around time and exceptional video quality highly recommend' },
     { id: 3, initials: 'SS', name: 'Sam Spridgeon', quote: 'It was a please working with Tresmind Solutions. They work fast, and and are quick with communications.' },
     { id: 4, initials: 'EF', name: 'Emad Far', quote: 'Working with Tresmind Solutions was a great experience. They were attentive, consistently asked for feedback, and were committed to delivering a high-quality final product. They met deadlines and communicated clearly throughout the entire process.' },
