@@ -25,9 +25,11 @@ const CONTACT_FADE_OUT_VH = 60;
 const CONTACT_SCROLL_DISTANCE_VH =
     CONTACT_FADE_IN_VH + CONTACT_HOLD_VH + CONTACT_FADE_OUT_VH;
 const ANIMATION_SCROLL_DISTANCE_VH = 260;
+const GLOBE_ROTATION_DISTANCE_VH = 60;
 const GLOBE_END_HOLD_VH = 70;
 const SECTION_SCROLL_DISTANCE_VH =
-    CONTACT_SCROLL_DISTANCE_VH + ANIMATION_SCROLL_DISTANCE_VH + GLOBE_END_HOLD_VH;
+    CONTACT_SCROLL_DISTANCE_VH + ANIMATION_SCROLL_DISTANCE_VH +
+    GLOBE_ROTATION_DISTANCE_VH + GLOBE_END_HOLD_VH;
 const GLOBE_INTERACTION_PROGRESS = 0.90;
 
 const LOCATIONS: EarthLocation[] = [
@@ -118,6 +120,7 @@ export default function DotGlobeReferenceSection({
     const labelRefs = useRef<Record<string, HTMLDivElement | null>>({});
 
     const progressRef = useRef(0);
+    const rotationActiveRef = useRef(false);
     const finalRef = useRef<HTMLDivElement>(null);
     const introRef = useRef<HTMLDivElement>(null);
     const ctaRef = useRef<HTMLDivElement>(null);
@@ -254,7 +257,15 @@ export default function DotGlobeReferenceSection({
             )));
             progressRef.current = animationProgress;
             renderer.setProgress(animationProgress);
-            syncInteractionCursor(animationProgress);
+            const rotationProgress = Math.max(0, Math.min(
+                (distance - CONTACT_SCROLL_DISTANCE_VH - ANIMATION_SCROLL_DISTANCE_VH) /
+                GLOBE_ROTATION_DISTANCE_VH,
+                1,
+            ));
+            rotationActiveRef.current = rotationProgress > 0 && rotationProgress < 1;
+            renderer.setRotationProgress(rotationProgress);
+            syncInteractionCursor(rotationActiveRef.current ? 0 : animationProgress);
+            if (rotationActiveRef.current) renderer.setPointer(0, 0, 0);
             if (animationProgress < 0.82 && !orbitRef.current.dragging) {
                 orbitRef.current.targetYaw = 0;
                 orbitRef.current.targetPitch = 0;
@@ -319,6 +330,7 @@ export default function DotGlobeReferenceSection({
         (event: ReactPointerEvent<HTMLElement>) => {
             if (
                 finalRef.current?.contains(event.target as Node) ||
+                rotationActiveRef.current ||
                 progressRef.current < GLOBE_INTERACTION_PROGRESS
             ) {
                 return;
@@ -359,6 +371,7 @@ export default function DotGlobeReferenceSection({
 
             if (
                 orbitRef.current.dragging &&
+                !rotationActiveRef.current &&
                 dragPointerIdRef.current === event.pointerId
             ) {
                 const deltaX =
@@ -402,7 +415,8 @@ export default function DotGlobeReferenceSection({
             renderer.setPointer(
                 normalizedX,
                 normalizedY,
-                progressRef.current < GLOBE_INTERACTION_PROGRESS
+                progressRef.current < GLOBE_INTERACTION_PROGRESS &&
+                !rotationActiveRef.current
                     ? 1
                     : 0,
             );

@@ -544,6 +544,8 @@ export default class DotGlobeReferenceCanvasRenderer {
 
     private targetProgress = 0;
     private currentProgress = 0;
+    private targetRotationProgress = 0;
+    private currentRotationProgress = 0;
 
     private targetPointerX = 0;
     private targetPointerY = 0;
@@ -676,6 +678,11 @@ export default class DotGlobeReferenceCanvasRenderer {
         this.wake();
     }
 
+    public setRotationProgress(progress: number) {
+        this.targetRotationProgress = clamp(progress, 0, 1);
+        this.wake();
+    }
+
     public setContactProgress(progress: number) {
         this.targetContactProgress = clamp(progress, 0, 1);
         this.wake();
@@ -715,6 +722,7 @@ export default class DotGlobeReferenceCanvasRenderer {
 
         if (reducedMotion) {
             this.currentProgress = this.targetProgress;
+            this.currentRotationProgress = this.targetRotationProgress;
             this.targetPointerActive = 0;
             this.currentPointerActive = 0;
             this.currentOrbitPitch = this.targetOrbitPitch;
@@ -832,6 +840,7 @@ export default class DotGlobeReferenceCanvasRenderer {
     private updateSmoothedState(delta: number) {
         if (this.reducedMotion) {
             this.currentProgress = this.targetProgress;
+            this.currentRotationProgress = this.targetRotationProgress;
             this.currentPointerX = this.targetPointerX;
             this.currentPointerY = this.targetPointerY;
             this.currentPointerActive = 0;
@@ -846,6 +855,15 @@ export default class DotGlobeReferenceCanvasRenderer {
             6.5,
             delta,
         );
+        this.currentRotationProgress = damp(
+            this.currentRotationProgress,
+            this.targetRotationProgress,
+            6.5,
+            delta,
+        );
+        if (Math.abs(this.currentRotationProgress - this.targetRotationProgress) < 0.0005) {
+            this.currentRotationProgress = this.targetRotationProgress;
+        }
         this.currentPointerX = damp(
             this.currentPointerX,
             this.targetPointerX,
@@ -908,8 +926,12 @@ export default class DotGlobeReferenceCanvasRenderer {
             0.065 *
             this.currentPointerActive;
 
+        const scrollRotationY = this.reducedMotion
+            ? 0
+            : (TAU / 8) * smoothstep(0, 1, this.currentRotationProgress);
         const rotationY =
             baseRotationY +
+            scrollRotationY +
             pointerRotationY +
             this.currentOrbitYaw;
         const rotationX =
@@ -1479,6 +1501,9 @@ export default class DotGlobeReferenceCanvasRenderer {
         const progressSettling =
             Math.abs(this.currentProgress - this.targetProgress) >
             0.0005;
+        const rotationSettling =
+            Math.abs(this.currentRotationProgress - this.targetRotationProgress) >
+            0.0005;
         const pointerSettling =
             Math.abs(this.currentPointerX - this.targetPointerX) >
             0.001 ||
@@ -1502,6 +1527,7 @@ export default class DotGlobeReferenceCanvasRenderer {
             Math.abs(this.currentContactProgress -
                 this.targetContactProgress) > 0.0005 ||
             progressSettling ||
+            rotationSettling ||
             pointerSettling ||
             orbitSettling ||
             this.dragging

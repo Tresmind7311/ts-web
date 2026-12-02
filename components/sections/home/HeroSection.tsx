@@ -8,6 +8,7 @@ import ImageSequenceCanvas from '@/components/canvas/ImageSequenceCanvas';
 import { generateFrameUrls } from '@/lib/frameUtils';
 import theme, { tokens } from '@/theme/theme';
 import { SecondaryButton } from '@/components/common/Button';
+import { ScrollTrigger } from '@/lib/gsap';
 
 // ─── Frame configuration ──────────────────────────────────────────
 const FRAME_COUNT = 197;
@@ -98,11 +99,19 @@ const ScrollIndicator = styled(Box)({
     textTransform: 'uppercase',
     textShadow: '0 2px 8px rgba(0, 0, 0, 0.8)',
     pointerEvents: 'none',
-    transition: 'opacity 250ms ease',
-    '& img': { display: 'block', width: '15px', height: '27px', animation: `${arrowDrift} 2s ease-in-out infinite` },
+    transition: 'opacity 250ms ease, color 250ms ease',
+    '& span': {
+        display: 'block',
+        width: '15px',
+        height: '27px',
+        backgroundColor: 'currentColor',
+        mask: 'url(/images/scroll-icon.svg) center / contain no-repeat',
+        WebkitMask: 'url(/images/scroll-icon.svg) center / contain no-repeat',
+        animation: `${arrowDrift} 2s ease-in-out infinite`,
+    },
     '@media (prefers-reduced-motion: reduce)': {
         transition: 'none',
-        '& img': { animation: 'none' },
+        '& span': { animation: 'none' },
     },
 });
 
@@ -221,10 +230,21 @@ export default function HeroSection() {
         const indicator = indicatorRef.current;
         if (!container || !frame || !overlay || !indicator) return;
         const footer = document.getElementById('contact');
+        let darkBackground = true;
 
         const onScroll = () => {
             const rect = container.getBoundingClientRect();
             indicator.style.opacity = footer && footer.getBoundingClientRect().top <= window.innerHeight ? '0' : '1';
+            const indicatorRect = indicator.getBoundingClientRect();
+            const behind = document.elementFromPoint(
+                indicatorRect.left + indicatorRect.width / 2,
+                indicatorRect.top + indicatorRect.height / 2,
+            );
+            const isDark = Boolean(behind?.closest('#home, #news, #lab'));
+            if (isDark !== darkBackground) {
+                darkBackground = isDark;
+                indicator.style.color = isDark ? tokens.color.neutral0 : tokens.color.ink900;
+            }
             const scrollable =
                 container.offsetHeight - window.innerHeight;
 
@@ -264,9 +284,14 @@ export default function HeroSection() {
         window.addEventListener('scroll', onScroll, {
             passive: true,
         });
+        window.addEventListener('resize', onScroll);
+        ScrollTrigger.addEventListener('refresh', onScroll);
         onScroll();
-        return () =>
+        return () => {
             window.removeEventListener('scroll', onScroll);
+            window.removeEventListener('resize', onScroll);
+            ScrollTrigger.removeEventListener('refresh', onScroll);
+        };
     }, []);
 
     return (
@@ -328,7 +353,7 @@ export default function HeroSection() {
             </StickyFrame>
             <ScrollIndicator ref={indicatorRef} aria-hidden="true">
                 Scroll Down
-                <Box component="img" src="/images/scroll-icon.svg" alt="" />
+                <Box component="span" />
             </ScrollIndicator>
         </ScrollContainer>
     );
