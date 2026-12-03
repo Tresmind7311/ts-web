@@ -216,11 +216,11 @@ const Card = styled('article')(({ theme }) => ({
     padding: '28px 26px',
     border: `1px solid ${tokens.color.borderSubtle}`,
     borderRadius: 20,
-    background: '#fff',
+    background: tokens.color.neutral0,
     '& h3': { margin: 0, color: tokens.color.ink900, fontSize: 20, lineHeight: 1.3 },
     '& p': { margin: '12px 0 0', color: tokens.color.neutral700, lineHeight: 1.6 },
     '& a': { color: 'inherit', textDecoration: 'none' },
-    '&:hover': { borderColor: tokens.color.uv300, boxShadow: '0 14px 38px rgba(7, 20, 99, .08)' },
+    '&:hover': { borderColor: tokens.color.uv300, boxShadow: `0 14px 38px ${alpha(tokens.color.uv800, 0.08)}` },
     [theme.breakpoints.down('sm')]: { padding: 24 },
 }));
 const AccentSection = styled(Section)({ background: '#f5faff' });
@@ -258,8 +258,8 @@ const Metric = styled('div')(({ theme }) => ({
 
 export default function AboutPage() {
     return <main>
-        <Hero><Container maxWidth="xl"><HeroContent><HeroHeading variant="h1">About Tresmind Solutions</HeroHeading><Typography component="p">We help businesses build, automate and grow with technology that works.</Typography></HeroContent></Container></Hero>
-        <Section><Container maxWidth="xl"><TwoColumn><Copy><p>Tresmind Solutions is a digital services company that designs and builds websites, apps and AI-powered solutions for businesses that want to move faster and compete smarter. From a first idea to a finished product and beyond, we bring strategy, design and engineering together under one roof.</p><Heading variant="h2">Who we are</Heading><p>We are a team of Engineers, designers, developers, marketers and strategists who care about doing good work and doing it reliably. We work with startups, growing small and mid-sized businesses, and established companies across the United States, United Kingdom, Europe, Australia, the United Arab Emirates and Saudi Arabia.</p><p>Our approach is simple: understand the business goal first, then build the right solution, not just the requested feature.</p></Copy><Art><Image src="/images/Portfolio/portfolio-about-1.png" alt="Tresmind digital product work" fill sizes="(max-width: 960px) 100vw, 45vw" /></Art></TwoColumn></Container></Section>
+        <Hero><Container maxWidth="xl"><HeroContent><HeroHeading variant="h1">About Tresmind Solutions</HeroHeading><Typography component="p">We help businesses build, automate and grow with technology that works.</Typography><Typography component="p">Tresmind Solutions is a digital services company that designs and builds websites, apps and AI-powered solutions for businesses that want to move faster and compete smarter. From a first idea to a finished product and beyond, we bring strategy, design and engineering together under one roof.</Typography></HeroContent></Container></Hero>
+        <Section><Container maxWidth="xl"><TwoColumn><Copy><Heading variant="h2">Who we are</Heading><p>We are a team of Engineers, designers, developers, marketers and strategists who care about doing good work and doing it reliably. We work with startups, growing small and mid-sized businesses, and established companies across the United States, United Kingdom, Europe, Australia, the United Arab Emirates and Saudi Arabia.</p><p>Our approach is simple: understand the business goal first, then build the right solution, not just the requested feature.</p></Copy><Art><Image src="/images/Portfolio/portfolio-about-1.png" alt="Tresmind digital product work" fill sizes="(max-width: 960px) 100vw, 45vw" /></Art></TwoColumn></Container></Section>
         <ServiceCardsSection id="what-we-do-heading" title="What we do" items={serviceCards} initialVisibleCount={serviceCards.length} columns={3} useSharedCardHeading />
         <AccentSection><Container maxWidth="xl"><SplitCards><Card><Heading variant="h2">Our mission</Heading><p>To give every business, whatever its size, access to technology and design that drives measurable growth.</p></Card><Card><Heading variant="h2">Our vision</Heading><p>To be a trusted long-term technology partner for businesses in every market we serve.</p></Card></SplitCards></Container></AccentSection>
         <ProcessSection aria-labelledby="about-process-heading"><Container maxWidth="xl"><SectionHeader><Heading id="about-process-heading" variant="h2">How we work</Heading></SectionHeader><ProcessGrid>{process.map(([title, description], index) => {

@@ -82,7 +82,7 @@ const FilledWord = styled('div')(({ theme }) => ({
         WebkitBackgroundClip: 'text',
         backgroundClip: 'text',
         backgroundImage:
-            'radial-gradient(circle at var(--hover-x, 50%) 52%, #6f99c8 0%, #3f6796 25%, #1f3552 44%, #12121a 73%)',
+            `radial-gradient(circle at var(--hover-x, 50%) 52%, #6f99c8 0%, #3f6796 25%, #1f3552 44%, ${tokens.color.ink900} 73%)`,
     },
 
     [theme.breakpoints.down('sm')]: {
@@ -162,7 +162,7 @@ const BrandingGroup = styled(Box)(({ theme }) => ({
         WebkitBackgroundClip: 'text',
         backgroundClip: 'text',
         backgroundImage:
-            'radial-gradient(circle at var(--hover-x) 54%, #7da4d1 0%, #4d75a4 24%, #2d4b70 41%, #12121a 72%)',
+            `radial-gradient(circle at var(--hover-x) 54%, #7da4d1 0%, #4d75a4 24%, #2d4b70 41%, ${tokens.color.ink900} 72%)`,
     },
 
     '&:hover .branding-ai': {

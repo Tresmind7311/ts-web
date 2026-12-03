@@ -300,7 +300,7 @@ const StatLabel = styled(Typography)({
     lineHeight: 1.2,
     letterSpacing: '0.14em',
     textTransform: 'uppercase',
-    color: alpha(tokens.color.neutral0, 0.48),
+    color: tokens.color.neutral0,
 });
 
 /* ============================================

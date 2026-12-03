@@ -1,7 +1,8 @@
 'use client';
 
 import { useLayoutEffect, useRef } from 'react';
-import { styled } from '@mui/material/styles';
+import { alpha, styled } from '@mui/material/styles';
+import Container from '@mui/material/Container';
 
 import Heading from '@/components/common/Heading';
 import { PrimaryButton } from '@/components/common/Button';
@@ -11,13 +12,13 @@ import { tokens } from '@/theme/theme';
 const COMPACT_DESKTOP = '@media (min-width: 960px) and (max-height: 849px)';
 
 const PILLS = [
-    { text: 'Strategic Agency', x: 14.7, y: 179, width: 20, angle: 12, fill: '#fff', color: '#000' },
+    { text: 'Strategic Agency', x: 14.7, y: 179, width: 20, angle: 12, fill: tokens.color.neutral0, color: '#000' },
     { text: 'Results- driven', x: 30.3, y: 177, width: 18.8, angle: -28, fill: tokens.color.uv300, color: '#000' },
-    { text: 'Influential', x: 43.6, y: 110, width: 15, angle: 8, fill: tokens.color.uv800, color: '#fff' },
-    { text: 'Innovation Driven', x: 45.9, y: 197, width: 20.2, angle: 5, fill: '#fff', color: '#000' },
-    { text: 'Multidimensional', x: 62.4, y: 175, width: 19.5, angle: -27, fill: 'linear-gradient(110deg, #fff 0%, #169cc6 20%, #169cc6 100%)', color: '#fff' },
+    { text: 'Influential', x: 43.6, y: 110, width: 15, angle: 8, fill: tokens.color.uv800, color: tokens.color.neutral0 },
+    { text: 'Innovation Driven', x: 45.9, y: 197, width: 20.2, angle: 5, fill: tokens.color.neutral0, color: '#000' },
+    { text: 'Multidimensional', x: 62.4, y: 175, width: 19.5, angle: -27, fill: `linear-gradient(110deg, ${tokens.color.neutral0} 0%, #169cc6 20%, #169cc6 100%)`, color: tokens.color.neutral0 },
     { text: 'Strategic - minded', x: 77.4, y: 229, width: 20.5, angle: 8, fill: tokens.color.uv300, color: '#000' },
-    { text: 'Result oriented', x: 89, y: 158, width: 18.2, angle: -6, fill: tokens.color.uv800, color: '#fff' },
+    { text: 'Result oriented', x: 89, y: 158, width: 18.2, angle: -6, fill: tokens.color.uv800, color: tokens.color.neutral0 },
 ] as const;
 
 const Section = styled('section')(({ theme }) => ({
@@ -33,14 +34,6 @@ const Section = styled('section')(({ theme }) => ({
     },
     [COMPACT_DESKTOP]: { paddingTop: 32 },
     [theme.breakpoints.down('md')]: { paddingTop: 48 },
-}));
-
-const Inner = styled('div')(({ theme }) => ({
-    width: 'calc(100% - 80px)',
-    maxWidth: 1250,
-    margin: '0 auto',
-    [theme.breakpoints.down('md')]: { width: 'calc(100% - 48px)' },
-    [theme.breakpoints.down('sm')]: { width: 'calc(100% - 40px)' },
 }));
 
 const Header = styled('div')(({ theme }) => ({
@@ -74,6 +67,8 @@ const Intro = styled('p')({
 });
 
 const Stats = styled('div')(({ theme }) => ({
+    maxWidth: 1250,
+    marginInline: 'auto',
     display: 'grid',
     gridTemplateColumns: 'minmax(0, 1.88fr) repeat(2, minmax(0, 1fr))',
     gap: 20,
@@ -97,9 +92,9 @@ const Stat = styled('article')(({ theme }) => ({
     justifyContent: 'space-between',
     padding: '30px 30px 28px',
     borderRadius: 20,
-    '&:nth-of-type(1)': { backgroundColor: tokens.color.uv300, color: '#fff' },
-    '&:nth-of-type(2)': { backgroundColor: '#fff', color: '#34343a' },
-    '&:nth-of-type(3)': { backgroundColor: '#07146380', color: '#fff' },
+    '&:nth-of-type(1)': { backgroundColor: tokens.color.uv300, color: tokens.color.neutral0 },
+    '&:nth-of-type(2)': { backgroundColor: tokens.color.neutral0, color: '#34343a' },
+    '&:nth-of-type(3)': { backgroundColor: alpha(tokens.color.uv800, 128 / 255), color: tokens.color.neutral0 },
     [COMPACT_DESKTOP]: { minHeight: 230, padding: 24 },
     [theme.breakpoints.down('md')]: { minHeight: 230, padding: 24 },
     [theme.breakpoints.down('sm')]: { minHeight: 190 },
@@ -166,7 +161,7 @@ const Pill = styled('span')(({ theme }) => ({
     minHeight: 78,
     padding: '16px 20px',
     borderRadius: tokens.radius.full,
-    border: '1px solid rgba(13,176,220,0.25)',
+    border: `1px solid ${alpha(tokens.color.uv300, 0.25)}`,
     background: 'var(--pill-fill)',
     color: 'var(--pill-color)',
     transform: 'rotate(var(--pill-angle))',
@@ -314,7 +309,7 @@ export default function PortfolioNumbersBehindSuccess() {
     return (
         <Section id="portfolio-numbers" ref={sectionRef} aria-labelledby="portfolio-numbers-heading">
             <noscript><style>{'#portfolio-numbers [data-numbers-reveal], #portfolio-numbers [data-numbers-pill] { visibility: visible !important; }'}</style></noscript>
-            <Inner>
+            <Container maxWidth="xl">
                 <Header>
                     <Title id="portfolio-numbers-heading" variant="h2" gradient={false} data-numbers-reveal>The Numbers<br />Behind Success</Title>
                     <div data-numbers-reveal>
@@ -329,7 +324,7 @@ export default function PortfolioNumbersBehindSuccess() {
                     <Stat data-numbers-reveal><Number>98<span>%</span></Number><StatDescription className="quality">Our commitment to quality shines through near 98.05%</StatDescription></Stat>
                     <Stat data-numbers-reveal><Number>23<span>K</span></Number><StatDescription className="growth">Organic growth brings in twenty-three thousand signup</StatDescription></Stat>
                 </Stats>
-            </Inner>
+            </Container>
             <PillField ref={fieldRef} aria-label="Agency qualities">
                 {PILLS.map(pill => (
                     <PillSlot key={pill.text} style={{

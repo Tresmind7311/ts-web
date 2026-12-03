@@ -124,7 +124,7 @@ const Eyebrow = styled('span')({
     fontWeight: 500,
     letterSpacing: '0.18em',
     textTransform: 'uppercase',
-    color: 'rgba(246,245,242,0.40)',
+    color: alpha(tokens.color.neutral50, 0.40),
     fontFamily: 'var(--font-mono)',
 });
 
@@ -134,7 +134,7 @@ const Headline = styled('h2')({
     fontWeight: 800,
     lineHeight: 1.0,
     letterSpacing: '-0.03em',
-    color: '#F6F5F2',
+    color: tokens.color.neutral50,
     maxWidth: '17ch',
     textAlign: 'center',
 });
@@ -144,7 +144,7 @@ const SubHead = styled('p')({
     fontSize: 'clamp(14px, 1.15vw, 18px)',
     fontWeight: 400,
     lineHeight: 1.7,
-    color: 'rgba(246,245,242,0.52)',
+    color: alpha(tokens.color.neutral50, 0.52),
     maxWidth: '500px',
     textAlign: 'center',
 });
@@ -337,7 +337,7 @@ const FooterRule = styled('div')({
     width: '100%',
     maxWidth: '820px',
     height: '1px',
-    background: 'rgba(246,245,242,0.10)',
+    background: alpha(tokens.color.neutral50, 0.10),
 });
 
 const NavRow = styled('nav')({
@@ -352,10 +352,10 @@ const NavLink = styled('a')({
     fontSize: '13px',
     fontWeight: 500,
     letterSpacing: '0.05em',
-    color: 'rgba(246,245,242,0.55)',
+    color: alpha(tokens.color.neutral50, 0.55),
     textDecoration: 'none',
     transition: 'color 180ms',
-    '&:hover': { color: '#F6F5F2' },
+    '&:hover': { color: tokens.color.neutral50 },
 });
 
 const BottomRow = styled('div')({
@@ -371,15 +371,15 @@ const BottomLink = styled('a')({
     fontSize: '12px',
     fontWeight: 400,
     letterSpacing: '0.03em',
-    color: 'rgba(246,245,242,0.38)',
+    color: alpha(tokens.color.neutral50, 0.38),
     textDecoration: 'none',
     transition: 'color 180ms',
-    '&:hover': { color: 'rgba(246,245,242,0.7)' },
+    '&:hover': { color: alpha(tokens.color.neutral50, 0.7) },
 });
 
 const Copyright = styled('span')({
     fontSize: '12px',
-    color: 'rgba(246,245,242,0.25)',
+    color: alpha(tokens.color.neutral50, 0.25),
     letterSpacing: '0.02em',
 });
 

@@ -339,10 +339,10 @@ export default function HeroSection() {
                                 maxWidth: '59vw',
                             },
                         }}
-                        textColor="#FFFFFF"
+                        textColor={tokens.color.neutral0}
                         borderColor="rgba(255,255,255,0.45)"
-                        gradientBorderStart="#0DB0DC"
-                        gradientBorderEnd="#0DB0DC"
+                        gradientBorderStart={tokens.color.uv300}
+                        gradientBorderEnd={tokens.color.uv300}
                         hoverBackgroundColor="transparent"
 
                         href="/contact"

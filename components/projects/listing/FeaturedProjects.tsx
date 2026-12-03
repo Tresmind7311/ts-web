@@ -93,7 +93,7 @@ const ArrowCircle = styled(Box)({
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'center',
-  color: '#fff',
+  color: tokens.color.neutral0,
   transition: 'transform 0.3s ease',
 });
 
@@ -155,7 +155,7 @@ export default function FeaturedProjects({ projects, servicesHubCopy = false }: 
             <Typography
               variant="h4"
               sx={{
-                color: '#fff', fontWeight: 600, lineHeight: 1.2,
+                color: tokens.color.neutral0, fontWeight: 600, lineHeight: 1.2,
                 fontSize: '55px'
               }}
             >
@@ -170,7 +170,7 @@ export default function FeaturedProjects({ projects, servicesHubCopy = false }: 
                 : 'Lorem ipsum dolor sit amet consectetur. Mol estie duis enim id nunc tempor feu a.'}
             </Typography>
             {servicesHubCopy ? (
-              <Typography variant="body2" sx={{ color: '#fff', fontWeight: 600, mt: 2 }}>
+              <Typography variant="body2" sx={{ color: tokens.color.neutral0, fontWeight: 600, mt: 2 }}>
                 View portfolio
               </Typography>
             ) : null}

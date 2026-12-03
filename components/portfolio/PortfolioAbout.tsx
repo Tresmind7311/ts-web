@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import Image from 'next/image';
+import Container from '@mui/material/Container';
 import { styled } from '@mui/material/styles';
 
 import Heading from '@/components/common/Heading';
@@ -11,16 +12,10 @@ import { tokens } from '@/theme/theme';
 
 const Section = styled('section')(({ theme }) => ({
     backgroundColor: '#f2fdff',
-    padding: '78px 40px 80px',
-    [theme.breakpoints.down('md')]: { padding: '64px 24px' },
-    [theme.breakpoints.down('sm')]: { padding: '48px 20px' },
+    padding: '78px 0 80px',
+    [theme.breakpoints.down('md')]: { padding: '64px 0' },
+    [theme.breakpoints.down('sm')]: { padding: '48px 0' },
 }));
-
-const Inner = styled('div')({
-    width: '100%',
-    maxWidth: 1284,
-    margin: '0 auto',
-});
 
 const Intro = styled('div')(({ theme }) => ({
     display: 'grid',
@@ -55,6 +50,8 @@ const Description = styled('p')(({ theme }) => ({
 
 const Gallery = styled('div')(({ theme }) => ({
     display: 'grid',
+    maxWidth: 1284,
+    marginInline: 'auto',
     gridTemplateColumns: 'minmax(0, 442fr) minmax(0, 442fr) minmax(0, 364fr)',
     alignItems: 'end',
     gap: 18,
@@ -132,7 +129,7 @@ export default function PortfolioAbout() {
 
     return (
         <Section ref={sectionRef} aria-labelledby="portfolio-about-heading">
-            <Inner>
+            <Container maxWidth="xl">
                 <Intro>
                     <Title id="portfolio-about-heading" variant="h2" data-about-text>About Tresmind</Title>
                     <Description data-about-text>
@@ -155,7 +152,7 @@ export default function PortfolioAbout() {
                         </div>
                     </Callout>
                 </Gallery>
-            </Inner>
+            </Container>
         </Section>
     );
 }

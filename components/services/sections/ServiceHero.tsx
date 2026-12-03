@@ -4,7 +4,7 @@ import Image from 'next/image';
 import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
-import { styled } from '@mui/material/styles';
+import { alpha, styled } from '@mui/material/styles';
 
 import { PrimaryButton, SecondaryButton } from '@/components/common/Button';
 import { tokens } from '@/theme/theme';
@@ -81,10 +81,10 @@ const HeroContainer = styled(Container)(({ theme }) => ({
 const BreadcrumbSlot = styled(Box)(({ theme }) => ({
     position: 'absolute',
     top: '16px',
-    left: theme.spacing(3),
+    left: theme.spacing(5),
     zIndex: 2,
     '& ol': { marginBottom: 0 },
-    [theme.breakpoints.down('sm')]: { top: '4px' },
+    [theme.breakpoints.down('sm')]: { top: '4px', left: '15px' },
 }));
 
 const Content = styled(Box)(({ theme }) => ({
@@ -196,7 +196,7 @@ const Visual = styled(Box)(({ theme }) => ({
 const HeroImage = styled(Image)({
     objectFit: 'contain',
     objectPosition: 'center',
-    filter: 'drop-shadow(0 24px 34px rgba(7, 20, 99, 0.10))',
+    filter: `drop-shadow(0 24px 34px ${alpha(tokens.color.uv800, 0.10)})`,
 });
 
 export default function ServiceHero({ data, breadcrumbs, headingId }: ServiceHeroProps) {

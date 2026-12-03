@@ -2,26 +2,24 @@
 
 import { styled } from '@mui/material/styles';
 import Box from '@mui/material/Box';
+import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 import { Project } from '@/data/projects/types';
 import { tokens } from '@/theme/theme';
 import { alpha } from '@mui/material/styles';
 
 const Root = styled(Box)(({ theme }) => ({
-  padding: '96px 40px',
+  padding: '96px 0',
   background: tokens.color.uv800,
   [theme.breakpoints.down('md')]: {
-    padding: '64px 20px',
+    padding: '64px 0',
   },
 }));
 
-const Inner = styled(Box)({
-  maxWidth: '1200px',
-  margin: '0 auto',
-});
-
 const Grid = styled(Box)(({ theme }) => ({
   display: 'grid',
+  maxWidth: 1200,
+  marginInline: 'auto',
   gridTemplateColumns: 'repeat(4, 1fr)',
   gap: '24px',
   [theme.breakpoints.down('md')]: {
@@ -58,7 +56,7 @@ export default function ProjectResults({ project }: Props) {
 
   return (
     <Root>
-      <Inner>
+      <Container maxWidth="xl">
         <ResultsLabel variant="overline">
           Results
         </ResultsLabel>
@@ -77,7 +75,7 @@ export default function ProjectResults({ project }: Props) {
             </StatCard>
           ))}
         </Grid>
-      </Inner>
+      </Container>
     </Root>
   );
 }

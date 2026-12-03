@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import Image from 'next/image';
+import Container from '@mui/material/Container';
 import Link from 'next/link';
 import { styled } from '@mui/material/styles';
 import { gsap, ScrollTrigger } from '@/lib/gsap';
@@ -12,18 +13,16 @@ const WORKS = approvedProjects.slice(6, 10);
 
 const Section = styled('section')(({ theme }) => ({
     background: '#f2fcff',
-    padding: '63px 40px 40px',
-    [theme.breakpoints.down('md')]: { padding: '40px 24px' },
-    [theme.breakpoints.down('sm')]: { padding: '24px 16px' },
+    padding: '63px 0 40px',
+    [theme.breakpoints.down('md')]: { padding: '40px 0' },
+    [theme.breakpoints.down('sm')]: { padding: '24px 0' },
 }));
 
-const Content = styled('div')(({ theme }) => ({
-    maxWidth: 1360,
-    margin: '0 auto',
-    padding: '0 40px 50px',
+const Content = styled(Container)(({ theme }) => ({
+    paddingBottom: 50,
     background: tokens.color.neutral0,
-    [theme.breakpoints.down('md')]: { padding: '0 24px 36px' },
-    [theme.breakpoints.down('sm')]: { padding: '0 16px 28px' },
+    [theme.breakpoints.down('md')]: { paddingBottom: 36 },
+    [theme.breakpoints.down('sm')]: { paddingBottom: 28 },
 }));
 
 const Heading = styled('h2')(({ theme }) => ({
@@ -75,7 +74,7 @@ const Heading = styled('h2')(({ theme }) => ({
     },
 }));
 
-const Stack = styled('div')({ position: 'relative' });
+const Stack = styled('div')({ position: 'relative', maxWidth: 1280, margin: '0 auto' });
 const CardSlot = styled('div')({ position: 'relative', perspective: 1000 });
 const Card = styled('article')({
     position: 'relative',
@@ -222,7 +221,7 @@ export default function PortfolioRecentWorks() {
                         sizes="(max-width: 1390px) 25vw, 350px" loading="eager" />
                 </span>KS</span>
             </Heading>
-            <Content>
+            <Content maxWidth="xl">
                 <Stack ref={stackRef}>
                     {WORKS.map((work, index) => (
                         <CardSlot data-work-slot key={work.title} style={{ zIndex: index + 1 }}>

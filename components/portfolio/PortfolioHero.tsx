@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import Container from '@mui/material/Container';
 import { styled } from '@mui/material/styles';
 
 import Heading from '@/components/common/Heading';
@@ -19,10 +20,10 @@ const Section = styled('section')({
 const Content = styled('div')(({ theme }) => ({
     maxWidth: 1000,
     margin: '0 auto',
-    padding: '72px 24px 30px',
+    padding: '72px 0 30px',
     textAlign: 'center',
-    [theme.breakpoints.down('md')]: { padding: '56px 24px 32px' },
-    [theme.breakpoints.down('sm')]: { padding: '40px 20px 28px' },
+    [theme.breakpoints.down('md')]: { padding: '56px 0 32px' },
+    [theme.breakpoints.down('sm')]: { padding: '40px 0 28px' },
 }));
 
 const HeroHeading = styled(Heading)(({ theme }) => ({
@@ -68,20 +69,21 @@ const Cards = styled('div')(({ theme }) => ({
     alignItems: 'end',
     gap: 20,
     width: '100%',
-    maxWidth: 1440,
+    maxWidth: 1360,
     margin: '0 auto',
-    padding: '0 40px 40px',
+    paddingTop: 0,
+    paddingBottom: 40,
     [theme.breakpoints.down('md')]: {
         gridTemplateColumns: 'repeat(6, minmax(0, 1fr))',
         gap: 16,
-        padding: '0 24px 32px',
+        paddingBottom: 32,
         '& > *': { gridColumn: 'span 2' },
         '& > :nth-of-type(4), & > :nth-of-type(5)': { gridColumn: 'span 3' },
     },
     [theme.breakpoints.down('sm')]: {
         gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
         gap: 14,
-        padding: '0 20px 28px',
+        paddingBottom: 28,
         '& > *': { gridColumn: 'span 1' },
         '& > :first-of-type': { gridColumn: '1 / -1', maxWidth: 325, width: '100%', justifySelf: 'center' },
         '& > :nth-of-type(4)': { gridColumn: '1 / -1', width: '100%', maxWidth: 210, justifySelf: 'center' },
@@ -188,7 +190,7 @@ function GlobalCard() {
 export default function PortfolioHero() {
     return (
         <Section aria-labelledby="portfolio-hero-heading">
-            <Content>
+            <Container maxWidth="xl"><Content>
                 <HeroHeading id="portfolio-hero-heading" variant="h1" gradient={false}>
                     Work that ships, and works
                 </HeroHeading>
@@ -197,14 +199,14 @@ export default function PortfolioHero() {
                     <PrimaryButton component="a" href="/contact">Start your project</PrimaryButton>
                     <SecondaryButton component="a" href="/contact">Request a consultation</SecondaryButton>
                 </Actions>
-            </Content>
-            <Cards>
+            </Content></Container>
+            <Container maxWidth="xl"><Cards>
                 <ImageCard src="/images/Portfolio/Next-Generation.png" alt="Two colleagues reviewing ideas on a tablet" width={325} height={338} />
                 <ClientsCard />
                 <ImageCard src="/images/Portfolio/Transparent-Growth.png" alt="" width={210} height={211} />
                 <ImageCard src="/images/Portfolio/Trusted-Growth.png" alt="" width={210} height={258} />
                 <GlobalCard />
-            </Cards>
+            </Cards></Container>
         </Section>
     );
 }

@@ -357,7 +357,14 @@ let theme = createTheme({
 
         MuiContainer: {
             styleOverrides: {
-                root: { paddingLeft: '24px', paddingRight: '24px' },
+                root: ({ theme, ownerState }) => ownerState.disableGutters ? {} : {
+                    paddingLeft: '15px',
+                    paddingRight: '15px',
+                    [theme.breakpoints.up('sm')]: {
+                        paddingLeft: '20px',
+                        paddingRight: '20px',
+                    },
+                },
             },
         },
     },

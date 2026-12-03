@@ -19,9 +19,9 @@ import QueryStatsIcon from '@mui/icons-material/QueryStats';
 // ─── Nav data ─────────────────────────────────────────────────────
 const NAV_LINKS = [
     { label: 'Home', href: '/' },
-    { label: 'About', href: '/about' },
     { label: 'Services', href: '/services' },
     { label: 'Portfolio', href: '/portfolio' },
+    { label: 'About Us', href: '/about' },
     { label: 'Contact', href: '/contact' },
 ];
 // ═══════════════════════════════════════════════════════════════════
@@ -58,8 +58,8 @@ const NavRoot = styled('header')<{ scrolled: number; visible: number; dark: numb
         : 'radial-gradient(ellipse at 25% 50%, rgba(14, 165, 190, 0.06), transparent 65%)',
     backdropFilter: scrolled ? 'blur(12px) saturate(1.4)' : 'none',
     WebkitBackdropFilter: scrolled ? 'blur(12px) saturate(1.4)' : 'none',
-    color: glass || dark ? '#fff' : '#121343',
-    '--navbar-accent': glass || dark ? '#fff' : '#071463',
+    color: glass || dark ? tokens.color.neutral0 : '#121343',
+    '--navbar-accent': glass || dark ? tokens.color.neutral0 : tokens.color.uv800,
     '& img': { filter: glass || dark ? 'brightness(0) invert(1)' : 'none' },
     transform: visible ? 'translateY(0)' : 'translateY(-100%)',
     visibility: visible ? 'visible' : 'hidden',
@@ -72,8 +72,8 @@ const NavRoot = styled('header')<{ scrolled: number; visible: number; dark: numb
         pointerEvents: 'auto',
         ...(glass ? {
             backgroundColor: dark ? 'transparent' : '#f7fafc',
-            color: dark ? '#fff' : '#121343',
-            '--navbar-accent': dark ? '#fff' : '#071463',
+            color: dark ? tokens.color.neutral0 : '#121343',
+            '--navbar-accent': dark ? tokens.color.neutral0 : tokens.color.uv800,
             '& img': { filter: dark ? 'brightness(0) invert(1)' : 'none' },
         } : {}),
     },
@@ -146,15 +146,15 @@ const ServicesDropdown = styled(Box)(({ theme }) => ({
     top: '100%',
     left: '50%',
     transform: 'translateX(-50%)',
-    width: `calc(100% - ${theme.spacing(6)})`,
-    maxWidth: `calc(${theme.breakpoints.values.xl}px - ${theme.spacing(6)})`,
+    width: `calc(100% - ${theme.spacing(10)})`,
+    maxWidth: `calc(${theme.breakpoints.values.xl}px - ${theme.spacing(10)})`,
     maxHeight: 'calc(100dvh - var(--navbar-height))',
     overflowY: 'auto',
     overscrollBehaviorY: 'contain',
     padding: 'clamp(10px, 1vw, 16px)',
     border: `1px solid ${alpha(tokens.color.uv300, 0.2)}`,
     borderRadius: '28px',
-    background: 'linear-gradient(145deg, #ffffff 5%, #f5faff 100%)',
+    background: `linear-gradient(145deg, ${tokens.color.neutral0} 5%, #f5faff 100%)`,
     boxShadow: '0 22px 70px rgba(16, 45, 105, 0.16)',
     color: tokens.color.ink900,
     zIndex: 10,
@@ -235,7 +235,7 @@ const ServiceCard = styled(Box)(({ theme }) => ({
     padding: 'clamp(12px, 1.15vw, 18px)',
     border: `1px solid ${alpha(tokens.color.uv300, 0.16)}`,
     borderRadius: '18px',
-    background: 'rgba(255, 255, 255, 0.72)',
+    background: alpha(tokens.color.neutral0, 0.72),
     boxShadow: '0 4px 14px rgba(18, 48, 106, 0.035)',
     transition: `border-color ${tokens.motion.fast} ${tokens.motion.ease}, box-shadow ${tokens.motion.fast} ${tokens.motion.ease}, transform ${tokens.motion.fast} ${tokens.motion.ease}`,
     '&:hover, &:focus-within': {
@@ -316,7 +316,7 @@ const QuoteLink = styled('a')(({ theme }) => ({
     padding: '0 20px',
     borderRadius: '12px',
     background: 'linear-gradient(100deg, #10136c 0%, #04b6d8 80%)',
-    color: '#fff',
+    color: tokens.color.neutral0,
     fontFamily: 'var(--font-body)',
     fontSize: '16px',
     fontWeight: 600,
@@ -772,14 +772,14 @@ export default function Navbar() {
                                         <Box id="mobile-services-submenu" sx={{ pl: 2, pb: 2 }}>
                                             {serviceMenu.map(category => <Box key={category.label} sx={{ borderBottom: `1px solid ${tokens.color.borderSubtle}` }}>
                                                 <Box sx={{ display: 'flex', alignItems: 'center' }}>
-                                                    {'href' in category ? <Box component="a" href={category.href} onClick={closeDrawer} sx={{ flex: 1, py: 1.5, color: tokens.color.ink900, textDecoration: 'none', fontWeight: 600, '&:focus-visible': { outline: '2px solid #071463' } }}>{category.label}</Box>
+                                                    {'href' in category ? <Box component="a" href={category.href} onClick={closeDrawer} sx={{ flex: 1, py: 1.5, color: tokens.color.ink900, textDecoration: 'none', fontWeight: 600, '&:focus-visible': { outline: `2px solid ${tokens.color.uv800}` } }}>{category.label}</Box>
                                                         : <Box sx={{ flex: 1, py: 1.5, color: tokens.color.ink900, fontWeight: 600 }}>{category.label}</Box>}
                                                     {category.children.length > 0 && <IconButton aria-label={`Toggle ${category.label} sub-services`} aria-expanded={expandedCategory === category.label} aria-controls={`mobile-category-${serviceMenu.indexOf(category)}`} onClick={() => setExpandedCategory(current => current === category.label ? null : category.label)} sx={{ minWidth: 44, minHeight: 44, color: tokens.color.ink900 }}>⌄</IconButton>}
                                                 </Box>
                                                 {expandedCategory === category.label && <Box id={`mobile-category-${serviceMenu.indexOf(category)}`} sx={{ pl: 2, pb: 1 }}>
                                                     {category.children.map(child => typeof child === 'string'
                                                         ? <Box key={child} aria-disabled="true" sx={{ py: 1.25, color: '#697586', fontSize: '14px' }}>{child} (Coming soon)</Box>
-                                                        : <Box key={child.href} component="a" href={child.href} onClick={closeDrawer} sx={{ display: 'block', py: 1.25, color: tokens.color.ink900, fontSize: '14px', textDecoration: 'none', '&:focus-visible': { outline: '2px solid #071463' } }}>{child.label}</Box>)}
+                                                        : <Box key={child.href} component="a" href={child.href} onClick={closeDrawer} sx={{ display: 'block', py: 1.25, color: tokens.color.ink900, fontSize: '14px', textDecoration: 'none', '&:focus-visible': { outline: `2px solid ${tokens.color.uv800}` } }}>{child.label}</Box>)}
                                                 </Box>}
                                             </Box>)}
                                         </Box>

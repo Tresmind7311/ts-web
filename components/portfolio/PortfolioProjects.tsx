@@ -7,8 +7,9 @@ import Image from 'next/image';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import NorthEastIcon from '@mui/icons-material/NorthEast';
 import Box from '@mui/material/Box';
+import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
-import { styled } from '@mui/material/styles';
+import { alpha, styled } from '@mui/material/styles';
 
 import { SecondaryButton } from '@/components/common/Button';
 import { tokens } from '@/theme/theme';
@@ -27,21 +28,15 @@ const FILTERS: FilterValue[] = [
 
 const Section = styled('section')(({ theme }) => ({
     background: '#eff8fc',
-    padding: '75px 40px 88px',
+    padding: '75px 0 88px',
 
     [theme.breakpoints.down('md')]: {
-        padding: '50px 24px 72px',
+        padding: '50px 0 72px',
     },
 
     [theme.breakpoints.down('sm')]: {
-        padding: '50px 16px 56px',
+        padding: '50px 0 56px',
     },
-}));
-
-const Inner = styled(Box)(() => ({
-    width: '100%',
-    maxWidth: '1184px',
-    margin: '0 auto',
 }));
 
 const Filters = styled(Box)(({ theme }) => ({
@@ -60,8 +55,8 @@ const Filters = styled(Box)(({ theme }) => ({
     [theme.breakpoints.down('sm')]: {
         flexWrap: 'nowrap',
         overflowX: 'auto',
-        marginInline: '-16px',
-        paddingInline: '16px',
+        marginInline: '-15px',
+        paddingInline: '15px',
         paddingBottom: '6px',
         marginBottom: '40px',
         scrollbarWidth: 'none',
@@ -115,6 +110,8 @@ const FilterButton = styled('button', {
 
 const ProjectsGrid = styled(Box)(({ theme }) => ({
     display: 'grid',
+    maxWidth: 1184,
+    marginInline: 'auto',
     gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
     gap: '36px',
     alignItems: 'start',
@@ -175,14 +172,14 @@ const Card = styled(Link)(({ theme }) => ({
             '&:hover': {
                 height: '366px',
                 boxShadow:
-                    '0 12px 22px rgba(7, 20, 99, 0.16), 0 3px 6px rgba(7, 20, 99, 0.08)',
+                    `0 12px 22px ${alpha(tokens.color.uv800, 0.16)}, 0 3px 6px ${alpha(tokens.color.uv800, 0.08)}`,
             },
         },
 
         '&:focus-visible': {
             height: '366px',
             boxShadow:
-                '0 12px 22px rgba(7, 20, 99, 0.16), 0 3px 6px rgba(7, 20, 99, 0.08)',
+                `0 12px 22px ${alpha(tokens.color.uv800, 0.16)}, 0 3px 6px ${alpha(tokens.color.uv800, 0.08)}`,
         },
     },
 
@@ -498,7 +495,7 @@ export default function PortfolioProjects() {
 
     return (
         <Section id="portfolio-projects">
-            <Inner>
+            <Container maxWidth="xl">
                 <Filters
                     role="group"
                     aria-label="Filter portfolio projects"
@@ -590,7 +587,7 @@ export default function PortfolioProjects() {
                         {showAll ? 'All case studies shown' : 'View all case studies'}
                     </SecondaryButton>
                 </BottomAction>
-            </Inner>
+            </Container>
         </Section>
     );
 }

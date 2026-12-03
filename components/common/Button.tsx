@@ -2,7 +2,7 @@
 
 import Button from '@mui/material/Button';
 import type { ButtonProps } from '@mui/material/Button';
-import { keyframes, styled } from '@mui/material/styles';
+import { alpha, keyframes, styled } from '@mui/material/styles';
 import type { CSSObject, Theme } from '@mui/material/styles';
 import type { ElementType } from 'react';
 
@@ -49,12 +49,12 @@ const borderRotate = keyframes`
 const clickPulse = keyframes`
     0% {
         box-shadow:
-            0 0 0 0 rgba(13, 176, 220, 0.24),
+            0 0 0 0 ${alpha(tokens.color.uv300, 0.24)},
             var(--button-rest-shadow);
     }
     100% {
         box-shadow:
-            0 0 0 10px rgba(13, 176, 220, 0),
+            0 0 0 10px ${alpha(tokens.color.uv300, 0)},
             var(--button-rest-shadow);
     }
 `;
@@ -80,9 +80,9 @@ function buttonStyles(
     primary: boolean,
 ): CSSObject {
     const text = props.textColor ?? (primary ? tokens.color.neutral0 : '#194876');
-    const border = props.borderColor ?? (primary ? 'transparent' : '#071463');
-    const start = props.gradientBorderStart ?? props.hoverBorderStart ?? '#071463';
-    const end = props.gradientBorderEnd ?? props.hoverBorderEnd ?? '#0DB0DC';
+    const border = props.borderColor ?? (primary ? 'transparent' : tokens.color.uv800);
+    const start = props.gradientBorderStart ?? props.hoverBorderStart ?? tokens.color.uv800;
+    const end = props.gradientBorderEnd ?? props.hoverBorderEnd ?? tokens.color.uv300;
 
     const fill = props.backgroundColor === undefined
         ? (primary ? primaryGradient : solid('transparent'))
@@ -121,7 +121,7 @@ function buttonStyles(
     return {
         '--button-border-angle': '0deg',
         '--button-rest-shadow': primary
-            ? '0 12px 30px rgba(7, 20, 99, 0.16)'
+            ? `0 12px 30px ${alpha(tokens.color.uv800, 0.16)}`
             : '0 0 0 0 transparent',
 
         position: 'relative',
@@ -147,7 +147,7 @@ function buttonStyles(
         [hover]: {
             transform: 'translateY(-1px)',
             boxShadow: primary
-                ? '0 16px 38px rgba(7, 20, 99, 0.22)'
+                ? `0 16px 38px ${alpha(tokens.color.uv800, 0.22)}`
                 : 'var(--button-rest-shadow)',
             animation: opaquePrimary ? rotation : 'none',
         },

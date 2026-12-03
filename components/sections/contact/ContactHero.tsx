@@ -31,11 +31,11 @@ const CONTACT_ITEMS = [
 const HeroSection = styled('section')({
     position: 'relative', background: "url('/images/contact-hero-background.jpg') center top / cover", color: tokens.color.ink900
 });
-const HeroIntro = styled('div')(({ theme }) => ({
-    position: 'relative', minHeight: 590, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '200px 24px 50px', [theme.breakpoints.down('md')]: {
-        minHeight: 540, padding: '130px 24px 80px'
+const HeroIntro = styled(Container)(({ theme }) => ({
+    position: 'relative', minHeight: 590, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', paddingTop: 200, paddingBottom: 50, [theme.breakpoints.down('md')]: {
+        minHeight: 540, paddingTop: 130, paddingBottom: 80
     }, [theme.breakpoints.down('sm')]: {
-        minHeight: 520, padding: '110px 16px 64px'
+        minHeight: 520, paddingTop: 110, paddingBottom: 64
     }
 }));
 const Eyebrow = styled('p')(({ theme }) => ({
@@ -69,7 +69,7 @@ const ContactStrip = styled(Container)(({ theme }) => ({
         gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 28,
         '& > :last-child': { gridColumn: '1 / -1' }
     }, [theme.breakpoints.down('sm')]: {
-        gridTemplateColumns: '1fr', paddingInline: 24
+        gridTemplateColumns: '1fr'
     }
 }));
 const ContactLink = styled('a')({
@@ -82,10 +82,10 @@ const ContactLink = styled('a')({
     }
 });
 const FormSection = styled('section')(({ theme }) => ({
-    background: "url('/images/contact-hero-background.jpg') center / cover", borderRadius: '60px 60px 0 0', padding: '126px 24px 56px', [theme.breakpoints.down('md')]: {
-        padding: '72px 24px 48px', borderRadius: '40px 40px 0 0'
+    background: "url('/images/contact-hero-background.jpg') center / cover", borderRadius: '60px 60px 0 0', padding: '126px 0 56px', [theme.breakpoints.down('md')]: {
+        padding: '72px 0 48px', borderRadius: '40px 40px 0 0'
     }, [theme.breakpoints.down('sm')]: {
-        padding: '48px 16px 32px', borderRadius: '28px 28px 0 0'
+        padding: '48px 0 32px', borderRadius: '28px 28px 0 0'
     }
 }));
 const FormCard = styled('form')(({ theme }) => ({
@@ -248,11 +248,9 @@ export default function ContactHero() {
     return (<>
         <HeroSection aria-labelledby="contact-hero-heading">
             <ContactLocations />
-            <HeroIntro><Eyebrow>Let&apos;s connect</Eyebrow><HeroHeading id="contact-hero-heading" variant="h1">Talk to our team</HeroHeading><Description>We work remotely with clients across the United States, United Kingdom, Europe, Australia, the UAE and Saudi Arabia. Send a message and we will arrange a call at a time that suits your time zone.</Description><Actions><PrimaryButton component="a" href="#contact-form">Start your project</PrimaryButton><SecondaryButton component="a" href="#contact-form">Request a consultation</SecondaryButton></Actions></HeroIntro>
-            <ContactStrip maxWidth={false} sx={{
-                maxWidth: 1328
-            }}>{CONTACT_ITEMS.map(item => <ContactLink key={item.label} href={item.href} aria-label={item.label + ': ' + item.value}><Image src="/images/send-icon.svg" alt="" width={48} height={48} /><span><strong>{item.label}</strong>{item.value}</span></ContactLink>)}</ContactStrip>
-        </HeroSection><FormSection aria-labelledby="contact-form-heading">                    <FormCard id="contact-form" action={formAction}>
+            <HeroIntro maxWidth="xl"><Eyebrow>Let&apos;s connect</Eyebrow><HeroHeading id="contact-hero-heading" variant="h1">Talk to our team</HeroHeading><Description>We work remotely with clients across the United States, United Kingdom, Europe, Australia, the UAE and Saudi Arabia. Send a message and we will arrange a call at a time that suits your time zone.</Description><Actions><PrimaryButton component="a" href="#contact-form">Start your project</PrimaryButton><SecondaryButton component="a" href="#contact-form">Request a consultation</SecondaryButton></Actions></HeroIntro>
+            <ContactStrip maxWidth="xl">{CONTACT_ITEMS.map(item => <ContactLink key={item.label} href={item.href} aria-label={item.label + ': ' + item.value}><Image src="/images/send-icon.svg" alt="" width={48} height={48} /><span><strong>{item.label}</strong>{item.value}</span></ContactLink>)}</ContactStrip>
+        </HeroSection><FormSection aria-labelledby="contact-form-heading"><Container maxWidth="xl"><FormCard id="contact-form" action={formAction}>
             <div aria-hidden="true" style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clipPath: 'inset(50%)' }}>
                 <label>Website<input name="website" type="text" tabIndex={-1} autoComplete="off" /></label>
             </div>
@@ -327,6 +325,6 @@ export default function ContactHero() {
                     We use your details only to reply to your enquiry.
                 </span>
             </PrivacyText>
-        </FormCard>
+        </FormCard></Container>
         </FormSection></>);
 }

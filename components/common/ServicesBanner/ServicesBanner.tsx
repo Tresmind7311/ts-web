@@ -5,12 +5,13 @@ import { styled, alpha } from '@mui/material/styles';
 import { gsap } from '@/lib/gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
 import type { ServicesBannerProps } from './types';
+import { tokens } from '@/theme/theme';
 
 // ─── Brand gradient ───────────────────────────────────────────────────────────
-const GRAD_START = '#071463';
-const GRAD_END   = '#0DB0DC';
+const GRAD_START = tokens.color.uv800;
+const GRAD_END   = tokens.color.uv300;
 const GRAD       = `linear-gradient(95deg, ${GRAD_START} 0%, ${GRAD_END} 100%)`;
-const TEXT_MUTED = '#525252';
+const TEXT_MUTED = tokens.color.textmuted800;
 
 // ─── Styles ───────────────────────────────────────────────────────────────────
 const Root = styled('section')({
@@ -130,7 +131,7 @@ const btnBase = {
 const PrimaryBtn = styled('a')({
     ...btnBase,
     background: GRAD,
-    color     : '#fff',
+    color     : tokens.color.neutral0,
     border    : '2px solid transparent',
     boxShadow : `0 2px 14px ${alpha(GRAD_START, 0.22)}`,
     '&:hover' : {
@@ -142,12 +143,12 @@ const PrimaryBtn = styled('a')({
 
 const SecondaryBtn = styled('a')({
     ...btnBase,
-    background    : 'rgba(255,255,255,0.82)',
+    background    : alpha(tokens.color.neutral0, 0.82),
     color         : GRAD_START,
     border        : `1.5px solid ${alpha(GRAD_START, 0.22)}`,
     backdropFilter: 'blur(8px)',
     '&:hover'     : {
-        background  : '#fff',
+        background  : tokens.color.neutral0,
         borderColor : GRAD_END,
         color       : GRAD_END,
         transform   : 'translateY(-2px)',
@@ -232,7 +233,7 @@ export default function ServicesBanner({
     }, [smallLabel]);
 
     const overlayOpacity = backgroundOverlay?.opacity ?? 0;
-    const overlayColor   = backgroundOverlay?.color   ?? 'rgba(255,255,255,0)';
+    const overlayColor   = backgroundOverlay?.color   ?? alpha(tokens.color.neutral0, 0);
 
     return (
         <Root

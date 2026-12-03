@@ -307,8 +307,8 @@ export default function ServiceCardsSection({
                     <ButtonWrap>
                         <SecondaryButton
                             type="button"
-                            textColor="#FFFFFF"
-                            borderColor="#FFFFFF"
+                            textColor={tokens.color.neutral0}
+                            borderColor={tokens.color.neutral0}
                             onClick={() => setExpanded(true)}
                             aria-expanded={expanded}
                             aria-controls={`${id}-grid`}

@@ -1,6 +1,6 @@
 'use client';
 
-import { styled } from '@mui/material/styles';
+import { alpha, styled } from '@mui/material/styles';
 import Box from '@mui/material/Box';
 
 import DesignServicesOutlinedIcon from '@mui/icons-material/DesignServicesOutlined';
@@ -10,6 +10,7 @@ import ManageSearchOutlinedIcon from '@mui/icons-material/ManageSearchOutlined';
 
 import type { SvgIconComponent } from '@mui/icons-material';
 import { ProjectCategory } from '@/data/projects/types';
+import { tokens } from '@/theme/theme';
 
 const ALL_CATEGORIES: ProjectCategory[] = [
   'Design',
@@ -31,7 +32,7 @@ const FilterWrap = styled(Box)({
   gap: '10px',
 });
 
-const ACTIVE_COLOR = '#071463';
+const ACTIVE_COLOR = tokens.color.uv800;
 
 const Pill = styled('button', {
   shouldForwardProp: (prop) => prop !== 'active',
@@ -46,14 +47,14 @@ const Pill = styled('button', {
 
   border: `2px solid ${active
       ? ACTIVE_COLOR
-      : 'rgba(7, 20, 99, 0.25)'
+      : alpha(tokens.color.uv800, 0.25)
     }`,
 
   background: 'transparent',
 
   color: active
     ? ACTIVE_COLOR
-    : 'rgba(7, 20, 99, 0.32)',
+    : alpha(tokens.color.uv800, 0.32),
 
   fontSize: '1rem',
   fontWeight: 500,
