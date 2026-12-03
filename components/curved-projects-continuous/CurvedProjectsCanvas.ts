@@ -1,7 +1,7 @@
 export interface CanvasProject {
     title: string;
     image: string;
-    href: string;
+    href?: string;
     tag?: string;
 }
 
@@ -14,7 +14,7 @@ interface CardMetric {
 interface ProjectCanvasOptions {
     canvas: HTMLCanvasElement;
     track: HTMLDivElement;
-    cards: (HTMLAnchorElement | null)[];
+    cards: (HTMLElement | null)[];
     projects: CanvasProject[];
 }
 
@@ -195,7 +195,7 @@ export default class CurvedProjectsCanvasRenderer {
     private readonly cardCanvas: HTMLCanvasElement;
     private readonly cardContext: CanvasRenderingContext2D;
     private readonly track: HTMLDivElement;
-    private cards: (HTMLAnchorElement | null)[];
+    private cards: (HTMLElement | null)[];
     private projects: CanvasProject[];
     private readonly images = new Map<string, HTMLImageElement>();
 
@@ -257,7 +257,7 @@ export default class CurvedProjectsCanvasRenderer {
         this.loadImages();
     }
 
-    public setContent(cards: (HTMLAnchorElement | null)[], projects: CanvasProject[]) {
+    public setContent(cards: (HTMLElement | null)[], projects: CanvasProject[]) {
         this.cards    = cards;
         this.projects = projects;
         this.loadImages();

@@ -11,13 +11,15 @@ import { tokens } from '@/theme/theme';
 export interface Project {
     title: string;
     image: string;
-    href: string;
+    href?: string;
+    description?: string;
     tag?: string;
 }
 
 interface CurvedProjectsContinuousProps {
     projects: Project[];
     sectionLabel?: string;
+    heading?: string;
 }
 
 const LEADING_BUFFER_COUNT = 2;
@@ -192,9 +194,23 @@ const DomMedia = styled('div')({
     },
 });
 
+const CardCopy = styled('div')({
+    position: 'absolute',
+    inset: 'auto 0 0',
+    zIndex: 2,
+    padding: 'clamp(22px, 3vw, 44px)',
+    color: tokens.color.neutral0,
+    background: 'linear-gradient(transparent, rgba(0, 0, 0, .88))',
+    fontFamily: 'var(--font-body)',
+    '& h3': { margin: 0, fontSize: 'clamp(22px, 2.5vw, 38px)' },
+    '& p': { margin: '8px 0 0', fontSize: 'clamp(14px, 1.2vw, 18px)', lineHeight: 1.45 },
+    '@media (prefers-reduced-motion: reduce)': { position: 'absolute' },
+});
+
 export default function CurvedProjectsContinuous({
     projects,
     sectionLabel = 'Featured projects',
+    heading = 'Our Portfolio',
 }: CurvedProjectsContinuousProps) {
     const projectCount = projects.length;
     const leadingBufferCount =
@@ -227,7 +243,7 @@ export default function CurvedProjectsContinuous({
     const headingRef = useRef<HTMLHeadingElement>(null);
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const trackRef = useRef<HTMLDivElement>(null);
-    const cardRefs = useRef<(HTMLAnchorElement | null)[]>([]);
+    const cardRefs = useRef<(HTMLElement | null)[]>([]);
 
     useEffect(() => {
         const section = sectionRef.current;
@@ -397,17 +413,20 @@ export default function CurvedProjectsContinuous({
 
     return (
         <Section ref={sectionRef} aria-label={sectionLabel}>
-            <Heading ref={headingRef}>Our Portfolio</Heading>
+            <Heading ref={headingRef}>{heading}</Heading>
             <CanvasLayer ref={canvasRef} aria-hidden="true" />
 
             <DomStage>
                 <DomTrack ref={trackRef}>
                     {loopedProjects.map((project, index) => (
                         <DomCard
-                            key={`${project.href}-${index}`}
+                            key={`${project.href ?? project.title}-${index}`}
                             ref={(element) => { cardRefs.current[index] = element; }}
+                            as={project.href ? 'a' : 'div'}
                             href={project.href}
-                            aria-label={`View ${project.title}`}
+                            aria-label={project.href ? `View ${project.title}` : undefined}
+                            aria-hidden={index < startIndex || index >= startIndex + projectCount ? true : undefined}
+                            tabIndex={project.href && (index < startIndex || index >= startIndex + projectCount) ? -1 : undefined}
                         >
                             <DomMedia data-dom-media="true">
                                 <img
@@ -422,6 +441,7 @@ export default function CurvedProjectsContinuous({
                                     decoding="async"
                                 />
                             </DomMedia>
+                            {project.description && <CardCopy><h3>{project.title}</h3><p>{project.description}</p></CardCopy>}
                         </DomCard>
                     ))}
                 </DomTrack>

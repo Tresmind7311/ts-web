@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     return [
         '/',
         '/services',
+        '/about',
         '/services/mobile-app-development',
         '/services/ai-development',
         '/services/software-development',

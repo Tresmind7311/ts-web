@@ -12,21 +12,38 @@ import { tokens } from '@/theme/theme';
 type ClientLogo = {
     name: string;
     src: string;
-    x: number;
-    y: number;
     depth: number;
 };
 
-// Coordinates describe the desktop composition. New entries need only registry data.
+// Keep filenames exact; new files have no verified client names in this registry.
 const CLIENT_LOGOS: ClientLogo[] = [
-    { name: 'Coupon & U', src: '/images/clients/Coupon & U.png', x: 15, y: 37, depth: 0.8 },
-    { name: 'Fitness By Gracie', src: '/images/clients/Fitness By Gracie.png', x: 48, y: 18, depth: 1 },
-    { name: 'Groccee', src: '/images/clients/Groccee.png', x: 79, y: 33, depth: 0.85 },
-    { name: 'Mufeed', src: '/images/clients/Mufeed.png', x: 35, y: 51, depth: 1.1 },
-    { name: 'Red Mechanic', src: '/images/clients/Red Mechanic.png', x: 67, y: 57, depth: 1.05 },
-    { name: 'Sahara Tracing', src: '/images/clients/Sahara Tracing.png', x: 20, y: 79, depth: 0.9 },
-    { name: 'U name it', src: '/images/clients/U name it.png', x: 83, y: 79, depth: 0.95 },
+    { name: 'Coupon & U', src: '/images/clients/Coupon & U.png', depth: 0.8 },
+    { name: 'Fitness By Gracie', src: '/images/clients/Fitness By Gracie.png', depth: 1 },
+    { name: 'Groccee', src: '/images/clients/Groccee.png', depth: 0.85 },
+    { name: 'Mufeed', src: '/images/clients/Mufeed.png', depth: 1.1 },
+    { name: 'Red Mechanic', src: '/images/clients/Red Mechanic.png', depth: 1.05 },
+    { name: 'Sahara Tracing', src: '/images/clients/Sahara Tracing.png', depth: 0.9 },
+    { name: 'U name it', src: '/images/clients/U name it.png', depth: 0.95 },
+    { name: 'client-logo-08', src: '/images/clients/client-logo-08.png', depth: 1 },
+    { name: 'client-logo-09', src: '/images/clients/client-logo-09.png', depth: 1 },
+    { name: 'client-logo-010', src: '/images/clients/client-logo-010.png', depth: 1 },
+    { name: 'client-logo-011', src: '/images/clients/client-logo-011.png', depth: 1 },
+    { name: 'client-logo-012', src: '/images/clients/client-logo-012.png', depth: 1 },
+    { name: 'client-logo-013', src: '/images/clients/client-logo-013.png', depth: 1 },
+    { name: 'client-logo-014', src: '/images/clients/client-logo-014.png', depth: 1 },
 ];
+
+const logoPositions = CLIENT_LOGOS.map((_, index) => {
+    const perRow = 5;
+    const row = Math.floor(index / perRow);
+    const rowCount = Math.min(perRow, CLIENT_LOGOS.length - row * perRow);
+    const column = index % perRow;
+    const rows = Math.ceil(CLIENT_LOGOS.length / perRow);
+    const x = rowCount === 1 ? 50 : 12 + column * 76 / (rowCount - 1);
+    const y = rows === 1 ? 50 : 18 + row * 64 / (rows - 1)
+        + (row === 0 ? Math.abs(x - 50) * 0.16 : row === rows - 1 ? -Math.abs(x - 50) * 0.16 : 0);
+    return { x, y };
+});
 
 const Section = styled('section')(({ theme }) => ({
     overflow: 'hidden',
@@ -54,7 +71,7 @@ const Universe = styled('div')(({ theme }) => ({
     isolation: 'isolate',
     [theme.breakpoints.down('md')]: {
         display: 'grid',
-        gridTemplateColumns: 'repeat(6, minmax(0, 1fr))',
+        gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
         alignItems: 'center',
         gap: '8px 12px',
         minHeight: 0,
@@ -82,7 +99,7 @@ const LogoPosition = styled('div')(({ theme }) => ({
     position: 'absolute',
     left: 'var(--logo-left)',
     top: 'var(--logo-top)',
-    width: 'clamp(170px, 20vw, 260px)',
+    width: 'clamp(130px, 12vw, 170px)',
     transform: 'translate(-50%, -50%)',
     zIndex: 1,
     '&:hover, &:focus-within': { zIndex: 3 },
@@ -92,14 +109,6 @@ const LogoPosition = styled('div')(({ theme }) => ({
         top: 'auto',
         width: '100%',
         transform: 'none',
-        gridColumn: 'span 2',
-        '&:last-of-type:nth-of-type(3n + 1)': {
-            gridColumn: '3 / span 2',
-        },
-    },
-    [theme.breakpoints.down('sm')]: {
-        gridColumn: 'span 1',
-        '&:last-of-type:nth-of-type(3n + 1)': { gridColumn: '1 / -1', width: '50%', justifySelf: 'center' },
     },
 }));
 
@@ -143,7 +152,7 @@ export default function ClientLogosSection() {
 
         media.add('(prefers-reduced-motion: no-preference)', () => {
             const context = gsap.context(() => {
-                const logos = gsap.utils.toArray<HTMLElement>('[data-client-logo]');
+                const logos = gsap.utils.toArray<HTMLElement>(section.querySelectorAll('[data-client-logo]'));
                 const orbit = section.querySelector<SVGElement>('[data-orbit]');
                 const paths = section.querySelectorAll<SVGPathElement>('[data-connection]');
                 const timeline = gsap.timeline({
@@ -163,7 +172,7 @@ export default function ClientLogosSection() {
 
                 // Phase 2: each mark approaches its resting coordinate.
                 logos.forEach((logo, index) => {
-                    const { x, y } = CLIENT_LOGOS[index];
+                    const { x, y } = logoPositions[index];
                     const compact = window.matchMedia('(max-width: 959px)').matches;
                     timeline.fromTo(logo, {
                         autoAlpha: 0,
@@ -178,14 +187,14 @@ export default function ClientLogosSection() {
                         rotation: 0,
                         scale: 1,
                         duration: 0.42,
-                    }, 0.26 + index * 0.075);
+                    }, 0.26 + index * 0.04);
                 });
 
                 // Phase 3: connections draw after the logos gather.
                 if (paths.length) timeline.fromTo(paths,
                     { strokeDashoffset: 1 },
                     { strokeDashoffset: 0, duration: 0.34, stagger: 0.035 },
-                    1.03);
+                    0.26 + (logos.length - 1) * 0.04 + 0.42);
             }, section);
             return () => context.revert();
         });
@@ -238,24 +247,26 @@ export default function ClientLogosSection() {
                     <Orbit viewBox="0 0 1200 700" preserveAspectRatio="none" aria-hidden="true" data-orbit>
                         <ellipse cx="600" cy="350" rx="490" ry="258" fill="none" stroke={tokens.color.uv300} strokeOpacity=".2" />
                         <ellipse cx="600" cy="350" rx="350" ry="174" fill="none" stroke={tokens.color.neutral0} strokeOpacity=".12" />
-                        <path d="M600 350 L180 259 M600 350 L576 126 M600 350 L948 231 M600 350 L420 357 M600 350 L804 399 M600 350 L240 553 M600 350 L996 553"
-                            fill="none" stroke={tokens.color.uv300} strokeOpacity=".36" strokeWidth="1"
-                            pathLength="1" strokeDasharray="1" data-connection />
+                        {logoPositions.map(({ x, y }, index) => (
+                            <path key={CLIENT_LOGOS[index].src} d={`M600 350 L${x * 12} ${y * 7}`}
+                                fill="none" stroke={tokens.color.uv300} strokeOpacity=".36" strokeWidth="1"
+                                pathLength="1" strokeDasharray="1" data-connection />
+                        ))}
                         <circle cx="600" cy="350" r="5" fill={tokens.color.uv300} opacity=".75" />
                     </Orbit>
-                    {CLIENT_LOGOS.map((client) => (
+                    {CLIENT_LOGOS.map((client, index) => (
                         <LogoPosition
                             key={client.src}
                             style={{
-                                '--logo-left': `${client.x}%`,
-                                '--logo-top': `${client.y}%`,
+                                '--logo-left': `${logoPositions[index].x}%`,
+                                '--logo-top': `${logoPositions[index].y}%`,
                             } as React.CSSProperties}
                         >
                             <LogoAssembly tabIndex={0} data-client-logo>
                                 <LogoDepth data-logo-depth>
                                     <Logo src={client.src} alt={`${client.name} logo`}
                                         width={600} height={400}
-                                        sizes="(max-width: 639px) 44vw, (max-width: 959px) 30vw, 20vw" />
+                                        sizes="(max-width: 639px) 44vw, (max-width: 959px) 22vw, 12vw" />
                                 </LogoDepth>
                             </LogoAssembly>
                         </LogoPosition>
