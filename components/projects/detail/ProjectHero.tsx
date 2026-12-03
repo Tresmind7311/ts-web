@@ -4,12 +4,14 @@ import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 import Image from 'next/image';
-import { styled } from '@mui/material/styles';
+import { alpha, styled } from '@mui/material/styles';
 import { tokens } from '@/theme/theme';
 import type { Project } from '@/data/projects/types';
 
 const Hero = styled(Box)<{ component?: React.ElementType }>(({ theme }) => ({
   backgroundColor: tokens.color.uv800, color: tokens.color.neutral0, overflow: 'hidden',
+  backgroundImage: `linear-gradient(${alpha(tokens.color.uv800, 0.5)}, ${alpha(tokens.color.uv800, 0.5)}), url('/images/Portfolio/Numbers-Behind-Success-bg.jpg')`,
+  backgroundPosition: 'center', backgroundSize: 'cover', backgroundRepeat: 'no-repeat',
   paddingTop: theme.spacing(30), paddingBottom: theme.spacing(24),
   [theme.breakpoints.down('md')]: { paddingTop: theme.spacing(24), paddingBottom: theme.spacing(16) },
 }));

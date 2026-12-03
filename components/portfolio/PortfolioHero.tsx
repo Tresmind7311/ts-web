@@ -95,7 +95,13 @@ const Card = styled('article')({
     overflow: 'hidden',
 });
 
-const Artwork = styled(Image)({ display: 'block', width: '100%', height: 'auto' });
+const Artwork = styled(Image)({
+    display: 'block', width: '100%', height: 'auto',
+    filter: 'grayscale(100%)',
+    transition: 'filter 400ms ease',
+    '&:hover': { filter: 'grayscale(0%)' },
+    '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
+});
 
 function ImageCard({ src, alt, width, height }: { src: string; alt: string; width: number; height: number }) {
     return (

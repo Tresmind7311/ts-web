@@ -109,7 +109,7 @@ const Art = styled('div')(({ theme }) => ({
 const SectionHeader = styled('div')({ maxWidth: 760, marginBottom: 42, '& p': { margin: '18px 0 0', color: tokens.color.neutral700, fontSize: 18, lineHeight: 1.65 } });
 const ProcessSection = styled('section')(({ theme }) => ({
     padding: 'clamp(76px, 9vw, 128px) 0',
-    backgroundImage: `url('/images/grid-lines-4.png'), linear-gradient(135deg, ${alpha(tokens.color.uv300, 0.09)}, ${alpha(tokens.color.uv500, 0.035)})`,
+    backgroundImage: `url('/images/grid-lines-2.png'), linear-gradient(135deg, ${alpha(tokens.color.uv300, 0.09)}, ${alpha(tokens.color.uv500, 0.035)})`,
     backgroundPosition: 'center',
     backgroundSize: 'cover',
     backgroundRepeat: 'no-repeat',

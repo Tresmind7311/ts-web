@@ -77,6 +77,10 @@ const Photo = styled(Image)({
     display: 'block',
     width: '100%',
     height: 'auto',
+    filter: 'grayscale(100%)',
+    transition: 'filter 400ms ease',
+    '&:hover': { filter: 'grayscale(0%)' },
+    '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
 });
 
 const Callout = styled('div')(({ theme }) => ({
