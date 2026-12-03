@@ -229,14 +229,31 @@ const SplitCards = styled('div')(({ theme }) => ({
     [theme.breakpoints.down('sm')]: { gridTemplateColumns: '1fr' },
 }));
 const NumberGrid = styled('div')(({ theme }) => ({
-    display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 16,
-    [theme.breakpoints.down('md')]: { gridTemplateColumns: 'repeat(2, 1fr)' },
+    display: 'grid',
+    gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
+    overflow: 'hidden',
+    borderRadius: tokens.radius.xl,
+    backgroundColor: tokens.color.uv800,
+    backgroundImage: `linear-gradient(120deg, ${tokens.color.uv800}, ${tokens.color.ink900}), linear-gradient(${alpha(tokens.color.neutral0, 0.05)} 1px, transparent 1px), linear-gradient(90deg, ${alpha(tokens.color.neutral0, 0.05)} 1px, transparent 1px)`,
+    backgroundSize: '100% 100%, 40px 40px, 40px 40px',
+    backgroundBlendMode: 'normal, screen, screen',
+    boxShadow: tokens.shadow.lg,
+    [theme.breakpoints.down('md')]: { gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' },
 }));
 const Metric = styled('div')(({ theme }) => ({
-    padding: '26px 20px', borderRadius: 18, background: tokens.color.ink900, color: '#fff',
-    '& strong': { display: 'block', fontSize: 'clamp(30px, 4vw, 48px)', lineHeight: 1 },
-    '& span': { display: 'block', marginTop: 10, color: '#c8e8f7', lineHeight: 1.35 },
-    [theme.breakpoints.down('sm')]: { padding: 20 },
+    padding: '56px 24px',
+    color: tokens.color.neutral0,
+    textAlign: 'center',
+    borderRight: `1px solid ${alpha(tokens.color.neutral0, 0.18)}`,
+    '&:last-child': { borderRight: 0 },
+    '& strong': { display: 'block', fontFamily: tokens.font.display, fontSize: 'clamp(36px, 4vw, 56px)', lineHeight: 1.1, fontWeight: 700 },
+    '& span': { display: 'block', marginTop: 14, color: alpha(tokens.color.neutral0, 0.78), lineHeight: 1.35 },
+    [theme.breakpoints.down('md')]: {
+        padding: '40px 20px',
+        '&:nth-of-type(2)': { borderRight: 0 },
+        '&:nth-of-type(-n+2)': { borderBottom: `1px solid ${alpha(tokens.color.neutral0, 0.18)}` },
+    },
+    [theme.breakpoints.down('sm')]: { padding: '32px 12px', '& strong': { fontSize: 'clamp(30px, 8vw, 42px)' } },
 }));
 
 export default function AboutPage() {
