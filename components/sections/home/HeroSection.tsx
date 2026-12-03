@@ -97,7 +97,7 @@ const ScrollIndicator = styled(Box)({
     fontWeight: 600,
     letterSpacing: '0.16em',
     textTransform: 'uppercase',
-    textShadow: '0 2px 8px rgba(0, 0, 0, 0.8)',
+    textShadow: '0 2px 4px rgba(0, 0, 0, 0.8)',
     pointerEvents: 'none',
     transition: 'opacity 250ms ease, color 250ms ease',
     '& span': {
