@@ -103,7 +103,21 @@ const ButtonWrap = styled(Box)(({ theme }) => ({
         maxWidth: '320px',
     },
 }));
-export default function ContactCta() {
+interface ContactCtaProps {
+    heading?: string;
+    description?: string;
+    buttonLabel?: string;
+    buttonHref?: string;
+    email?: string;
+}
+
+export default function ContactCta({
+    heading = 'Have a challenge worth solving?',
+    description = "Let's turn it into a clear plan.",
+    buttonLabel = 'Start a conversation',
+    buttonHref = '#contact-form',
+    email,
+}: ContactCtaProps) {
     return (<Section aria-labelledby="contact-cta-heading">
             <Container maxWidth="lg">
                 <CtaCard>
@@ -112,23 +126,24 @@ export default function ContactCta() {
             color: tokens.color.neutral0,
             fontWeight: 600,
         }}>
-                            Have a challenge worth solving?
+                            {heading}
                         </CtaHeading>
 
                         <Subtitle>
-                            Let&apos;s turn it into a clear plan.
+                            {description}
                         </Subtitle>
 
                         <ButtonWrap>
-                            <PrimaryButton component="a" href="#contact-form" sx={{
+                            <PrimaryButton component="a" href={buttonHref} sx={{
             fontSize: {
                 md: '20px',
                 sm: '18px',
             },
         }}>
-                                Start a conversation&nbsp;&nbsp;<span aria-hidden="true">→</span>
+                                {buttonLabel}&nbsp;&nbsp;<span aria-hidden="true">→</span>
                             </PrimaryButton>
                         </ButtonWrap>
+                        {email ? <Box component="a" href={`mailto:${email}`} sx={{ mt: 2, color: tokens.color.neutral0 }}>{email}</Box> : null}
                     </Content>
                 </CtaCard>
             </Container>

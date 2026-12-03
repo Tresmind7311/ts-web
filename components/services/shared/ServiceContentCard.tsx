@@ -7,6 +7,7 @@ import Typography from '@mui/material/Typography';
 import { alpha, styled } from '@mui/material/styles';
 
 import { tokens } from '@/theme/theme';
+import Heading from '@/components/common/Heading';
 
 export interface ServiceContentCardItem {
     id: string;
@@ -23,6 +24,7 @@ interface ServiceContentCardProps {
     item: ServiceContentCardItem;
     showTextLink?: boolean;
     textLinkLabel?: string;
+    useSharedHeading?: boolean;
 }
 
 const ImageWrap = styled(Box)({
@@ -73,6 +75,15 @@ const Title = styled(Typography)<{ component?: React.ElementType }>(({ theme }) 
         fontSize: '22px',
     },
 }));
+const AboutTitle = styled(Heading)({
+    maxWidth: '240px',
+    fontSize: 'clamp(22px, 1.75vw, 30px)',
+    lineHeight: 1.06,
+    letterSpacing: '-0.035em',
+    color: tokens.color.uv800,
+    textTransform: 'none',
+    '@media (max-width: 599.95px)': { fontSize: '22px' },
+});
 
 const Description = styled(Typography)<{ component?: React.ElementType }>({
     marginTop: '14px',
@@ -155,10 +166,11 @@ function CardContents({
     item,
     showTextLink = false,
     textLinkLabel = 'See more',
+    useSharedHeading = false,
 }: ServiceContentCardProps) {
     return (
         <>
-            <Title component="h3">{item.title}</Title>
+            {useSharedHeading ? <AboutTitle variant="h4" component="h3" gradient={false}>{item.title}</AboutTitle> : <Title component="h3">{item.title}</Title>}
 
             <Description component="p">
                 {item.description}
@@ -188,6 +200,7 @@ export default function ServiceContentCard({
     item,
     showTextLink = false,
     textLinkLabel,
+    useSharedHeading,
 }: ServiceContentCardProps) {
     if (item.href) {
         return (
@@ -196,6 +209,7 @@ export default function ServiceContentCard({
                     item={item}
                     showTextLink={showTextLink}
                     textLinkLabel={textLinkLabel}
+                    useSharedHeading={useSharedHeading}
                 />
             </CardLink>
         );
@@ -207,6 +221,7 @@ export default function ServiceContentCard({
                 item={item}
                 showTextLink={showTextLink}
                 textLinkLabel={textLinkLabel}
+                useSharedHeading={useSharedHeading}
             />
         </CardArticle>
     );

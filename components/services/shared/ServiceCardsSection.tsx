@@ -25,6 +25,7 @@ interface ServiceCardsSectionProps {
     columns?: 3 | 4;
     showTextLink?: boolean;
     textLinkLabel?: string;
+    useSharedCardHeading?: boolean;
     expandLabel?: string;
     backgroundImage?: string;
     marginTop?: string;
@@ -173,6 +174,7 @@ export default function ServiceCardsSection({
     columns = 3,
     showTextLink = false,
     textLinkLabel,
+    useSharedCardHeading = false,
     expandLabel = 'See more',
     backgroundImage = '/footer-bg.jpg',
     marginTop = '4px',
@@ -295,6 +297,7 @@ export default function ServiceCardsSection({
                                 item={item}
                                 showTextLink={showTextLink}
                                 textLinkLabel={textLinkLabel}
+                                useSharedHeading={useSharedCardHeading}
                             />
                         </AnimatedCard>
                     ))}

@@ -3,10 +3,17 @@
 import Image from 'next/image';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
-import { styled } from '@mui/material/styles';
+import { alpha, styled } from '@mui/material/styles';
+import TravelExploreIcon from '@mui/icons-material/TravelExplore';
+import FactCheckIcon from '@mui/icons-material/FactCheck';
+import PaletteIcon from '@mui/icons-material/Palette';
+import CodeIcon from '@mui/icons-material/Code';
+import RocketLaunchIcon from '@mui/icons-material/RocketLaunch';
+import SupportAgentIcon from '@mui/icons-material/SupportAgent';
 
 import Heading from '@/components/common/Heading';
-import { PrimaryButton, SecondaryButton } from '@/components/common/Button';
+import ContactCta from '@/components/sections/contact/ContactCta';
+import WhyTresmindSection from '@/components/sections/about/WhyTresmindSection';
 import ServiceCardsSection from '@/components/services/shared/ServiceCardsSection';
 import { serviceList } from '@/data/services';
 import { tokens } from '@/theme/theme';
@@ -41,14 +48,7 @@ const process = [
     ['Launch', 'we deploy carefully and check that everything works.'],
     ['Support and grow', 'we keep improving, maintaining and scaling with you.'],
 ] as const;
-
-const benefits = [
-    ['One team for everything', 'Design, development, AI, marketing and branding in one place.'],
-    ['Clear communication', 'Regular updates, a dedicated point of contact, and no surprises.'],
-    ['Built around your goals', 'Every decision is tied to business results.'],
-    ['Quality first', 'Testing and review at every stage before anything goes live.'],
-    ['Long-term partnership', 'We stay with you after launch.'],
-] as const;
+const processIcons = [TravelExploreIcon, FactCheckIcon, PaletteIcon, CodeIcon, RocketLaunchIcon, SupportAgentIcon] as const;
 
 const metrics = [
     ['2018', 'Year founded'],
@@ -58,16 +58,27 @@ const metrics = [
 ] as const;
 
 const Hero = styled('section')(({ theme }) => ({
-    padding: 'clamp(150px, 18vw, 230px) 0 clamp(88px, 10vw, 144px)',
-    background: 'linear-gradient(135deg, #071463 0%, #123a82 58%, #0db0dc 145%)',
-    color: '#fff',
-    [theme.breakpoints.down('sm')]: { paddingTop: 126 },
+    position: 'relative',
+    minHeight: 'clamp(430px, 42vw, 570px)',
+    overflow: 'hidden',
+    background: "url('/images/contact-hero-background.jpg') center / cover no-repeat",
+    [theme.breakpoints.down('md')]: { minHeight: 430 },
+    [theme.breakpoints.down('sm')]: { minHeight: 440 },
 }));
 const HeroContent = styled('div')(({ theme }) => ({
-    maxWidth: 820,
-    '& p': { margin: '24px 0 0', maxWidth: 700, fontSize: 'clamp(19px, 2vw, 26px)', lineHeight: 1.55 },
-    '& .MuiTypography-root': { color: '#fff' },
-    [theme.breakpoints.down('sm')]: { '& p': { fontSize: 18 } },
+    width: 'min(100%, 850px)',
+    margin: '0 auto',
+    paddingTop: 'clamp(72px, 7vw, 108px)',
+    paddingBottom: 40,
+    textAlign: 'center',
+    '& p': { maxWidth: 780, margin: 'clamp(18px, 1.8vw, 24px) auto 0', fontFamily: tokens.font.body, fontSize: 'clamp(16px, 1.35vw, 19px)', lineHeight: 1.45, color: tokens.color.textmuted800 },
+    [theme.breakpoints.down('md')]: { width: 'min(100%, 720px)', paddingTop: 72, '& p': { maxWidth: 670 } },
+    [theme.breakpoints.down('sm')]: { paddingTop: 58, '& p': { marginTop: 18, fontSize: 15, lineHeight: 1.55 } },
+}));
+const HeroHeading = styled(Heading)(({ theme }) => ({
+    fontSize: 'clamp(42px, 4.5vw, 64px)',
+    lineHeight: 1,
+    [theme.breakpoints.down('sm')]: { fontSize: 'clamp(38px, 11vw, 50px)' },
 }));
 const Section = styled('section')(({ theme }) => ({
     padding: 'clamp(76px, 9vw, 128px) 0',
@@ -96,13 +107,111 @@ const Art = styled('div')(({ theme }) => ({
     [theme.breakpoints.down('md')]: { minHeight: 280 },
 }));
 const SectionHeader = styled('div')({ maxWidth: 760, marginBottom: 42, '& p': { margin: '18px 0 0', color: tokens.color.neutral700, fontSize: 18, lineHeight: 1.65 } });
-const Grid = styled('div')(({ theme }) => ({
+const ProcessSection = styled('section')(({ theme }) => ({
+    padding: 'clamp(76px, 9vw, 128px) 0',
+    backgroundImage: `url('/images/grid-lines-3.png'), linear-gradient(135deg, ${alpha(tokens.color.uv300, 0.09)}, ${alpha(tokens.color.uv500, 0.035)})`,
+    backgroundPosition: 'center',
+    backgroundSize: 'cover',
+    backgroundRepeat: 'no-repeat',
+    [theme.breakpoints.down('sm')]: { padding: '68px 0' },
+}));
+const ProcessGrid = styled('ol')(({ theme }) => ({
     display: 'grid',
     gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
-    gap: 18,
+    gap: '72px 32px',
+    padding: '32px 0 0',
+    margin: 0,
+    listStyle: 'none',
     [theme.breakpoints.down('md')]: { gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' },
-    [theme.breakpoints.down('sm')]: { gridTemplateColumns: '1fr' },
+    [theme.breakpoints.down('sm')]: { gridTemplateColumns: '1fr', gap: 60 },
 }));
+const ProcessCard = styled('li')(({ theme }) => ({
+    position: 'relative',
+    minHeight: 220,
+    padding: '70px 28px 30px',
+    border: `1px solid ${alpha(tokens.color.uv500, 0.16)}`,
+    borderRadius: 24,
+    backgroundColor: tokens.color.neutral0,
+    boxShadow: `0 12px 32px ${alpha(tokens.color.uv800, 0.09)}`,
+    '&::after': {
+        content: '""',
+        position: 'absolute',
+        left: '100%',
+        top: '50%',
+        width: 32,
+        height: 8,
+        background: `linear-gradient(90deg, ${tokens.color.uv300}, ${tokens.color.uv500})`,
+        mask: 'radial-gradient(circle, #000 2px, transparent 2.5px) left center / 9px 8px repeat-x',
+        WebkitMask: 'radial-gradient(circle, #000 2px, transparent 2.5px) left center / 9px 8px repeat-x',
+        pointerEvents: 'none',
+    },
+    '&:nth-of-type(3n)::after': { display: 'none' },
+    [theme.breakpoints.down('md')]: {
+        '&:nth-of-type(3n)::after': { display: 'block' },
+        '&:nth-of-type(2n)::after': { display: 'none' },
+    },
+    [theme.breakpoints.down('sm')]: {
+        minHeight: 0,
+        padding: '68px 24px 28px',
+        '&:nth-of-type(n)::after': {
+            display: 'block',
+            top: '100%',
+            left: 'calc(50% - 4px)',
+            width: 8,
+            height: 60,
+            background: `linear-gradient(180deg, ${tokens.color.uv300}, ${tokens.color.uv500})`,
+            mask: 'radial-gradient(circle, #000 2px, transparent 2.5px) center top / 8px 9px repeat-y',
+            WebkitMask: 'radial-gradient(circle, #000 2px, transparent 2.5px) center top / 8px 9px repeat-y',
+        },
+        '&:last-child::after': { display: 'none' },
+    },
+}));
+const ProcessIcon = styled('span')(({ theme }) => ({
+    position: 'absolute',
+    top: -34,
+    left: 24,
+    display: 'grid',
+    placeItems: 'center',
+    width: 68,
+    height: 68,
+    border: `4px solid ${tokens.color.neutral0}`,
+    borderRadius: '50%',
+    color: tokens.color.uv500,
+    background: `linear-gradient(145deg, ${tokens.color.neutral0}, ${alpha(tokens.color.uv300, 0.18)})`,
+    boxShadow: `0 6px 18px ${alpha(tokens.color.uv500, 0.15)}`,
+    '& svg': { width: 32, height: 32 },
+    [theme.breakpoints.down('sm')]: { left: 20 },
+}));
+const ProcessNumber = styled('span')({
+    position: 'absolute',
+    top: -18,
+    left: 112,
+    display: 'grid',
+    placeItems: 'center',
+    minWidth: 56,
+    height: 34,
+    padding: '0 10px',
+    borderRadius: tokens.radius.full,
+    background: `linear-gradient(115deg, ${tokens.color.uv800}, ${tokens.color.uv800} 55%, ${tokens.color.uv500} 180%)`,
+    color: tokens.color.neutral0,
+    fontFamily: tokens.font.body,
+    fontSize: 15,
+    fontWeight: 700,
+    boxShadow: `0 5px 12px ${alpha(tokens.color.uv500, 0.2)}`,
+});
+const ProcessTitle = styled(Heading)({
+    color: tokens.color.uv800,
+    fontSize: 22,
+    lineHeight: 1.25,
+    textTransform: 'none',
+});
+const ProcessDescription = styled('p')({
+    margin: '12px 0 0',
+    color: tokens.color.neutral700,
+    fontFamily: tokens.font.body,
+    fontSize: 16,
+    lineHeight: 1.6,
+});
 const Card = styled('article')(({ theme }) => ({
     padding: '28px 26px',
     border: `1px solid ${tokens.color.borderSubtle}`,
@@ -129,25 +238,19 @@ const Metric = styled('div')(({ theme }) => ({
     '& span': { display: 'block', marginTop: 10, color: '#c8e8f7', lineHeight: 1.35 },
     [theme.breakpoints.down('sm')]: { padding: 20 },
 }));
-const Cta = styled('section')(({ theme }) => ({
-    padding: 'clamp(72px, 9vw, 120px) 0', textAlign: 'center',
-    background: 'linear-gradient(135deg, #071463, #0b8eaf)', color: '#fff',
-    '& p': { maxWidth: 620, margin: '18px auto 0', fontSize: 19, lineHeight: 1.6 },
-    '& .actions': { display: 'flex', justifyContent: 'center', gap: 14, marginTop: 30, flexWrap: 'wrap' },
-    '& .MuiButton-root': { minWidth: 170 },
-    '& .MuiButton-root:last-child': { color: '#fff', borderColor: '#fff' },
-    [theme.breakpoints.down('sm')]: { '& .actions': { alignItems: 'stretch', flexDirection: 'column', maxWidth: 320, marginLeft: 'auto', marginRight: 'auto' } },
-}));
 
 export default function AboutPage() {
     return <main>
-        <Hero><Container maxWidth="xl"><HeroContent><Heading variant="h1" gradient={false}>About Tresmind Solutions</Heading><Typography component="p">We help businesses build, automate and grow with technology that works.</Typography></HeroContent></Container></Hero>
+        <Hero><Container maxWidth="xl"><HeroContent><HeroHeading variant="h1">About Tresmind Solutions</HeroHeading><Typography component="p">We help businesses build, automate and grow with technology that works.</Typography></HeroContent></Container></Hero>
         <Section><Container maxWidth="xl"><TwoColumn><Copy><p>Tresmind Solutions is a digital services company that designs and builds websites, apps and AI-powered solutions for businesses that want to move faster and compete smarter. From a first idea to a finished product and beyond, we bring strategy, design and engineering together under one roof.</p><Heading variant="h2">Who we are</Heading><p>We are a team of Engineers, designers, developers, marketers and strategists who care about doing good work and doing it reliably. We work with startups, growing small and mid-sized businesses, and established companies across the United States, United Kingdom, Europe, Australia, the United Arab Emirates and Saudi Arabia.</p><p>Our approach is simple: understand the business goal first, then build the right solution, not just the requested feature.</p></Copy><Art><Image src="/images/Portfolio/portfolio-about-1.png" alt="Tresmind digital product work" fill sizes="(max-width: 960px) 100vw, 45vw" /></Art></TwoColumn></Container></Section>
-        <ServiceCardsSection id="what-we-do-heading" title="What we do" items={serviceCards} initialVisibleCount={serviceCards.length} columns={3} />
+        <ServiceCardsSection id="what-we-do-heading" title="What we do" items={serviceCards} initialVisibleCount={serviceCards.length} columns={3} useSharedCardHeading />
         <AccentSection><Container maxWidth="xl"><SplitCards><Card><Heading variant="h2">Our mission</Heading><p>To give every business, whatever its size, access to technology and design that drives measurable growth.</p></Card><Card><Heading variant="h2">Our vision</Heading><p>To be a trusted long-term technology partner for businesses in every market we serve.</p></Card></SplitCards></Container></AccentSection>
-        <Section><Container maxWidth="xl"><SectionHeader><Heading variant="h2">How we work</Heading></SectionHeader><Grid>{process.map(([title, description], index) => <Card key={title}><Typography component="span" sx={{ color: tokens.color.uv500, fontWeight: 700 }}>0{index + 1}</Typography><h3>{title}</h3><p>{description}</p></Card>)}</Grid></Container></Section>
-        <AccentSection><Container maxWidth="xl"><SectionHeader><Heading variant="h2">Why clients choose Tresmind</Heading></SectionHeader><Grid>{benefits.map(([title, description]) => <Card key={title}><h3>{title}</h3><p>{description}</p></Card>)}</Grid></Container></AccentSection>
+        <ProcessSection aria-labelledby="about-process-heading"><Container maxWidth="xl"><SectionHeader><Heading id="about-process-heading" variant="h2">How we work</Heading></SectionHeader><ProcessGrid>{process.map(([title, description], index) => {
+            const Icon = processIcons[index];
+            return <ProcessCard key={title}><ProcessIcon aria-hidden="true"><Icon /></ProcessIcon><ProcessNumber aria-hidden="true">0{index + 1}</ProcessNumber><ProcessTitle variant="h4" component="h3" gradient={false}>{title}</ProcessTitle><ProcessDescription>{description}</ProcessDescription></ProcessCard>;
+        })}</ProcessGrid></Container></ProcessSection>
+        <WhyTresmindSection />
         <Section><Container maxWidth="xl"><SectionHeader><Heading variant="h2">Our track record</Heading></SectionHeader><NumberGrid>{metrics.map(([value, label]) => <Metric key={label}><strong>{value}</strong><span>{label}</span></Metric>)}</NumberGrid></Container></Section>
-        <Cta><Container maxWidth="xl"><Heading variant="h2" gradient={false}>Let&apos;s build something together</Heading><p>Have a project in mind? Tell us what you need and we&apos;ll get back to you with ideas and a clear plan.</p><div className="actions"><PrimaryButton component="a" href="/contact">Start Your Project</PrimaryButton><SecondaryButton component="a" href="mailto:info@tresmind.com">info@tresmind.com</SecondaryButton></div></Container></Cta>
+        <ContactCta heading="Let's build something together" description="Have a project in mind? Tell us what you need and we'll get back to you with ideas and a clear plan." buttonLabel="Start Your Project" buttonHref="/contact" email="info@tresmind.com" />
     </main>;
 }

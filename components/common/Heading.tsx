@@ -13,6 +13,8 @@ export interface HeadingProps extends Omit<TypographyProps, 'component' | 'varia
     variant?: HeadingVariant;
     /** Custom text gradient. Set to false to use color or sx color instead. */
     gradient?: string | false;
+    /** Override semantic element without changing the supported visual variant. */
+    component?: React.ElementType;
 }
 
 interface StyledHeadingProps {
@@ -81,11 +83,12 @@ export default function Heading({
     variant = 'h2',
     gradient = DEFAULT_GRADIENT,
     children,
+    component,
     ...props
 }: HeadingProps) {
     return (
         <StyledHeading
-            component={variant}
+            component={component ?? variant}
             variant={variant}
             headingVariant={variant}
             gradient={gradient}
