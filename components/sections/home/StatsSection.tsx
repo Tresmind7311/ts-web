@@ -440,7 +440,7 @@ export default function StatsSection() {
 
             setCounterStage(counter3, ctryOpacity, ctryY);
 
-            const ctryCounter = rangeProgress(p, CTRY_ENTRY - 0.05, CTRY_ENTRY);
+            const ctryCounter = rangeProgress(p, CTRY_ENTRY, CTRY_EXIT);
             if (countriesNumberRef.current) {
                 countriesNumberRef.current.textContent =
                     String(Math.round(STATS.countries * ctryCounter));
