@@ -306,6 +306,7 @@ export default function HeroSection() {
                         containerRef={scrollRef}
                         objectFit="cover"
                         mobileObjectFit="contain"
+                        completeAtSectionEnd
                     />
                 </CanvasLayer>
 

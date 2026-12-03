@@ -6,6 +6,8 @@ import { gsap, ScrollTrigger } from '@/lib/gsap';
 export interface ImageSequenceCanvasProps extends ImageSequenceProps {
     mouseInteraction?: boolean;
     mobileObjectFit?: 'cover' | 'contain';
+    /** Complete the sequence when the container leaves the viewport, not one viewport earlier. */
+    completeAtSectionEnd?: boolean;
 }
 
 // ─── helpers ──────────────────────────────────────────────────────────────────
@@ -54,6 +56,7 @@ export default function ImageSequenceCanvas({
     objectFit = 'cover',
     mobileObjectFit,
     mouseInteraction = false,
+    completeAtSectionEnd = false,
 }: ImageSequenceCanvasProps) {
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const imagesRef = useRef<HTMLImageElement[]>([]);
@@ -123,7 +126,8 @@ export default function ImageSequenceCanvas({
         const updateMetrics = () => {
             const rect = container.getBoundingClientRect();
             containerTopRef.current = rect.top + window.scrollY;
-            containerScrollHeightRef.current = Math.max(1, container.offsetHeight - window.innerHeight);
+            containerScrollHeightRef.current = Math.max(1,
+                container.offsetHeight - (completeAtSectionEnd ? 0 : window.innerHeight));
             lastDrawnIdxRef.current = -1;
         };
 
@@ -135,7 +139,7 @@ export default function ImageSequenceCanvas({
             window.removeEventListener('resize', updateMetrics);
             ScrollTrigger.removeEventListener('refresh', updateMetrics);
         };
-    }, [containerRef]);
+    }, [containerRef, completeAtSectionEnd]);
 
     // ── progressive preload + demand loading ──────────────────────────────
     // Prime the first few frames immediately so the section never enters with an
