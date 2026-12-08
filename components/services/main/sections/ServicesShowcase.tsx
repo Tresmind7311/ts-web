@@ -30,17 +30,15 @@ const Section = styled(Box)<{ component?: React.ElementType }>(({ theme }) => ({
     zIndex: 10,
     width: '100%',
     marginTop: '-122px',
-    padding: '0 10px',
+    padding: '0 var(--content-gutter)',
     overflow: 'visible',
 
     [theme.breakpoints.down('lg')]: {
         marginTop: '-100px',
-        paddingInline: '8px',
     },
 
     [theme.breakpoints.down('md')]: {
         marginTop: '-54px',
-        padding: '0 16px 0px',
     },
     [theme.breakpoints.down('sm')]: {
         marginTop: 0,
@@ -71,7 +69,7 @@ const Track = styled(Box)(({ theme }) => ({
         minHeight: 0,
         overflowX: 'auto',
         overflowY: 'visible',
-        padding: '10px 2px 0px',
+        padding: '10px 0 0px',
         scrollSnapType: 'x mandatory',
         WebkitOverflowScrolling: 'touch',
         scrollbarWidth: 'none',

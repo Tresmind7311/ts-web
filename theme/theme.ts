@@ -358,11 +358,11 @@ let theme = createTheme({
         MuiContainer: {
             styleOverrides: {
                 root: ({ theme, ownerState }) => ownerState.disableGutters ? {} : {
-                    paddingLeft: '15px',
-                    paddingRight: '15px',
+                    paddingLeft: 'var(--content-gutter)',
+                    paddingRight: 'var(--content-gutter)',
                     [theme.breakpoints.up('sm')]: {
-                        paddingLeft: '20px',
-                        paddingRight: '20px',
+                        paddingLeft: 'var(--content-gutter)',
+                        paddingRight: 'var(--content-gutter)',
                     },
                 },
             },

@@ -16,18 +16,15 @@ import Heading from '@/components/common/Heading';
 /* ─── layout ──────────────────────────────────────────────── */
 
 const Section = styled(Box)(({ theme }) => ({
-  padding: '80px 40px',
+  padding: '80px var(--content-gutter)',
   background: 'radial-gradient(ellipse at 85% 65%, #dff6fd 0%, transparent 45%), #f3fdff',
   [theme.breakpoints.down('md')]: {
-    padding: '60px 20px',
+    padding: '60px var(--content-gutter)',
   },
 }));
 
 const Inner = styled(Container)({
-  // maxWidth: '1200px',
-  // margin: '0 auto',
-  paddingLeft: 0,
-  paddingRight: 0,
+  maxWidth: 'calc(1536px - var(--content-gutter) - var(--content-gutter))',
 });
 
 const Header = styled(Box)(({ theme }) => ({
@@ -123,7 +120,7 @@ export default function FeaturedProjects({ projects, servicesHubCopy = false }: 
 
   return (
     <Section>
-      <Inner maxWidth="xl">
+      <Inner maxWidth={false} disableGutters>
         {/* ── header row ── */}
         <Header>
           <Box>

@@ -154,14 +154,13 @@ const CollageStage = styled(Box)(({ theme }) => ({
     gridTemplateColumns: 'repeat(9, minmax(0, 1fr))',
     alignItems: 'start',
     gap: '11px',
-    width: '96vw',
+    width: 'calc(100% - var(--content-gutter) - var(--content-gutter))',
     maxWidth: '1490px',
     height: '616px',
     margin: '0 auto',
     overflow: 'hidden',
 
     [theme.breakpoints.down('lg')]: {
-        width: '94vw',
         gap: '10px',
         height: '560px',
     },
@@ -174,7 +173,7 @@ const CollageStage = styled(Box)(({ theme }) => ({
         maxWidth: 'none',
         gap: '12px',
         height: '340px',
-        paddingInline: '18px',
+        paddingInline: 'var(--content-gutter)',
         overflowX: 'auto',
         overflowY: 'hidden',
         scrollSnapType: 'x proximity',
@@ -189,7 +188,6 @@ const CollageStage = styled(Box)(({ theme }) => ({
     [theme.breakpoints.down('sm')]: {
         height: '285px',
         gap: '10px',
-        paddingInline: '14px',
     },
 }));
 

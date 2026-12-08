@@ -2,7 +2,7 @@
   background: radial-gradient(ellipse at 85% 65%, #dff6fd 0%, transparent 45%), #f3fdff;
   color: var(--ink-900);
   min-height: 100vh;
-  padding: clamp(112px, 13vw, 176px) 24px 96px;
+  padding: clamp(112px, 13vw, 176px) var(--content-gutter) 96px;
 }
 
 .article {
@@ -59,7 +59,7 @@
 
 @media (max-width: 600px) {
   .main {
-    padding: 112px 20px 72px;
+    padding: 112px var(--content-gutter) 72px;
   }
 
   .article {

@@ -46,8 +46,6 @@ const Root = styled('section')(({ theme }) => ({
 const Layout = styled(Container)(({ theme }) => ({
     display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', gap: 48, [theme.breakpoints.down('md')]: {
         gridTemplateColumns: '1fr', gap: 32
-    }, [theme.breakpoints.down('sm')]: {
-        paddingInline: 16
     }
 }));
 const Eyebrow = styled('p')({

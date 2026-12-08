@@ -100,12 +100,12 @@ const ContentWrap = styled('div')({
     flexDirection: 'column',
     justifyContent: 'center',
     alignItems: 'center',
-    padding: '72px 48px',
+    padding: '72px var(--footer-gutter)',
     gap: '28px',
     textAlign: 'center',
 
     '@media (max-width: 600px)': {
-        padding: '56px 20px',
+        padding: '56px var(--footer-gutter)',
         gap: '22px',
     },
 });

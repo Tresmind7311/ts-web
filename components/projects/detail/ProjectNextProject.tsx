@@ -10,10 +10,10 @@ import { Project } from '@/data/projects/types';
 import { tokens } from '@/theme/theme';
 
 const Root = styled(Box)(({ theme }) => ({
-  padding: '0 40px 96px',
+  padding: '0 var(--content-gutter) 96px',
   background: tokens.color.neutral0,
   [theme.breakpoints.down('md')]: {
-    padding: '0 20px 64px',
+    padding: '0 var(--content-gutter) 64px',
   },
 }));
 

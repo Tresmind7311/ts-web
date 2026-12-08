@@ -33,7 +33,7 @@ const Section = styled(Box, {
     height: flowing ? 'auto' : '100vh',
     minHeight: flowing ? '100vh' : undefined,
     background: tokens.color.neutral0,
-    padding: 'clamp(64px, 9vh, 96px) 24px',
+    padding: 'clamp(64px, 9vh, 96px) var(--testimonials-gutter)',
     display: 'flex',
     flexDirection: 'column',
     alignItems: 'center',
@@ -43,7 +43,7 @@ const Section = styled(Box, {
     [theme.breakpoints.down('md')]: {
         minHeight: '100svh',
         height: 'auto',
-        padding: '64px 24px',
+        padding: '64px var(--testimonials-gutter)',
         overflow: 'visible',
     },
 }));

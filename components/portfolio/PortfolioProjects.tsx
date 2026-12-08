@@ -55,8 +55,8 @@ const Filters = styled(Box)(({ theme }) => ({
     [theme.breakpoints.down('sm')]: {
         flexWrap: 'nowrap',
         overflowX: 'auto',
-        marginInline: '-15px',
-        paddingInline: '15px',
+        marginInline: 'calc(0px - var(--content-gutter))',
+        paddingInline: 'var(--content-gutter)',
         paddingBottom: '6px',
         marginBottom: '40px',
         scrollbarWidth: 'none',

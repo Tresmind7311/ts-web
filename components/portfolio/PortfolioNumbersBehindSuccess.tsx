@@ -127,8 +127,8 @@ const StatDescription = styled('p')({
 
 const PillField = styled('div')(({ theme }) => ({
     position: 'relative',
-    width: '100%',
-    maxWidth: 1536,
+    width: 'calc(100% - var(--content-gutter) - var(--content-gutter))',
+    maxWidth: 'calc(1536px - var(--content-gutter) - var(--content-gutter))',
     height: 342,
     margin: '0 auto',
     [COMPACT_DESKTOP]: { height: 224 },
@@ -139,7 +139,7 @@ const PillField = styled('div')(({ theme }) => ({
         alignItems: 'center',
         gap: 12,
         height: 'auto',
-        padding: '40px 24px 48px',
+        padding: '40px 0 48px',
     },
 }));
 

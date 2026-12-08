@@ -78,8 +78,13 @@ const NavRoot = styled('header')<{ scrolled: number; visible: number; dark: numb
         } : {}),
     },
 }));
-const NavInner = styled(Container)(({ theme }) => ({
+const homeNavGutter = 'clamp(28px, 9vw, 170px)';
+const NavInner = styled(Container, { shouldForwardProp: (prop) => prop !== 'home' })<{ home: boolean }>(({ theme, home }) => ({
     width: '100%',
+    ...(home && {
+        paddingLeft: theme.spacing(6),
+        paddingRight: theme.spacing(6),
+    }),
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'space-between',
@@ -87,6 +92,7 @@ const NavInner = styled(Container)(({ theme }) => ({
         display: 'grid',
         gridTemplateColumns: '1fr auto 1fr',
         columnGap: '20px',
+        ...(home && { paddingLeft: homeNavGutter, paddingRight: homeNavGutter }),
     },
 }));
 const LogoLink = styled('a')(() => ({
@@ -141,13 +147,17 @@ const menuHeadingGradient = {
     WebkitBackgroundClip: 'text',
     WebkitTextFillColor: 'transparent',
 };
-const ServicesDropdown = styled(Box)(({ theme }) => ({
+const ServicesDropdown = styled(Box, { shouldForwardProp: (prop) => prop !== 'home' })<{ home: boolean }>(({ theme, home }) => ({
     position: 'absolute',
     top: '100%',
     left: '50%',
     transform: 'translateX(-50%)',
-    width: `calc(100% - ${theme.spacing(10)})`,
-    maxWidth: `calc(${theme.breakpoints.values.xl}px - ${theme.spacing(10)})`,
+    width: home ? `calc(100% - ${homeNavGutter} - ${homeNavGutter})` : 'calc(100% - var(--content-gutter) - var(--content-gutter))',
+    maxWidth: home ? 'none' : `calc(${theme.breakpoints.values.xl}px - var(--content-gutter) - var(--content-gutter))`,
+    [theme.breakpoints.down('md')]: {
+        width: home ? `calc(100% - ${theme.spacing(12)})` : undefined,
+        display: 'none',
+    },
     maxHeight: 'calc(100dvh - var(--navbar-height))',
     overflowY: 'auto',
     overscrollBehaviorY: 'contain',
@@ -161,7 +171,6 @@ const ServicesDropdown = styled(Box)(({ theme }) => ({
     '@media (prefers-reduced-motion: reduce)': {
         scrollBehavior: 'auto',
     },
-    [theme.breakpoints.down('md')]: { display: 'none' },
 }));
 const MegaMenuLayout = styled(Box)(({ theme }) => ({
     display: 'grid',
@@ -364,7 +373,7 @@ const DrawerInner = styled(Box)(() => ({
     background: tokens.color.neutral0,
     display: 'flex',
     flexDirection: 'column',
-    padding: '0 28px 48px',
+    padding: '0 var(--drawer-gutter) 48px',
     overflowY: 'auto',
 }));
 const DrawerHeader = styled(Box)(() => ({
@@ -614,7 +623,7 @@ export default function Navbar() {
                     onKeyDown={event => { if (event.key === 'Escape') { setMegaOpen(false); (headerRef.current?.querySelector('#services-trigger') as HTMLElement | null)?.focus(); } }}
                     onMouseLeave={() => setMegaOpen(false)}
                     onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setMegaOpen(false); }}>
-                    <NavInner maxWidth="xl" sx={heroGlass ? { [theme.breakpoints.up('md')]: { justifyContent: 'center', gridTemplateColumns: '1fr' } } : undefined}>
+                    <NavInner home={pathname === '/'} disableGutters={pathname === '/'} maxWidth={pathname === '/' ? false : 'xl'} sx={heroGlass ? { [theme.breakpoints.up('md')]: { justifyContent: 'center', gridTemplateColumns: '1fr' } } : undefined}>
                         {/* Logo */}
                         <LogoLink href="/" aria-label="Tresmind — home" onMouseEnter={() => setMegaOpen(false)} sx={heroGlass ? { [theme.breakpoints.up('md')]: { display: 'none' } } : undefined}>
                             <LogoMark />
@@ -658,6 +667,7 @@ export default function Navbar() {
                             )}
                         </DesktopNav>
                         {megaOpen && <ServicesDropdown
+                            home={pathname === '/'}
                             role="navigation"
                             id="services-mega-menu"
                             aria-label="Services menu"
