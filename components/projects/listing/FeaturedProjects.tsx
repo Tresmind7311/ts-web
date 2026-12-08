@@ -1,14 +1,12 @@
 'use client';
 
-import { useState, useMemo } from 'react';
 import { styled } from '@mui/material/styles';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import Link from 'next/link';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import ProjectCard from './ProjectCard';
-import ProjectFilters from './ProjectFilters';
-import type { Project, ProjectCategory } from '@/data/projects/types';
+import type { Project } from '@/data/projects/types';
 import { Container } from '@mui/material';
 import { tokens } from '@/theme/theme';
 import Heading from '@/components/common/Heading';
@@ -109,15 +107,6 @@ const ArrowCircle = styled(Box)({
 /* ─── component ────────────────────────────────────────────── */
 
 export default function FeaturedProjects({ projects, servicesHubCopy = false }: { projects: Project[]; servicesHubCopy?: boolean }) {
-  const [activeFilters, setActiveFilters] = useState<ProjectCategory[]>([]);
-
-  const filtered = useMemo(() => {
-    if (activeFilters.length === 0) return projects;
-    return projects.filter((p) =>
-      activeFilters.some((cat) => p.categories.includes(cat)),
-    );
-  }, [activeFilters, projects]);
-
   return (
     <Section>
       <Inner maxWidth={false} disableGutters>
@@ -127,9 +116,6 @@ export default function FeaturedProjects({ projects, servicesHubCopy = false }: 
             <Heading variant="h2">
               <span>FEATURED</span> PROJECTS
             </Heading>
-            <Box sx={{ mt: 2 }}>
-              <ProjectFilters active={activeFilters} onChange={setActiveFilters} />
-            </Box>
           </Box>
           <Typography
             variant="body1"
@@ -143,7 +129,7 @@ export default function FeaturedProjects({ projects, servicesHubCopy = false }: 
 
         {/* ── grid ── */}
         <Grid>
-          {filtered.map((project) => (
+          {projects.map((project) => (
             <ProjectCard key={project.slug} project={project} />
           ))}
 
