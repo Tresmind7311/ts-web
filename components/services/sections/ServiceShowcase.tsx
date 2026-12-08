@@ -154,7 +154,7 @@ const CollageStage = styled(Box)(({ theme }) => ({
     gridTemplateColumns: 'repeat(9, minmax(0, 1fr))',
     alignItems: 'start',
     gap: '11px',
-    width: '92vw',
+    width: '96vw',
     maxWidth: '1490px',
     height: '616px',
     margin: '0 auto',
