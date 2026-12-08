@@ -69,7 +69,7 @@ const Cards = styled('div')(({ theme }) => ({
     alignItems: 'end',
     gap: 20,
     width: '100%',
-    maxWidth: 1360,
+    // maxWidth: 1360,
     margin: '0 auto',
     paddingTop: 0,
     paddingBottom: 40,

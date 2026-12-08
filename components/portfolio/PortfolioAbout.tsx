@@ -50,7 +50,7 @@ const Description = styled('p')(({ theme }) => ({
 
 const Gallery = styled('div')(({ theme }) => ({
     display: 'grid',
-    maxWidth: 1284,
+    // maxWidth: 1284,
     marginInline: 'auto',
     gridTemplateColumns: 'minmax(0, 442fr) minmax(0, 442fr) minmax(0, 364fr)',
     alignItems: 'end',

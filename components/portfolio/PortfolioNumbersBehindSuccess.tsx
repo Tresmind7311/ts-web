@@ -67,7 +67,7 @@ const Intro = styled('p')({
 });
 
 const Stats = styled('div')(({ theme }) => ({
-    maxWidth: 1250,
+    // maxWidth: 1250,
     marginInline: 'auto',
     display: 'grid',
     gridTemplateColumns: 'minmax(0, 1.88fr) repeat(2, minmax(0, 1fr))',
@@ -128,7 +128,7 @@ const StatDescription = styled('p')({
 const PillField = styled('div')(({ theme }) => ({
     position: 'relative',
     width: '100%',
-    maxWidth: 1440,
+    maxWidth: 1536,
     height: 342,
     margin: '0 auto',
     [COMPACT_DESKTOP]: { height: 224 },

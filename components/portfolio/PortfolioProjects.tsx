@@ -110,7 +110,7 @@ const FilterButton = styled('button', {
 
 const ProjectsGrid = styled(Box)(({ theme }) => ({
     display: 'grid',
-    maxWidth: 1184,
+    // maxWidth: 1184,
     marginInline: 'auto',
     gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
     gap: '36px',
