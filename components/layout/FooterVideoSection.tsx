@@ -128,6 +128,7 @@ const Eyebrow = styled('span')({
 });
 
 const Headline = styled('h2')({
+    fontFamily: tokens.font.display,
     margin: 0,
     fontSize: 'clamp(44px, 7.5vw, 118px)',
     fontWeight: 800,

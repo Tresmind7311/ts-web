@@ -44,10 +44,10 @@ export const tokens = {
 
     // ── Typography ──────────────────────────────────────────────────
     font: {
-        display: '"Plus Jakarta Sans", system-ui, sans-serif',
-        heroBody: '"Nunito Sans", system-ui, sans-serif',
-        body: '"Inter", system-ui, sans-serif',
-        mono: '"JetBrains Mono", "Fira Code", monospace',
+        display: 'var(--font-display)',
+        heroBody: 'var(--font-hero-body)',
+        body: 'var(--font-body)',
+        mono: 'var(--font-mono)',
     },
 
     // ── Spacing — 4px base grid ─────────────────────────────────────
