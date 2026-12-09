@@ -1,14 +1,14 @@
 export interface CareerPosition { id: string; title: string }
 
 export const applicationSteps = ['Personal Information', 'Career Information', 'Application Documents', 'Review & Submit'] as const;
-// Preflight cap stays below Netlify's documented binary payload ceiling; SMTP capacity is not yet verified.
-export const MAX_RESUME_BYTES = 2 * 1024 * 1024;
+// Client-side selection limit only; Netlify and SMTP delivery remain blocked pending verification.
+export const MAX_RESUME_BYTES = 10_000_000;
 export const resumeTypes: Record<string, string> = {
     pdf: 'application/pdf',
     doc: 'application/msword',
     docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
 };
-export const initialApplication = { fullName: '', email: '', phone: '', location: '', currentSalary: '', expectedSalary: '' };
+export const initialApplication = { fullName: '', email: '', phone: '', location: '', qualification: '', currentDesignation: '', linkedInProfile: '', portfolioLink: '', currentSalary: '', expectedSalary: '' };
 export type ApplicationValues = typeof initialApplication;
 export type ApplicationErrors = Partial<Record<keyof ApplicationValues | 'position' | 'resume' | 'consent', string>>;
 
@@ -17,7 +17,7 @@ export function resumeTypeError(file: Pick<File, 'name' | 'type' | 'size'>): str
     const expected = Object.hasOwn(resumeTypes, extension) ? resumeTypes[extension] : undefined;
     if (!expected || (file.type && file.type !== expected && file.type !== 'application/octet-stream')) return 'Choose a PDF, DOC, or DOCX resume.';
     if (file.size === 0) return 'Choose a file that is not empty.';
-    return file.size > MAX_RESUME_BYTES ? 'Choose a resume no larger than 2 MiB.' : '';
+    return file.size > MAX_RESUME_BYTES ? 'Choose a resume no larger than 10 MB.' : '';
 }
 
 export function validateApplicationStep(step: number, values: ApplicationValues, position: string, resume: File | null, consent: boolean): ApplicationErrors {
@@ -28,7 +28,19 @@ export function validateApplicationStep(step: number, values: ApplicationValues,
         }
         if (values.email && !/^[^\s@<>\r\n]+@[^\s@<>\r\n]+\.[^\s@<>\r\n]+$/.test(values.email.trim())) errors.email = 'Enter a valid email address.';
     }
-    if ((step === 1 || step === 3) && !position) errors.position = 'Select a position.';
+    if (step === 1 || step === 3) {
+        if (!position) errors.position = 'Select a position.';
+        for (const key of ['linkedInProfile', 'portfolioLink'] as const) {
+            const value = values[key].trim();
+            if (!value) continue;
+            try {
+                const url = new URL(value);
+                if (url.protocol !== 'http:' && url.protocol !== 'https:') errors[key] = 'Enter a valid HTTP or HTTPS URL.';
+            } catch {
+                errors[key] = 'Enter a valid HTTP or HTTPS URL.';
+            }
+        }
+    }
     if (step === 2 || step === 3) errors.resume = resume ? resumeTypeError(resume) : 'Choose a PDF, DOC, or DOCX resume.';
     if (step === 3 && !consent) errors.consent = 'Confirm your consent before submitting.';
     if (!errors.resume) delete errors.resume;

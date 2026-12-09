@@ -66,10 +66,18 @@ const Split = styled('div')(({ theme }) => ({
     [theme.breakpoints.down('md')]: { gridTemplateColumns: '1fr' },
 }));
 const Eyebrow = styled('p')({
+    display: 'inline-flex',
+    alignItems: 'center',
+    width: 'fit-content',
+    padding: `${tokens.space[2]} ${tokens.space[4]}`,
+    borderRadius: tokens.radius.full,
+    backgroundColor: alpha(tokens.color.uv300, 0.1),
+    border: `1px solid ${alpha(tokens.color.uv800, 0.1)}`,
     margin: `0 0 ${tokens.space[5]}`,
     fontFamily: tokens.font.body,
     fontSize: 14,
     fontWeight: 600,
+    lineHeight: 1.4,
     color: tokens.color.uv800,
 });
 const HeroHeading = styled(Heading)(({ theme }) => ({

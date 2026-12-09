@@ -19,7 +19,7 @@ function compile(file, dependencies = {}, globals = {}) {
 }
 
 const validation = compile('lib/careers/application.ts');
-const valid = { fullName: 'Ada Lovelace', email: 'ada@example.test', phone: '+1 555 0100', location: 'London', currentSalary: '', expectedSalary: '' };
+const valid = { ...validation.initialApplication, fullName: 'Ada Lovelace', email: 'ada@example.test', phone: '+1 555 0100', location: 'London' };
 const resume = () => new File(['%PDF-1.7 example'], 'resume.pdf', { type: 'application/pdf' });
 
 test('four steps preserve exact order; required fields, email, position and consent reject omissions', () => {
@@ -34,6 +34,7 @@ test('four steps preserve exact order; required fields, email, position and cons
 });
 
 test('file metadata rejects wrong extension/MIME, empty and oversized resumes; accepts boundary and supported types', () => {
+    assert.equal(validation.MAX_RESUME_BYTES, 10_000_000);
     for (const [extension, type] of Object.entries(validation.resumeTypes)) {
         assert.equal(validation.resumeTypeError({ name: `resume.${extension.toUpperCase()}`, type, size: 1 }), '');
     }
@@ -43,6 +44,23 @@ test('file metadata rejects wrong extension/MIME, empty and oversized resumes; a
         { name: 'resume.pdf', type: 'application/pdf', size: 0 }, { name: 'resume.pdf', type: '', size: validation.MAX_RESUME_BYTES + 1 },
     ]) assert.ok(validation.resumeTypeError(file));
     assert.equal(validation.resumeTypeError({ name: 'resume.pdf', type: '', size: validation.MAX_RESUME_BYTES }), '');
+    assert.equal(validation.resumeTypeError({ name: 'resume.pdf', type: '', size: 9_999_999 }), '');
+    assert.equal(validation.resumeTypeError({ name: 'resume.pdf', type: '', size: 10_000_001 }), 'Choose a resume no larger than 10 MB.');
+});
+
+test('new fields remain optional; provided URLs require HTTP or HTTPS on career and review steps', () => {
+    for (const step of [1, 3]) {
+        const check = values => validation.validateApplicationStep(step, values, 'general', resume(), true);
+        assert.deepEqual(check(valid), {});
+        for (const key of ['linkedInProfile', 'portfolioLink']) {
+            for (const value of ['', '   ', 'https://example.test/profile', 'http://example.test/work?project=1']) {
+                assert.deepEqual(check({ ...valid, [key]: value }), {});
+            }
+            for (const value of ['invalid', '/relative', 'ftp://example.test', 'javascript:alert(1)', 'https://']) {
+                assert.equal(check({ ...valid, [key]: value })[key], 'Enter a valid HTTP or HTTPS URL.');
+            }
+        }
+    }
 });
 
 // Source-level React fixture: retains hook state and invokes rendered handlers without a browser or DOM renderer.
@@ -139,6 +157,40 @@ test('uploader supports drop, replace, remove and multiple-file rejection', () =
     form.find(node => node.type === 'button' && node.props.children === 'Replace file').props.onClick(); assert.ok(form.calls.includes('browse'));
     form.find(node => node.type === 'button' && node.props.children === 'Remove file').props.onClick(); form.render();
     assert.ok(!form.find(node => node.props?.id === 'career-resume-error').props.children);
+});
+
+test('optional fields appear in review, edit correct steps, retain values, and start empty on a fresh form', () => {
+    const form = formHarness();
+    const optional = { qualification: 'BS Computer Science', currentDesignation: 'Engineer', linkedInProfile: 'https://www.linkedin.com/in/example', portfolioLink: 'http://example.test/work' };
+    for (const [key, value] of Object.entries({ ...valid, ...optional })) form.enter(key, value);
+    assert.equal(form.input('qualification').props.placeholder, 'Enter your qualification');
+    for (const key of Object.keys(optional)) assert.ok(!form.input(key).props.required);
+    for (const key of ['linkedInProfile', 'portfolioLink']) assert.equal(form.input(key).props.type, 'url');
+    form.enter('position', 'general');
+    form.input('resume').props.onChange({ currentTarget: { files: [resume()] } }); form.render();
+    form.next(); form.next(); form.next(); assert.equal(form.step(), 3);
+    for (const [key, label, step] of [['qualification', 'Qualification', 0], ['currentDesignation', 'Current Designation', 1], ['linkedInProfile', 'LinkedIn Profile', 1], ['portfolioLink', 'Portfolio Link', 1]]) {
+        assert.ok(form.find(node => node.type === 'dd' && node.props.children === optional[key]));
+        form.find(node => node.props?.['aria-label'] === `Edit ${label}`).props.onClick(); form.render();
+        assert.equal(form.step(), step); assert.equal(form.input(key).props.value, optional[key]);
+        while (form.step() < 3) form.next();
+    }
+    const fresh = formHarness();
+    for (const key of Object.keys(optional)) assert.equal(fresh.input(key).props.value, '');
+});
+
+test('selection and drop enforce identical decimal 10 MB boundaries and exact visible guidance', () => {
+    for (const method of ['selection', 'drop']) {
+        const form = formHarness();
+        assert.equal(form.find(node => node.props?.id === 'career-resume-formats').props.children, 'PDF, DOC, DOCX · Maximum 10 MB');
+        for (const size of [9_999_999, 10_000_000, 10_000_001]) {
+            const file = { name: 'resume.pdf', type: 'application/pdf', size };
+            if (method === 'selection') form.input('resume').props.onChange({ currentTarget: { files: [file] } });
+            else form.find(node => Boolean(node.props?.onDrop)).props.onDrop({ preventDefault() {}, dataTransfer: { files: [file] } });
+            form.render();
+            assert.equal(form.find(node => node.props?.id === 'career-resume-error').props.children, size > 10_000_000 ? 'Choose a resume no larger than 10 MB.' : undefined);
+        }
+    }
 });
 
 test('motion uses scoped cleanup; reduced motion skips entrance/decorative tweens; resize refreshes only after height changes', () => {
