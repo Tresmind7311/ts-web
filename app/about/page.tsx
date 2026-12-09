@@ -22,13 +22,13 @@ import { serviceList } from '@/data/services';
 import { tokens } from '@/theme/theme';
 
 const services = [
-    { title: 'Website design', description: 'Modern, responsive websites built to convert visitors into customers.', slug: 'web-development' },
-    { title: 'Web and mobile app development', description: 'Secure, scalable web apps and iOS and Android apps.', slug: 'mobile-app-development' },
+    { title: 'Website Design and Development', description: 'Modern, responsive websites built to convert visitors into customers.', slug: 'web-development' },
+    { title: 'Mobile App Development', description: 'Secure, scalable web apps and iOS and Android apps.', slug: 'mobile-app-development' },
     { title: 'AI solutions', description: 'Practical AI, such as chatbots, smart features and data-driven tools, that solves real business problems.', slug: 'ai-development' },
     { title: 'Workflow and process automation', description: 'Connecting your systems and automating repetitive work to save time and cost.', slug: 'software-development' },
     { title: 'Blockchain development', description: 'Smart contracts, dApps and blockchain integrations.', slug: 'blockchain-development' },
     { title: 'Digital marketing and SEO', description: 'Strategies that grow visibility, traffic and leads.', slug: 'digital-marketing' },
-    { title: 'Graphic design', description: 'Complete branding, 2D/3D animation and 3D modeling.', slug: 'graphic-designing' },
+    { title: 'Graphics Designing & Editing', description: 'Complete branding, 2D/3D animation and 3D modeling.', slug: 'graphic-designing' },
 ] as const;
 
 const serviceCards = services.map(({ slug, title, description }) => {
