@@ -321,7 +321,7 @@ export default function HeroSection() {
                     </Headline>
 
                     <SubCopy>
-                        We design and build mobile apps, AI tools, custom software and websites for growing businesses in the US, UK, Europe, Australia and the Middle East.
+                        We don&apos;t just build digital products. We build lasting technology partnerships and solutions that help businesses grow.
                     </SubCopy>
 
                     {/* <CtaButton href="#contact">

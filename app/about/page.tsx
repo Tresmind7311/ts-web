@@ -14,6 +14,7 @@ import SupportAgentIcon from '@mui/icons-material/SupportAgent';
 import Heading from '@/components/common/Heading';
 import ContactCta from '@/components/sections/contact/ContactCta';
 import WhyTresmindSection from '@/components/sections/about/WhyTresmindSection';
+import CoreValuesSection from '@/components/sections/about/CoreValuesSection';
 import ServiceCardsSection from '@/components/services/shared/ServiceCardsSection';
 import { serviceList } from '@/data/services';
 import { tokens } from '@/theme/theme';
@@ -41,12 +42,12 @@ const serviceCards = services.map(({ slug, title, description }) => {
 });
 
 const process = [
-    ['Discover', 'we learn your business, goals, audience and competitors.'],
-    ['Plan', 'we define scope, timeline and the right technology.'],
-    ['Design', 'we create user-friendly experiences and visuals that fit your brand.'],
-    ['Build', 'we develop with clean, tested and scalable code.'],
-    ['Launch', 'we deploy carefully and check that everything works.'],
-    ['Support and grow', 'we keep improving, maintaining and scaling with you.'],
+    ['Discover', 'We learn about your business, understand your goals, and explore opportunities.'],
+    ['Plan', 'We design a tailored strategy and create a clear project roadmap.'],
+    ['Design', 'We craft intuitive and engaging designs that bring your vision to life.'],
+    ['Build', 'Our team develops high-quality, scalable, and secure solutions.'],
+    ['Launch', 'We deploy your solution and ensure a smooth go-live experience.'],
+    ['Support and Grow', 'We provide ongoing support and help you scale for long-term success.'],
 ] as const;
 const processIcons = [TravelExploreIcon, FactCheckIcon, PaletteIcon, CodeIcon, RocketLaunchIcon, SupportAgentIcon] as const;
 
@@ -212,22 +213,59 @@ const ProcessDescription = styled('p')({
     fontSize: 16,
     lineHeight: 1.6,
 });
-const Card = styled('article')(({ theme }) => ({
-    padding: '28px 26px',
-    border: `1px solid ${tokens.color.borderSubtle}`,
-    borderRadius: 20,
-    background: tokens.color.neutral0,
-    '& h3': { margin: 0, color: tokens.color.ink900, fontSize: 20, lineHeight: 1.3 },
-    '& p': { margin: '12px 0 0', color: tokens.color.neutral700, lineHeight: 1.6 },
-    '& a': { color: 'inherit', textDecoration: 'none' },
-    '&:hover': { borderColor: tokens.color.uv300, boxShadow: `0 14px 38px ${alpha(tokens.color.uv800, 0.08)}` },
-    [theme.breakpoints.down('sm')]: { padding: 24 },
+const PurposeCard = styled('article')(({ theme }) => ({
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'flex-start',
+    padding: 'clamp(32px, 4vw, 56px)',
+    border: `1px solid ${alpha(tokens.color.uv800, 0.12)}`,
+    borderRadius: tokens.radius.xl,
+    backgroundColor: tokens.color.neutral0,
+    color: tokens.color.uv800,
+    '& p': { margin: '24px 0 0', maxWidth: '58ch', fontFamily: tokens.font.body, fontSize: 18, lineHeight: 1.7, color: tokens.color.neutral700 },
+    [theme.breakpoints.down('sm')]: { padding: 28, '& p': { fontSize: 16 } },
 }));
-const AccentSection = styled(Section)({ background: '#f5faff' });
+const MissionCard = styled(PurposeCard)({
+    backgroundColor: tokens.color.uv800,
+    color: tokens.color.neutral0,
+    borderColor: tokens.color.uv800,
+    '& p': { color: alpha(tokens.color.neutral0, 0.88) },
+});
+const PurposeIcon = styled('span')({
+    display: 'grid',
+    placeItems: 'center',
+    width: 64,
+    height: 64,
+    marginBottom: 32,
+    border: `1px solid ${alpha(tokens.color.uv300, 0.4)}`,
+    borderRadius: tokens.radius.lg,
+    color: tokens.color.uv300,
+    '& svg': { width: 32, height: 32 },
+});
+const PurposeHeading = styled(Heading)({
+    color: 'inherit',
+    fontSize: 'clamp(28px, 3vw, 40px)',
+    lineHeight: 1.2,
+    textTransform: 'none',
+});
+const AccentSection = styled(Section)({ backgroundColor: alpha(tokens.color.uv300, 0.055) });
 const SplitCards = styled('div')(({ theme }) => ({
-    display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 18,
-    [theme.breakpoints.down('sm')]: { gridTemplateColumns: '1fr' },
+    display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: tokens.space[6], alignItems: 'stretch',
+    [theme.breakpoints.down('md')]: { gridTemplateColumns: '1fr' },
 }));
+const ProcessClosing = styled(Heading)({
+    width: 'fit-content',
+    maxWidth: '100%',
+    margin: '48px auto 0',
+    padding: '16px 28px',
+    border: `1px solid ${alpha(tokens.color.uv500, 0.16)}`,
+    borderRadius: tokens.radius.full,
+    backgroundColor: alpha(tokens.color.uv300, 0.08),
+    color: tokens.color.uv800,
+    fontSize: 'clamp(18px, 2vw, 24px)',
+    textAlign: 'center',
+    textTransform: 'none',
+});
 const NumberGrid = styled('div')(({ theme }) => ({
     display: 'grid',
     gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
@@ -258,14 +296,18 @@ const Metric = styled('div')(({ theme }) => ({
 
 export default function AboutPage() {
     return <main>
-        <Hero><Container maxWidth="xl"><HeroContent><HeroHeading variant="h1">About Tresmind Solutions</HeroHeading><Typography component="p">We help businesses build, automate and grow with technology that works.</Typography><Typography component="p">Tresmind Solutions is a digital services company that designs and builds websites, apps and AI-powered solutions for businesses that want to move faster and compete smarter. From a first idea to a finished product and beyond, we bring strategy, design and engineering together under one roof.</Typography></HeroContent></Container></Hero>
+        <Hero><Container maxWidth="xl"><HeroContent><HeroHeading variant="h1">About Tresmind Solutions</HeroHeading><Typography component="p">Tresmind Solutions combines technology, creativity, and business understanding to build digital solutions that help organisations innovate, operate more effectively, and grow with confidence. Our brand is grounded in long-term value, practical innovation, and strong client partnerships.</Typography></HeroContent></Container></Hero>
         <Section><Container maxWidth="xl"><TwoColumn><Copy><Heading variant="h2">Who we are</Heading><p>We are a team of Engineers, designers, developers, marketers and strategists who care about doing good work and doing it reliably. We work with startups, growing small and mid-sized businesses, and established companies across the United States, United Kingdom, Europe, Australia, the United Arab Emirates and Saudi Arabia.</p><p>Our approach is simple: understand the business goal first, then build the right solution, not just the requested feature.</p></Copy><Art><Image src="/images/Portfolio/portfolio-about-1.png" alt="Tresmind digital product work" fill sizes="(max-width: 960px) 100vw, 45vw" /></Art></TwoColumn></Container></Section>
         <ServiceCardsSection id="what-we-do-heading" title="What we do" items={serviceCards} initialVisibleCount={serviceCards.length} columns={3} useSharedCardHeading />
-        <AccentSection><Container maxWidth="xl"><SplitCards><Card><Heading variant="h2">Our mission</Heading><p>To give every business, whatever its size, access to technology and design that drives measurable growth.</p></Card><Card><Heading variant="h2">Our vision</Heading><p>To be a trusted long-term technology partner for businesses in every market we serve.</p></Card></SplitCards></Container></AccentSection>
-        <ProcessSection aria-labelledby="about-process-heading"><Container maxWidth="xl"><SectionHeader><Heading id="about-process-heading" variant="h2">How we work</Heading></SectionHeader><ProcessGrid>{process.map(([title, description], index) => {
+        <AccentSection><Container maxWidth="xl"><SplitCards>
+            <MissionCard><PurposeIcon aria-hidden="true"><RocketLaunchIcon /></PurposeIcon><PurposeHeading variant="h2" gradient={false}>Our Mission</PurposeHeading><p>To transform business ideas into reliable, scalable, and innovative digital solutions by combining technology, creativity, and expertise. We are committed to helping businesses grow, simplifying complex challenges, building long-term client partnerships, and delivering technology that creates measurable value.</p></MissionCard>
+            <PurposeCard><PurposeIcon aria-hidden="true"><TravelExploreIcon /></PurposeIcon><PurposeHeading variant="h2" gradient={false}>Our Vision</PurposeHeading><p>To become a globally recognised technology company that empowers businesses through innovative software, intelligent applications, and AI-driven solutions, creating lasting digital impact and shaping the future of technology.</p></PurposeCard>
+        </SplitCards></Container></AccentSection>
+        <CoreValuesSection />
+        <ProcessSection aria-labelledby="about-process-heading"><Container maxWidth="xl"><SectionHeader><Heading id="about-process-heading" variant="h2">The Way We Deliver</Heading><p>A collaborative approach to designing, developing, and delivering solutions that make a difference.</p></SectionHeader><ProcessGrid>{process.map(([title, description], index) => {
             const Icon = processIcons[index];
             return <ProcessCard key={title}><ProcessIcon aria-hidden="true"><Icon /></ProcessIcon><ProcessNumber aria-hidden="true">0{index + 1}</ProcessNumber><ProcessTitle variant="h4" component="h3" gradient={false}>{title}</ProcessTitle><ProcessDescription>{description}</ProcessDescription></ProcessCard>;
-        })}</ProcessGrid></Container></ProcessSection>
+        })}</ProcessGrid><ProcessClosing variant="h4" component="p" gradient={false}>Your Vision. Our Expertise.</ProcessClosing></Container></ProcessSection>
         <WhyTresmindSection />
         <Section><Container maxWidth="xl"><SectionHeader><Heading variant="h2">Our track record</Heading></SectionHeader><NumberGrid>{metrics.map(([value, label]) => <Metric key={label}><strong>{value}</strong><span>{label}</span></Metric>)}</NumberGrid></Container></Section>
         <ContactCta heading="Let's build something together" description="Have a project in mind? Tell us what you need and we'll get back to you with ideas and a clear plan." buttonLabel="Start Your Project" buttonHref="/contact" email="info@tresmind.com" />

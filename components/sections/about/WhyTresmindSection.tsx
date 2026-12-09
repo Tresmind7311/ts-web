@@ -27,9 +27,19 @@ const Section = styled('section')(({ theme }) => ({
     },
 }));
 const SectionHeading = styled(Heading)(({ theme }) => ({
-    marginBottom: tokens.space[12],
+    marginBottom: tokens.space[5],
     transition: `opacity 650ms ${tokens.motion.ease}, transform 650ms ${tokens.motion.ease}`,
-    [theme.breakpoints.down('sm')]: { marginBottom: tokens.space[10] },
+    [theme.breakpoints.down('sm')]: { marginBottom: tokens.space[4] },
+}));
+const SectionIntro = styled('p')(({ theme }) => ({
+    maxWidth: '76ch',
+    margin: `0 0 ${tokens.space[12]}`,
+    color: tokens.color.neutral700,
+    fontFamily: tokens.font.body,
+    fontSize: 18,
+    lineHeight: 1.65,
+    transition: `opacity 650ms ${tokens.motion.ease}, transform 650ms ${tokens.motion.ease}`,
+    [theme.breakpoints.down('sm')]: { marginBottom: tokens.space[10], fontSize: 16 },
 }));
 const BentoGrid = styled('div')(({ theme }) => ({
     display: 'grid',
@@ -85,7 +95,7 @@ const FeaturedCard = styled(BentoCard)(({ theme }) => ({
     [theme.breakpoints.down('lg')]: { gridColumn: 'span 1' },
     [theme.breakpoints.down('sm')]: { padding: tokens.space[8] },
 }));
-const CommunicationCard = styled(BentoCard)(({ theme }) => ({
+const TechnologyCard = styled(BentoCard)(({ theme }) => ({
     gridColumn: 'span 5',
     minHeight: 288,
     backgroundColor: tokens.color.neutral0,
@@ -175,6 +185,38 @@ const ReverseSpinCircle = styled('circle')({
     animation: `${spinReverse} 20s linear infinite`,
     '@media (prefers-reduced-motion: reduce)': { animation: 'none' },
 });
+
+function ClientIllustration(): JSX.Element {
+    return <LargeIllustration viewBox="0 0 360 120" fill="none" aria-hidden="true">
+        <PulseCircle cx="70" cy="60" r="42" stroke={tokens.color.uv300} strokeWidth="1.5" />
+        <circle cx="70" cy="47" r="12" fill={tokens.color.neutral0} />
+        <path d="M46 83C46 59 94 59 94 83" stroke={tokens.color.neutral0} strokeWidth="3" strokeLinecap="round" />
+        <FlowLine x1="124" y1="60" x2="192" y2="60" stroke={tokens.color.uv300} strokeWidth="2" />
+        <rect x="204" y="24" width="120" height="72" rx="16" stroke={alpha(tokens.color.neutral0, .5)} strokeWidth="1.5" />
+        <path d="M222 47H286M222 60H306M222 73H270" stroke={tokens.color.neutral0} strokeWidth="3" strokeLinecap="round" />
+    </LargeIllustration>;
+}
+
+function TechnologyIllustration(): JSX.Element {
+    return <MediumIllustration viewBox="0 0 260 110" fill="none" aria-hidden="true">
+        <rect x="91" y="22" width="78" height="66" rx="14" fill={alpha(tokens.color.uv300, .1)} stroke={tokens.color.uv500} strokeWidth="2" />
+        <PulseCircle cx="130" cy="55" r="18" stroke={tokens.color.uv300} strokeWidth="2" />
+        <path d="M120 55L127 62L141 48M106 10V22M130 10V22M154 10V22M106 88V100M130 88V100M154 88V100" stroke={tokens.color.uv800} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <FlowLine x1="25" y1="55" x2="91" y2="55" stroke={tokens.color.uv500} strokeWidth="2" />
+        <FlowLine x1="169" y1="55" x2="235" y2="55" stroke={tokens.color.uv500} strokeWidth="2" />
+        <circle cx="25" cy="55" r="8" fill={tokens.color.uv300} /><circle cx="235" cy="55" r="8" fill={tokens.color.uv800} />
+    </MediumIllustration>;
+}
+
+function DeliveryIllustration(): JSX.Element {
+    return <SmallIllustration viewBox="0 0 220 96" fill="none" aria-hidden="true">
+        <FlowLine x1="35" y1="48" x2="185" y2="48" stroke={tokens.color.uv500} strokeWidth="2" />
+        <rect x="14" y="27" width="42" height="42" rx="10" fill={tokens.color.neutral0} stroke={tokens.color.uv300} strokeWidth="2" />
+        <rect x="89" y="27" width="42" height="42" rx="10" fill={tokens.color.neutral0} stroke={tokens.color.uv500} strokeWidth="2" />
+        <rect x="164" y="27" width="42" height="42" rx="10" fill={tokens.color.uv800} />
+        <path d="M26 40H44M26 48H40M26 56H44M105 41L98 48L105 55M115 41L122 48L115 55M175 48L182 55L196 41" stroke={tokens.color.uv300} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </SmallIllustration>;
+}
 
 function TeamIllustration(): JSX.Element {
     return <LargeIllustration viewBox="0 0 360 120" fill="none" aria-hidden="true">
@@ -274,29 +316,42 @@ export default function WhyTresmindSection(): JSX.Element {
     return <Section id="why-tresmind" ref={sectionRef} aria-labelledby="why-tresmind-heading">
         <Container maxWidth="xl">
             <SectionHeading id="why-tresmind-heading" variant="h2" data-benefit-reveal>
-                Why clients choose Tresmind
+                Why Choose Tresmind Solutions?
             </SectionHeading>
+            <SectionIntro data-benefit-reveal>We combine technical expertise, creative thinking, and a business-focused approach to deliver digital solutions that create meaningful value. We aim to be more than a service provider: we strive to be a dependable technology partner.</SectionIntro>
             <BentoGrid>
                 <FeaturedCard data-benefit-reveal onPointerMove={updateSpotlight} onPointerLeave={resetSpotlight}>
-                    <IllustrationWrap><TeamIllustration /></IllustrationWrap>
-                    <CardCopy><FeaturedHeading variant="h4" component="h3" gradient={false}>One team for everything</FeaturedHeading><DarkDescription>design, development, AI, marketing and branding in one place.</DarkDescription></CardCopy>
+                    <IllustrationWrap><ClientIllustration /></IllustrationWrap>
+                    <CardCopy><FeaturedHeading variant="h4" component="h3" gradient={false}>Client-Centric Approach</FeaturedHeading><DarkDescription>We understand your business goals, challenges, and requirements before shaping solutions around your needs.</DarkDescription></CardCopy>
                 </FeaturedCard>
-                <CommunicationCard data-benefit-reveal onPointerMove={updateSpotlight} onPointerLeave={resetSpotlight}>
-                    <IllustrationWrap><CommunicationIllustration /></IllustrationWrap>
-                    <CardCopy><CardHeading variant="h4" component="h3" gradient={false}>Clear communication</CardHeading><CardDescription>regular updates, a dedicated point of contact, and no surprises.</CardDescription></CardCopy>
-                </CommunicationCard>
-                <StandardCard data-benefit-reveal onPointerMove={updateSpotlight} onPointerLeave={resetSpotlight}>
-                    <IllustrationWrap><GoalsIllustration /></IllustrationWrap>
-                    <CardCopy><CardHeading variant="h4" component="h3" gradient={false}>Built around your goals</CardHeading><CardDescription>every decision is tied to business results.</CardDescription></CardCopy>
-                </StandardCard>
+                <TechnologyCard data-benefit-reveal onPointerMove={updateSpotlight} onPointerLeave={resetSpotlight}>
+                    <IllustrationWrap><TechnologyIllustration /></IllustrationWrap>
+                    <CardCopy><CardHeading variant="h4" component="h3" gradient={false}>Innovative Technology</CardHeading><CardDescription>We use modern technologies, AI, and automation to create smarter, more efficient, and future-ready solutions.</CardDescription></CardCopy>
+                </TechnologyCard>
                 <StandardCard data-benefit-reveal onPointerMove={updateSpotlight} onPointerLeave={resetSpotlight}>
                     <IllustrationWrap><QualityIllustration /></IllustrationWrap>
-                    <CardCopy><CardHeading variant="h4" component="h3" gradient={false}>Quality first</CardHeading><CardDescription>testing and review at every stage before anything goes live.</CardDescription></CardCopy>
+                    <CardCopy><CardHeading variant="h4" component="h3" gradient={false}>Quality &amp; Reliability</CardHeading><CardDescription>We focus on dependable, scalable, and carefully developed solutions designed to perform and evolve.</CardDescription></CardCopy>
+                </StandardCard>
+                <StandardCard data-benefit-reveal onPointerMove={updateSpotlight} onPointerLeave={resetSpotlight}>
+                    <IllustrationWrap><DeliveryIllustration /></IllustrationWrap>
+                    <CardCopy><CardHeading variant="h4" component="h3" gradient={false}>End-to-End Solutions</CardHeading><CardDescription>We support the digital journey from concept and UI/UX design through development, deployment, and ongoing support.</CardDescription></CardCopy>
+                </StandardCard>
+                <PartnershipCard data-benefit-reveal onPointerMove={updateSpotlight} onPointerLeave={resetSpotlight}>
+                    <IllustrationWrap><TeamIllustration /></IllustrationWrap>
+                    <CardCopy><DarkHeading variant="h4" component="h3" gradient={false}>Skilled &amp; Dedicated Team</DarkHeading><DarkDescription>Our team brings together technical knowledge, creative thinking, and practical problem-solving capabilities.</DarkDescription></CardCopy>
+                </PartnershipCard>
+                <StandardCard data-benefit-reveal onPointerMove={updateSpotlight} onPointerLeave={resetSpotlight}>
+                    <IllustrationWrap><CommunicationIllustration /></IllustrationWrap>
+                    <CardCopy><CardHeading variant="h4" component="h3" gradient={false}>Transparent Communication</CardHeading><CardDescription>We value clear communication, collaborative decisions, and keeping clients informed throughout each project.</CardDescription></CardCopy>
                 </StandardCard>
                 <PartnershipCard data-benefit-reveal onPointerMove={updateSpotlight} onPointerLeave={resetSpotlight}>
                     <IllustrationWrap><PartnershipIllustration /></IllustrationWrap>
-                    <CardCopy><DarkHeading variant="h4" component="h3" gradient={false}>Long-term partnership</DarkHeading><DarkDescription>we stay with you after launch.</DarkDescription></CardCopy>
+                    <CardCopy><DarkHeading variant="h4" component="h3" gradient={false}>Long-Term Partnership</DarkHeading><DarkDescription>We build relationships that extend beyond delivery, supporting clients as their needs and businesses evolve.</DarkDescription></CardCopy>
                 </PartnershipCard>
+                <StandardCard data-benefit-reveal onPointerMove={updateSpotlight} onPointerLeave={resetSpotlight}>
+                    <IllustrationWrap><GoalsIllustration /></IllustrationWrap>
+                    <CardCopy><CardHeading variant="h4" component="h3" gradient={false}>Business-Focused Results</CardHeading><CardDescription>We align technology with business objectives to improve productivity, streamline operations, and enhance customer experiences.</CardDescription></CardCopy>
+                </StandardCard>
             </BentoGrid>
         </Container>
     </Section>;

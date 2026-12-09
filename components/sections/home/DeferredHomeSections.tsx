@@ -66,21 +66,6 @@ const loadDotGlobeSection: SectionLoader = async () => {
     };
 };
 
-const loadCurvedProjectsSection: SectionLoader = async () => {
-    const [{ default: CurvedProjectsContinuous }, { approvedProjects }] = await Promise.all([
-        import('@/components/curved-projects-continuous/CurvedProjectsContinuous'),
-        import('@/data/projects'),
-    ]);
-    const projects = approvedProjects.slice(0, 3).map(({ title, slug, featuredImage }) => ({
-        title,
-        image: featuredImage,
-        href: `/projects/${slug}`,
-    }));
-    return function LoadedCurvedProjectsSection() {
-        return <CurvedProjectsContinuous projects={projects} heading="Selected work" />;
-    };
-};
-
 const loadTestimonialsSection: SectionLoader = async () => {
     const [{ default: TestimonialsSection }, { homeTestimonials }] = await Promise.all([
         import('./TestimonialsSection'),
@@ -259,11 +244,6 @@ export default function DeferredHomeSections() {
                 loader={loadServicesOverviewSection}
                 reserveClassName={styles.servicesOverviewReserve}
                 anchorId="services-v2"
-            />
-
-            <DeferredSection
-                loader={loadCurvedProjectsSection}
-                reserveClassName={styles.portfolioReserve}
             />
 
             <ClientLogosSection />

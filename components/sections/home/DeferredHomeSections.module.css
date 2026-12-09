@@ -25,11 +25,6 @@
     min-height: 450vh;
 }
 
-/* Three projects: two extra loop steps, four transitions at 115vh each. */
-.portfolioReserve {
-    min-height: calc(100svh + 460vh);
-}
-
 /* Shared testimonials use a pinned viewport on desktop. */
 .testimonialsReserve {
     min-height: 300vh;
@@ -41,14 +36,14 @@
 
 /*
  * Lab pin distance is track.scrollWidth - viewport width.
- * Track width = text panel + closing panel + card widths/margins (3910px).
+ * Track width = text panel + closing panel + card widths/margins (2630px).
  */
 .labReserve {
     min-height: calc(
         100vh +
         clamp(320px, 38vw, 520px) +
         clamp(480px, 50vw, 720px) +
-        3910px -
+        2630px -
         100vw
     );
 }
@@ -60,9 +55,6 @@
 
 /* ServicesOverview intentionally disables its pin for reduced motion. */
 @media (prefers-reduced-motion: reduce) {
-    .portfolioReserve {
-        min-height: 100svh;
-    }
     .servicesOverviewReserve {
         min-height: 100vh;
     }

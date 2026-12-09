@@ -1,85 +1,21 @@
 'use client';
 import { useRef, useEffect } from 'react';
+import Link from 'next/link';
+import { approvedProjects } from '@/data/projects';
 import { styled, alpha } from '@mui/material/styles';
 import Box from '@mui/material/Box';
 import { gsap, ScrollTrigger } from '@/lib/gsap';
 import { tokens } from '@/theme/theme';
 
 // ─── Data ───────────────────────────────────────────────────────────────────
-const EXPERIMENTS = [
-  {
-    id: 0,
-    code: 'EXP—0142',
-    status: 'ACTIVE',
-    image: 'Labsection/elderly-man-question-mark-collage.jpg',
-    width: 640,
-    height: 440,
-    offsetY: 0,
-  },
-  {
-    id: 1,
-    code: 'EXP—0131',
-    status: 'CONCEPT',
-    image: 'Labsection/black-arch-gate-desert-moon.jpg',
-    width: 300,
-    height: 390,
-    // offsetY: -50,
-  },
-  {
-    id: 2,
-    code: 'EXP—0120',
-    status: 'LIVE TEST',
-    image: 'Labsection/girl-skateboard-mini-planet-world.jpg',
-    width: 560,
-    height: 340,
-    // offsetY: 70,
-  },
-  {
-    id: 3,
-    code: 'EXP—0118',
-    status: 'GENERATIVE',
-    image: 'Labsection/glowing-rose-in-lightbulb.jpg',
-    width: 330,
-    height: 410,
-    // offsetY: -30,
-  },
-  {
-    id: 4,
-    code: 'EXP—0107',
-    status: 'PROTOTYPE',
-    image: 'Labsection/glass-globe-pendant-lamp-golden-swirl.jpg',
-    width: 520,
-    height: 350,
-    // offsetY: 40,
-  },
-  {
-    id: 5,
-    code: 'EXP—0094',
-    status: 'ARCHIVED',
-    image: 'Labsection/stone-hand-washing-machine-flowers-rocks.jpg',
-    width: 320,
-    height: 400,
-    // offsetY: -60,
-  },
-  {
-    id: 6,
-    code: 'EXP—0094',
-    status: 'ARCHIVED',
-    image: 'Labsection/red-cube-clouds-dark-room.jpg',
-    width: 520,
-    height: 400,
-    // offsetY: 40,
-  },
-  {
-    id: 7,
-    code: 'EXP—0094',
-    status: 'ARCHIVED',
-    image: 'Labsection/woman-vr-headset-blue-floral.jpg',
-    width: 320,
-    height: 400,
-    // offsetY: -60,
-  },
+const CARD_DIMENSIONS = [
+  { width: 640, height: 440 },
+  { width: 300, height: 390 },
+  { width: 560, height: 340 },
+  { width: 330, height: 410 },
+  { width: 520, height: 350 },
 ];
+const selectedProjects = approvedProjects.slice(0, 5);
 
 // ─── Layout constants ───────────────────────────────────────────────────────
 const TEXT_PANEL_WIDTH = 'clamp(320px, 38vw, 520px)';
@@ -191,6 +127,15 @@ const CardLabel = styled('p')({
   whiteSpace: 'nowrap',
 });
 
+const CardLink = styled(Link)({
+  display: 'block',
+  borderRadius: '4px',
+  '&:focus-visible': {
+    outline: `2px solid ${tokens.color.neutral100}`,
+    outlineOffset: '4px',
+  },
+});
+
 const CardImage = styled('img')(({ theme }) => ({
   display: 'block',
   height: 'auto',
@@ -289,7 +234,7 @@ export default function LabSection() {
         onUpdate: syncCtaFocus,
       });
 
-      ScrollTrigger.create({
+      const scrollTrigger = ScrollTrigger.create({
         trigger: section,
         start: 'top top',
         end: () => `+=${Math.abs(getScrollAmount())}`,
@@ -302,6 +247,23 @@ export default function LabSection() {
         onUpdate: syncCtaFocus,
         onRefresh: syncCtaFocus,
       });
+
+      const revealFocusedProject = (event: FocusEvent) => {
+        const target = event.target;
+        if (!(target instanceof HTMLElement) || !target.matches('a[data-project-link]:focus-visible')) return;
+
+        const card = target.closest<HTMLElement>('[data-project-card]');
+        if (!card) return;
+
+        const distance = Math.abs(getScrollAmount());
+        const progress = distance > 0 ? Math.min(1, Math.max(0, (card.offsetLeft - 24) / distance)) : 0;
+        frame.scrollLeft = 0;
+        scrollTrigger.scroll(scrollTrigger.start + progress * (scrollTrigger.end - scrollTrigger.start));
+        tween.progress(progress);
+      };
+
+      track.addEventListener('focusin', revealFocusedProject);
+      return () => track.removeEventListener('focusin', revealFocusedProject);
     }, section);
 
     syncCtaFocus();
@@ -329,17 +291,23 @@ export default function LabSection() {
             </SubCopy>
           </TextPanel>
 
-          {EXPERIMENTS.map((item) => (
-            <CardWrap key={item.id} offsety={item.offsetY ?? 0}>
-              <CardLabel>{item.code} · {item.status}</CardLabel>
-              <CardImage
-                src={item.image}
-                alt={item.code}
-                draggable={false}
-                style={{ width: `${item.width}px`, aspectRatio: `${item.width} / ${item.height}` }}
-              />
-            </CardWrap>
-          ))}
+          {selectedProjects.map((project, index) => {
+            const { width, height } = CARD_DIMENSIONS[index];
+
+            return (
+              <CardWrap key={project.slug} offsety={0} data-project-card>
+                <CardLabel>{project.title}</CardLabel>
+                <CardLink href={`/projects/${project.slug}`} data-project-link>
+                  <CardImage
+                    src={project.featuredImage}
+                    alt={`${project.title} case study preview`}
+                    draggable={false}
+                    style={{ width: `${width}px`, aspectRatio: `${width} / ${height}` }}
+                  />
+                </CardLink>
+              </CardWrap>
+            );
+          })}
 
           {/* Closing column — enters after the last card */}
           <ClosingColumn>
