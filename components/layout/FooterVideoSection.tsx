@@ -7,7 +7,6 @@ import {
 } from 'react';
 import { styled, alpha } from '@mui/material/styles';
 import { gsap } from '@/lib/gsap';
-import ScrollTrigger from 'gsap/ScrollTrigger';
 
 import { tokens } from '@/theme/theme';
 import { PrimaryButton } from '../common/Button';
@@ -398,24 +397,18 @@ export default function FooterVideoSection() {
         );
         if (slots.length !== SLOT_COUNT) return;
 
-        const entranceTimeline = gsap.timeline({
-            paused: true,
-            defaults: { duration: SLOT_DURATION, ease: 'power3.out' },
-        });
+        const context = gsap.context(() => {
+            gsap.timeline({
+                defaults: { duration: SLOT_DURATION, ease: 'power3.out' },
+                scrollTrigger: {
+                    trigger: section,
+                    start: 'top 85%',
+                    once: true,
+                },
+            }).to(slots, { opacity: 1, y: 0, stagger: SLOT_STAGGER });
+        }, section);
 
-        entranceTimeline.to(slots, { opacity: 1, y: 0, stagger: SLOT_STAGGER });
-
-        const entranceTrigger = ScrollTrigger.create({
-            trigger: section,
-            start: 'top 85%',
-            once: true,
-            onEnter: () => entranceTimeline.play(),
-        });
-
-        return () => {
-            entranceTrigger.kill();
-            entranceTimeline.kill();
-        };
+        return () => context.revert();
     }, []);
 
     const slot = (i: number) => (el: HTMLDivElement | null) => {

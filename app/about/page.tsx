@@ -1,5 +1,6 @@
 'use client';
 
+import { useRef } from 'react';
 import Image from 'next/image';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
@@ -15,6 +16,7 @@ import Heading from '@/components/common/Heading';
 import ContactCta from '@/components/sections/contact/ContactCta';
 import WhyTresmindSection from '@/components/sections/about/WhyTresmindSection';
 import CoreValuesSection from '@/components/sections/about/CoreValuesSection';
+import useAboutAnimations from '@/components/sections/about/useAboutAnimations';
 import ServiceCardsSection from '@/components/services/shared/ServiceCardsSection';
 import { serviceList } from '@/data/services';
 import { tokens } from '@/theme/theme';
@@ -58,15 +60,26 @@ const metrics = [
     ['15+', 'Countries'],
 ] as const;
 
+const AboutMain = styled('main')({
+    overflowX: 'clip',
+    // About owns service entrances; keep shared CSS animations off this route.
+    '& #what-we-do-heading-grid > [data-visible]': { opacity: 1, animation: 'none' },
+});
 const Hero = styled('section')(({ theme }) => ({
     position: 'relative',
     minHeight: 'clamp(430px, 42vw, 570px)',
     overflow: 'hidden',
-    background: "url('/images/contact-hero-background.jpg') center / cover no-repeat",
     [theme.breakpoints.down('md')]: { minHeight: 430 },
     [theme.breakpoints.down('sm')]: { minHeight: 440 },
 }));
+const HeroBackground = styled('div')({
+    position: 'absolute',
+    inset: 0,
+    pointerEvents: 'none',
+    background: "url('/images/contact-hero-background.jpg') center / cover no-repeat",
+});
 const HeroContent = styled('div')(({ theme }) => ({
+    position: 'relative',
     width: 'min(100%, 850px)',
     margin: '0 auto',
     paddingTop: 'clamp(72px, 7vw, 108px)',
@@ -145,6 +158,8 @@ const ProcessCard = styled('li')(({ theme }) => ({
         mask: 'radial-gradient(circle, #000 2px, transparent 2.5px) left center / 9px 8px repeat-x',
         WebkitMask: 'radial-gradient(circle, #000 2px, transparent 2.5px) left center / 9px 8px repeat-x',
         pointerEvents: 'none',
+        transform: 'scaleX(var(--connector-progress, 1))',
+        transformOrigin: 'left center',
     },
     '&:nth-of-type(3n)::after': { display: 'none' },
     [theme.breakpoints.down('md')]: {
@@ -160,6 +175,8 @@ const ProcessCard = styled('li')(({ theme }) => ({
             left: 'calc(50% - 4px)',
             width: 8,
             height: 60,
+            transform: 'scaleY(var(--connector-progress, 1))',
+            transformOrigin: 'center top',
             background: `linear-gradient(180deg, ${tokens.color.uv300}, ${tokens.color.uv500})`,
             mask: 'radial-gradient(circle, #000 2px, transparent 2.5px) center top / 8px 9px repeat-y',
             WebkitMask: 'radial-gradient(circle, #000 2px, transparent 2.5px) center top / 8px 9px repeat-y',
@@ -295,21 +312,24 @@ const Metric = styled('div')(({ theme }) => ({
 }));
 
 export default function AboutPage() {
-    return <main>
-        <Hero><Container maxWidth="xl"><HeroContent><HeroHeading variant="h1">About Tresmind Solutions</HeroHeading><Typography component="p">Tresmind Solutions combines technology, creativity, and business understanding to build digital solutions that help organisations innovate, operate more effectively, and grow with confidence. Our brand is grounded in long-term value, practical innovation, and strong client partnerships.</Typography></HeroContent></Container></Hero>
-        <Section><Container maxWidth="xl"><TwoColumn><Copy><Heading variant="h2">Who we are</Heading><p>We are a team of Engineers, designers, developers, marketers and strategists who care about doing good work and doing it reliably. We work with startups, growing small and mid-sized businesses, and established companies across the United States, United Kingdom, Europe, Australia, the United Arab Emirates and Saudi Arabia.</p><p>Our approach is simple: understand the business goal first, then build the right solution, not just the requested feature.</p></Copy><Art><Image src="/images/Portfolio/portfolio-about-1.png" alt="Tresmind digital product work" fill sizes="(max-width: 960px) 100vw, 45vw" /></Art></TwoColumn></Container></Section>
+    const pageRef = useRef<HTMLElement>(null);
+    useAboutAnimations(pageRef);
+
+    return <AboutMain ref={pageRef}>
+        <Hero data-about-hero><HeroBackground data-about-hero-background aria-hidden="true" /><Container maxWidth="xl"><HeroContent><HeroHeading variant="h1">About Tresmind Solutions</HeroHeading><Typography component="p">Tresmind Solutions combines technology, creativity, and business understanding to build digital solutions that help organisations innovate, operate more effectively, and grow with confidence. Our brand is grounded in long-term value, practical innovation, and strong client partnerships.</Typography></HeroContent></Container></Hero>
+        <Section data-about-who><Container maxWidth="xl"><TwoColumn><Copy><Heading variant="h2">Who we are</Heading><p>We are a team of Engineers, designers, developers, marketers and strategists who care about doing good work and doing it reliably. We work with startups, growing small and mid-sized businesses, and established companies across the United States, United Kingdom, Europe, Australia, the United Arab Emirates and Saudi Arabia.</p><p>Our approach is simple: understand the business goal first, then build the right solution, not just the requested feature.</p></Copy><Art data-about-image-mask><Image src="/images/Portfolio/portfolio-about-1.png" alt="Tresmind digital product work" fill sizes="(max-width: 960px) 100vw, 45vw" /></Art></TwoColumn></Container></Section>
         <ServiceCardsSection id="what-we-do-heading" title="What we do" items={serviceCards} initialVisibleCount={serviceCards.length} columns={3} useSharedCardHeading />
-        <AccentSection><Container maxWidth="xl"><SplitCards>
+        <AccentSection data-about-purpose><Container maxWidth="xl"><SplitCards>
             <MissionCard><PurposeIcon aria-hidden="true"><RocketLaunchIcon /></PurposeIcon><PurposeHeading variant="h2" gradient={false}>Our Mission</PurposeHeading><p>To transform business ideas into reliable, scalable, and innovative digital solutions by combining technology, creativity, and expertise. We are committed to helping businesses grow, simplifying complex challenges, building long-term client partnerships, and delivering technology that creates measurable value.</p></MissionCard>
             <PurposeCard><PurposeIcon aria-hidden="true"><TravelExploreIcon /></PurposeIcon><PurposeHeading variant="h2" gradient={false}>Our Vision</PurposeHeading><p>To become a globally recognised technology company that empowers businesses through innovative software, intelligent applications, and AI-driven solutions, creating lasting digital impact and shaping the future of technology.</p></PurposeCard>
         </SplitCards></Container></AccentSection>
         <CoreValuesSection />
-        <ProcessSection aria-labelledby="about-process-heading"><Container maxWidth="xl"><SectionHeader><Heading id="about-process-heading" variant="h2">The Way We Deliver</Heading><p>A collaborative approach to designing, developing, and delivering solutions that make a difference.</p></SectionHeader><ProcessGrid>{process.map(([title, description], index) => {
+        <ProcessSection data-about-process aria-labelledby="about-process-heading"><Container maxWidth="xl"><SectionHeader><Heading id="about-process-heading" variant="h2">The Way We Deliver</Heading><p>A collaborative approach to designing, developing, and delivering solutions that make a difference.</p></SectionHeader><ProcessGrid data-about-process-grid>{process.map(([title, description], index) => {
             const Icon = processIcons[index];
-            return <ProcessCard key={title}><ProcessIcon aria-hidden="true"><Icon /></ProcessIcon><ProcessNumber aria-hidden="true">0{index + 1}</ProcessNumber><ProcessTitle variant="h4" component="h3" gradient={false}>{title}</ProcessTitle><ProcessDescription>{description}</ProcessDescription></ProcessCard>;
-        })}</ProcessGrid><ProcessClosing variant="h4" component="p" gradient={false}>Your Vision. Our Expertise.</ProcessClosing></Container></ProcessSection>
+            return <ProcessCard key={title} data-about-step><ProcessIcon data-about-step-icon aria-hidden="true"><Icon /></ProcessIcon><ProcessNumber data-about-step-number aria-hidden="true">0{index + 1}</ProcessNumber><ProcessTitle variant="h4" component="h3" gradient={false}>{title}</ProcessTitle><ProcessDescription>{description}</ProcessDescription></ProcessCard>;
+        })}</ProcessGrid><ProcessClosing data-about-process-closing variant="h4" component="p" gradient={false}>Your Vision. Our Expertise.</ProcessClosing></Container></ProcessSection>
         <WhyTresmindSection />
-        <Section><Container maxWidth="xl"><SectionHeader><Heading variant="h2">Our track record</Heading></SectionHeader><NumberGrid>{metrics.map(([value, label]) => <Metric key={label}><strong>{value}</strong><span>{label}</span></Metric>)}</NumberGrid></Container></Section>
+        <Section><Container maxWidth="xl"><SectionHeader><Heading data-about-track-heading variant="h2">Our track record</Heading></SectionHeader><NumberGrid data-about-metrics>{metrics.map(([value, label]) => <Metric key={label} role="group" aria-label={`${value} ${label}`}><strong data-about-counter aria-hidden="true">{value}</strong><span>{label}</span></Metric>)}</NumberGrid></Container></Section>
         <ContactCta heading="Let's build something together" description="Have a project in mind? Tell us what you need and we'll get back to you with ideas and a clear plan." buttonLabel="Start Your Project" buttonHref="/contact" email="info@tresmind.com" />
-    </main>;
+    </AboutMain>;
 }

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, type JSX, type PointerEvent } from 'react';
+import { type JSX, type PointerEvent } from 'react';
 import Container from '@mui/material/Container';
 import { alpha, keyframes, styled } from '@mui/material/styles';
 
@@ -16,10 +16,6 @@ const Section = styled('section')(({ theme }) => ({
     padding: `${tokens.space[20]} 0 ${tokens.space[24]}`,
     backgroundColor: alpha(tokens.color.uv300, 0.055),
     borderTop: `1px solid ${alpha(tokens.color.uv800, 0.07)}`,
-    '&[data-reveal-ready="true"] [data-benefit-reveal]:not([data-revealed="true"])': {
-        opacity: 0,
-        transform: 'translateY(20px)',
-    },
     [theme.breakpoints.up('sm')]: { padding: '112px 0' },
     [theme.breakpoints.down('sm')]: { padding: '80px 0' },
     '@media (prefers-reduced-motion: reduce)': {
@@ -290,30 +286,7 @@ function resetSpotlight(event: PointerEvent<HTMLElement>) {
 }
 
 export default function WhyTresmindSection(): JSX.Element {
-    const sectionRef = useRef<HTMLElement>(null);
-
-    useEffect(() => {
-        const section = sectionRef.current;
-        if (!section || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-        const items = section.querySelectorAll<HTMLElement>('[data-benefit-reveal]');
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (!entry.isIntersecting) return;
-                (entry.target as HTMLElement).dataset.revealed = 'true';
-                observer.unobserve(entry.target);
-            });
-        }, { threshold: 0.12 });
-
-        items.forEach((item) => observer.observe(item));
-        section.dataset.revealReady = 'true';
-        return () => {
-            observer.disconnect();
-            section.removeAttribute('data-reveal-ready');
-        };
-    }, []);
-
-    return <Section id="why-tresmind" ref={sectionRef} aria-labelledby="why-tresmind-heading">
+    return <Section id="why-tresmind" aria-labelledby="why-tresmind-heading">
         <Container maxWidth="xl">
             <SectionHeading id="why-tresmind-heading" variant="h2" data-benefit-reveal>
                 Why Choose Tresmind Solutions?

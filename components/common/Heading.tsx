@@ -65,6 +65,7 @@ const StyledHeading = styled(Typography, {
         letterSpacing: '-0.045em',
         textTransform: 'uppercase',
         ...(gradient !== false && {
+            wordSpacing: '5px',
             background: gradient,
             backgroundClip: 'text',
             WebkitBackgroundClip: 'text',
