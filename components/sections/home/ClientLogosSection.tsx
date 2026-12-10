@@ -31,6 +31,10 @@ const CLIENT_LOGOS: ClientLogo[] = [
     { name: 'client-logo-012', src: '/images/clients/client-logo-012.png', depth: 1 },
     { name: 'client-logo-013', src: '/images/clients/client-logo-013.png', depth: 1 },
     { name: 'client-logo-014', src: '/images/clients/client-logo-014.png', depth: 1 },
+    { name: 'Financial Wellbeanz', src: '/images/clients/Financial-Wellbeanz.png', depth: 1 },
+    { name: 'Share Scheme Pro', src: '/images/clients/share-scheme-pro.png', depth: 1 },
+    { name: 'Switcheroo', src: '/images/clients/switcheroo.png', depth: 1 },
+    { name: 'Tax Return Pro', src: '/images/clients/tax-return-pro.png', depth: 1 },
 ];
 
 const logoPositions = CLIENT_LOGOS.map((_, index) => {
