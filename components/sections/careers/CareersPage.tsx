@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useRef, useState, type MouseEvent } from 'react';
 import Image from 'next/image';
 import Container from '@mui/material/Container';
 import { alpha, styled } from '@mui/material/styles';
@@ -18,8 +18,10 @@ import RocketLaunchOutlinedIcon from '@mui/icons-material/RocketLaunchOutlined';
 import Heading from '@/components/common/Heading';
 import { PrimaryButton, SecondaryButton } from '@/components/common/Button';
 import { tokens } from '@/theme/theme';
-import ApplicationForm, { type CareerPosition } from './ApplicationForm';
+import ApplicationForm, { APPLICATION_TARGET, type ApplicationFormHandle, type CareerPosition } from './ApplicationForm';
 import useCareersAnimations from './useCareersAnimations';
+import { getOpenPositions } from '@/lib/careers/application';
+import { ScrollTrigger } from '@/lib/gsap';
 
 const culture = [
     { title: 'Collaboration', description: 'We share knowledge, support one another, and achieve more together.', Icon: GroupsOutlinedIcon },
@@ -176,34 +178,92 @@ const StepIcon = styled('span')(({ theme }) => ({
     [theme.breakpoints.down('md')]: { marginBottom: 0 },
 }));
 const StepNumber = styled('span')({ display: 'block', marginBottom: tokens.space[2], fontFamily: tokens.font.mono, fontSize: 12, color: tokens.color.uv500 });
-const PositionsLayout = styled(Split)({ alignItems: 'end' });
+const PositionsSection = styled(Section)({
+    backgroundColor: tokens.color.uv800,
+    backgroundImage: `url('/footer-bg.jpg')`,
+    backgroundSize: 'cover', backgroundPosition: 'center', backgroundRepeat: 'no-repeat',
+    color: tokens.color.neutral0,
+    borderTopLeftRadius: '40px',
+    borderTopRightRadius: '40px',
+});
+const PositionsLayout = styled('div')({ maxWidth: 900 });
+const PositionsEyebrow = styled(Eyebrow)({ color: tokens.color.neutral0, borderColor: alpha(tokens.color.neutral0, 0.3), backgroundColor: alpha(tokens.color.neutral0, 0.06) });
+const PositionsHeading = styled(SectionHeading)({ color: tokens.color.neutral0, fontSize: 'clamp(36px, 4.6vw, 64px)', lineHeight: 1.1, maxWidth: '18ch' });
+const PositionsCopy = styled(Copy)({ color: alpha(tokens.color.neutral0, 0.88) });
+const PositionsButton = styled(SecondaryButton)({ '&:focus-visible': { outline: `2px solid ${tokens.color.neutral0}`, outlineOffset: 5 } });
 const JobList = styled('ul')({ display: 'grid', gap: tokens.space[4], listStyle: 'none', margin: '40px 0 0', padding: 0 });
-const JobRow = styled('li')({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: tokens.space[5], padding: tokens.space[6], border: `1px solid ${tokens.color.borderSubtle}`, borderRadius: tokens.radius.lg });
+const JobRow = styled('li')(({ theme }) => ({
+    display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) auto', alignItems: 'center', gap: tokens.space[6],
+    padding: 'clamp(24px, 3vw, 44px)', border: `1px solid ${alpha(tokens.color.neutral0, 0.24)}`, borderRadius: tokens.radius.lg,
+    backgroundColor: alpha(tokens.color.uv800, 0.8), boxShadow: `0 16px 40px ${alpha(tokens.color.ink900, 0.18)}`,
+    transition: `border-color ${tokens.motion.base} ${tokens.motion.ease}, background-color ${tokens.motion.base} ${tokens.motion.ease}`,
+    '&:focus-within': { borderColor: tokens.color.uv300 },
+    '@media (hover: hover)': { '&:hover': { borderColor: alpha(tokens.color.neutral0, 0.6), backgroundColor: alpha(tokens.color.uv800, 0.94) } },
+    '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
+    [theme.breakpoints.down('sm')]: { gridTemplateColumns: 'minmax(0, 1fr)', '& > a': { justifySelf: 'start' } },
+}));
+const JobTitle = styled(CardTitle)({ color: tokens.color.neutral0, fontSize: 'clamp(24px, 2.4vw, 34px)', overflowWrap: 'anywhere' });
+const JobMetadata = styled('ul')({
+    display: 'flex', flexWrap: 'wrap', gap: tokens.space[3], listStyle: 'none', padding: 0, margin: `${tokens.space[5]} 0 0`,
+    fontFamily: tokens.font.body, fontSize: 14, color: alpha(tokens.color.neutral0, 0.9),
+    '& li': { padding: `${tokens.space[2]} ${tokens.space[3]}`, border: `1px solid ${alpha(tokens.color.neutral0, 0.2)}`, borderRadius: tokens.radius.sm },
+});
+const JobNotice = styled(CardCopy)({ color: alpha(tokens.color.neutral0, 0.8), fontSize: 14 });
+const JobDetails = styled('details')({
+    gridColumn: '1 / -1', minWidth: 0, paddingTop: tokens.space[5], borderTop: `1px solid ${alpha(tokens.color.neutral0, 0.2)}`,
+    fontFamily: tokens.font.body, color: alpha(tokens.color.neutral0, 0.9), lineHeight: 1.7,
+    '& summary': { width: 'fit-content', cursor: 'pointer', color: tokens.color.neutral0, fontWeight: 600, '&:hover': { textDecoration: 'underline' }, '&:focus-visible': { outline: `2px solid ${tokens.color.uv300}`, outlineOffset: 5 } },
+    '& p': { marginTop: tokens.space[5], maxWidth: '75ch' },
+    '& h4': { color: tokens.color.neutral0, marginTop: tokens.space[6], marginBottom: tokens.space[2] },
+    '& ul': { paddingLeft: tokens.space[6], maxWidth: '75ch' },
+});
 const ApplicationSection = styled(Section)({ backgroundColor: alpha(tokens.color.uv300, 0.045) });
 const ApplicationLayout = styled('div')({ display: 'grid', gap: tokens.space[12] });
 const ApplicationCopy = styled(Split)({ alignItems: 'center' });
 const ApplicationPhoto = styled(PhotoFrame)({ marginTop: tokens.space[10], aspectRatio: '1.35' });
 
-export function OpenPositionsSection({ positions, onSelect }: { positions: readonly CareerPosition[]; onSelect: (title: string) => void }) {
-    return <Section id="open-positions" aria-labelledby="careers-positions-heading" data-careers-positions>
+export function OpenPositionsSection({ positions, onNavigate }: { positions: readonly CareerPosition[]; onNavigate: (event: MouseEvent<HTMLElement>, title?: string) => void }) {
+    const openPositions = getOpenPositions(positions);
+    return <PositionsSection id="open-positions" aria-labelledby="careers-positions-heading" data-careers-positions>
         <Container maxWidth="xl">
             <PositionsLayout>
-                <div><Eyebrow>Open Positions</Eyebrow><SectionHeading id="careers-positions-heading" variant="h2">Find Your Next Opportunity</SectionHeading><Copy>Explore opportunities to work with talented people, solve meaningful challenges, and build technology that makes an impact.</Copy></div>
-                <Actions><SecondaryButton href="#application">Submit Your CV</SecondaryButton></Actions>
+                <PositionsEyebrow>Open Positions</PositionsEyebrow>
+                <PositionsHeading id="careers-positions-heading" variant="h2" gradient={false}>Find Your Next Opportunity</PositionsHeading>
+                <PositionsCopy>Explore opportunities to work with talented people, solve meaningful challenges, and build technology that makes an impact.</PositionsCopy>
+                <Actions><PositionsButton href={`#${APPLICATION_TARGET}`} onClick={onNavigate} textColor={tokens.color.neutral0} borderColor={alpha(tokens.color.neutral0, 0.5)}>Submit Your CV</PositionsButton></Actions>
             </PositionsLayout>
-            {positions.length > 0 && <JobList>{positions.map(position => <JobRow key={position.id} data-careers-job><CardTitle variant="h4" component="h3" gradient={false}>{position.title}</CardTitle><SecondaryButton href="#application" onClick={() => onSelect(position.title)}>Submit Your CV</SecondaryButton></JobRow>)}</JobList>}
+            {openPositions.length > 0 ? <JobList>{openPositions.map(position => <JobRow key={position.id} data-careers-job>
+                <div>
+                    <JobTitle variant="h4" component="h3" gradient={false}>{position.title}</JobTitle>
+                    <JobMetadata aria-label="Job information">{[position.department, position.employmentType, position.experience, position.location, 'Open'].map((item, index) => <li key={index}>{item}</li>)}</JobMetadata>
+                    {position.isTest && <JobNotice>Test vacancy — preview only. No applications are sent or accepted.</JobNotice>}
+                </div>
+                <PositionsButton href={`#${APPLICATION_TARGET}`} onClick={event => onNavigate(event, position.title)} textColor={tokens.color.uv800} backgroundColor={tokens.color.neutral0} borderColor={tokens.color.neutral0} hoverBackgroundColor={tokens.color.neutral100}>Apply Now</PositionsButton>
+                <JobDetails onToggle={() => ScrollTrigger.refresh()}><summary>View job details</summary>
+                    <p>{position.description}</p>
+                    <h4>Responsibilities</h4><ul>{position.responsibilities.map(item => <li key={item}>{item}</li>)}</ul>
+                    <h4>Requirements</h4><ul>{position.requirements.map(item => <li key={item}>{item}</li>)}</ul>
+                </JobDetails>
+            </JobRow>)}</JobList> : <PositionsCopy>No open positions at the moment. You can still submit your CV for future opportunities.</PositionsCopy>}
         </Container>
-    </Section>;
+    </PositionsSection>;
 }
 
 export default function CareersPage({ positions }: { positions: readonly CareerPosition[] }) {
     const pageRef = useRef<HTMLElement>(null);
     const [position, setPosition] = useState('');
+    const applicationRef = useRef<ApplicationFormHandle>(null);
+    const navigateToApplication = (event: MouseEvent<HTMLElement>, title?: string) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        event.preventDefault();
+        if (title !== undefined) setPosition(title);
+        applicationRef.current?.goToStart();
+    };
     useCareersAnimations(pageRef);
 
     return <Main ref={pageRef}>
         <Hero aria-labelledby="careers-heading" data-careers-hero><Container maxWidth="xl"><Split>
-            <div><Eyebrow data-careers-hero-text>Careers</Eyebrow><HeroHeading id="careers-heading" variant="h1" gradient={false} data-careers-hero-text>Build Your Future With <BrandName>Tresmind</BrandName></HeroHeading><Copy data-careers-hero-text>Join a team where your ideas matter, your skills grow, and your contributions help shape the future of technology.</Copy><Actions data-careers-hero-text><PrimaryButton href="#open-positions">Explore Open Positions</PrimaryButton><SecondaryButton href="#application">Submit Your CV</SecondaryButton></Actions></div>
+            <div><Eyebrow data-careers-hero-text>Careers</Eyebrow><HeroHeading id="careers-heading" variant="h1" gradient={false} data-careers-hero-text>Build Your Future With <BrandName>Tresmind</BrandName></HeroHeading><Copy data-careers-hero-text>Join a team where your ideas matter, your skills grow, and your contributions help shape the future of technology.</Copy><Actions data-careers-hero-text><PrimaryButton href="#open-positions">Explore Open Positions</PrimaryButton><SecondaryButton href={`#${APPLICATION_TARGET}`} onClick={navigateToApplication}>Submit Your CV</SecondaryButton></Actions></div>
             <PhotoFrame data-careers-hero-image><Image src="/images/Portfolio/portfolio-about-2.png" alt="People discussing ideas around a meeting table" fill sizes="(max-width: 959px) 100vw, 46vw" /></PhotoFrame>
         </Split></Container></Hero>
 
@@ -217,11 +277,11 @@ export default function CareersPage({ positions }: { positions: readonly CareerP
             <ProcessList>{hiringSteps.map(({ title, description, Icon }, index) => <ProcessStep key={title} data-careers-step><StepIcon aria-hidden="true"><Icon /></StepIcon><div data-careers-step-copy><StepNumber aria-hidden="true">0{index + 1}</StepNumber><CardTitle variant="h4" component="h3" gradient={false}>{title}</CardTitle><CardCopy>{description}</CardCopy></div></ProcessStep>)}</ProcessList>
         </Container></ProcessSection>
 
-        <OpenPositionsSection positions={positions} onSelect={setPosition} />
+        <OpenPositionsSection positions={positions} onNavigate={navigateToApplication} />
 
         <ApplicationSection id="application" aria-labelledby="careers-application-heading" data-careers-application><Container maxWidth="xl"><ApplicationLayout>
             <ApplicationCopy data-careers-application-copy><div><Eyebrow>Apply Now</Eyebrow><SectionHeading id="careers-application-heading" variant="h2">Take the First Step Toward Your Future</SectionHeading><Copy>Haven&apos;t found the right opportunity?</Copy><Copy>We would still love to hear from you. Share your details and let&apos;s explore possibilities together.</Copy></div><ApplicationPhoto><Image src="/images/Portfolio/portfolio-about-1.png" alt="A professional conversation across a meeting table" fill sizes="(max-width: 959px) 100vw, 38vw" /></ApplicationPhoto></ApplicationCopy>
-            <ApplicationForm position={position} onPositionChange={setPosition} />
+            <ApplicationForm ref={applicationRef} position={position} onPositionChange={setPosition} />
         </ApplicationLayout></Container></ApplicationSection>
     </Main>;
 }

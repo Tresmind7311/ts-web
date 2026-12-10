@@ -68,6 +68,9 @@ const AboutMain = styled('main')({
 const Hero = styled('section')(({ theme }) => ({
     position: 'relative',
     minHeight: 'clamp(430px, 42vw, 570px)',
+    display: 'flex',
+    alignItems: 'center',
+    paddingBlock: 40,
     overflow: 'hidden',
     [theme.breakpoints.down('md')]: { minHeight: 430 },
     [theme.breakpoints.down('sm')]: { minHeight: 440 },
@@ -82,12 +85,10 @@ const HeroContent = styled('div')(({ theme }) => ({
     position: 'relative',
     width: 'min(100%, 850px)',
     margin: '0 auto',
-    paddingTop: 'clamp(72px, 7vw, 108px)',
-    paddingBottom: 40,
     textAlign: 'center',
     '& p': { maxWidth: 780, margin: 'clamp(18px, 1.8vw, 24px) auto 0', fontFamily: tokens.font.body, fontSize: 'clamp(16px, 1.35vw, 19px)', lineHeight: 1.45, color: tokens.color.textmuted800 },
-    [theme.breakpoints.down('md')]: { width: 'min(100%, 720px)', paddingTop: 72, '& p': { maxWidth: 670 } },
-    [theme.breakpoints.down('sm')]: { paddingTop: 58, '& p': { marginTop: 18, fontSize: 15, lineHeight: 1.55 } },
+    [theme.breakpoints.down('md')]: { width: 'min(100%, 720px)', '& p': { maxWidth: 670 } },
+    [theme.breakpoints.down('sm')]: { '& p': { marginTop: 18, fontSize: 15, lineHeight: 1.55 } },
 }));
 const HeroHeading = styled(Heading)(({ theme }) => ({
     fontSize: 'clamp(42px, 4.5vw, 64px)',

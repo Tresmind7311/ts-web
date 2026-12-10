@@ -19,6 +19,21 @@ function compile(file, dependencies = {}, globals = {}) {
 }
 
 const validation = compile('lib/careers/application.ts');
+test('open positions exclude closed roles; test vacancy stays development-only', () => {
+    const dependencies = { '@/components/sections/careers/CareersPage': { default: 'CareersPage' } };
+    const page = environment => compile('app/careers/page.tsx', dependencies, { process: { env: { NODE_ENV: environment } } }).default();
+    const positions = page('development').props.positions;
+    assert.equal(positions.length, 1);
+    const [position] = positions;
+    assert.equal(position.title, 'Senior MERN Stack Developer');
+    assert.equal(position.isTest, true);
+    assert.equal(position.responsibilities.length, 5);
+    assert.equal(position.requirements.length, 5);
+    assert.deepEqual(validation.getOpenPositions(positions), positions);
+    assert.deepEqual(validation.getOpenPositions([{ ...position, status: 'closed' }]), []);
+    assert.deepEqual(validation.getOpenPositions([]), []);
+    assert.deepEqual(page('production').props.positions, []);
+});
 const valid = { ...validation.initialApplication, fullName: 'Ada Lovelace', email: 'ada@example.test', phone: '+1 555 0100', location: 'London' };
 const resume = () => new File(['%PDF-1.7 example'], 'resume.pdf', { type: 'application/pdf' });
 
@@ -75,10 +90,11 @@ test('new fields remain optional; provided URLs require HTTP or HTTPS on career 
 // Source-level React fixture: retains hook state and invokes rendered handlers without a browser or DOM renderer.
 function formHarness({ reduced = false, effects = false } = {}) {
     const states = [], refs = [], effectSlots = [], pending = [], calls = [], observers = [];
-    let stateIndex = 0, refIndex = 0, effectIndex = 0, position = '', tree;
-    const fakeNode = { focus: () => calls.push('focus'), click: () => calls.push('browse'), value: '' };
+    let stateIndex = 0, refIndex = 0, effectIndex = 0, position = '', tree, handle;
+    const fakeNode = { focus: () => calls.push('focus'), click: () => calls.push('browse'), value: '', getBoundingClientRect: () => ({ top: 240 }) };
     const shell = { querySelector: () => ({ ...fakeNode, querySelector: () => fakeNode }) };
     const react = {
+        useImperativeHandle: (_ref, create) => { handle = create(); },
         useState(initial) {
             const index = stateIndex++;
             if (!(index in states)) states[index] = initial;
@@ -122,7 +138,12 @@ function formHarness({ reduced = false, effects = false } = {}) {
         '@/lib/careers/application': validation, '@/theme/theme': { tokens: token },
         '@/components/common/Button': { PrimaryButton: 'button', SecondaryButton: 'button' },
         '@mui/material/styles': { styled: tag => () => tag, alpha: () => '#071463' },
-    }, { IntersectionObserver: Observer, ResizeObserver: Observer, requestAnimationFrame: callback => { callback(); return 1; }, cancelAnimationFrame: () => calls.push('cancel') });
+    }, {
+        IntersectionObserver: Observer, ResizeObserver: Observer,
+        document: { querySelector: () => ({ getBoundingClientRect: () => ({ height: 88 }) }) },
+        window: { scrollY: 100, matchMedia: () => ({ matches: reduced }), scrollTo: options => calls.push(['scrollTo', options]) },
+        requestAnimationFrame: callback => { callback(); return 1; }, cancelAnimationFrame: () => calls.push('cancel'),
+    });
     function render() {
         stateIndex = 0; refIndex = 0; effectIndex = 0;
         tree = formModule.default({ position, onPositionChange: value => { position = value; } });
@@ -140,8 +161,58 @@ function formHarness({ reduced = false, effects = false } = {}) {
     const next = () => { find(node => node.type === 'form').props.onSubmit({ preventDefault() {} }); render(); };
     const step = () => Number(find(node => node.props?.['data-application-panel'] !== undefined && !node.props.hidden).props['data-application-panel']);
     render();
-    return { render, find, input, enter, next, step, calls, observers, unmount: () => effectSlots.forEach(slot => slot.cleanup?.()) };
+    return { render, find, input, enter, next, step, calls, observers, goToStart: () => { handle.goToStart(); render(); }, unmount: () => effectSlots.forEach(slot => slot.cleanup?.()) };
 }
+
+test('application navigation returns to first step, retains values, repeats, and respects reduced motion', () => {
+    for (const reduced of [false, true]) {
+        const form = formHarness({ reduced });
+        for (const [key, value] of Object.entries(valid)) form.enter(key, value);
+        form.next();
+        form.enter('position', 'Senior MERN Stack Developer');
+        form.goToStart(); form.goToStart();
+        assert.equal(form.step(), 0);
+        assert.equal(form.input('fullName').props.value, valid.fullName);
+        assert.equal(form.input('position').props.value, 'Senior MERN Stack Developer');
+        assert.deepEqual(form.calls.filter(call => call[0] === 'scrollTo'), Array(2).fill(['scrollTo', { top: 252, behavior: reduced ? 'instant' : 'smooth' }]));
+        assert.ok(form.find(node => node.props?.id === 'application-title-0'));
+    }
+});
+
+test('Careers CTAs share first-step target and handler; vacancy prefills before navigation', () => {
+    const calls = [];
+    let refIndex = 0;
+    const token = new Proxy(() => {}, { get: (_target, key) => key === Symbol.toPrimitive ? () => '#071463' : token });
+    const page = compile('components/sections/careers/CareersPage.tsx', {
+        react: { useRef: () => ({ current: refIndex++ === 1 ? { goToStart: () => calls.push('navigate') } : null }), useState: () => ['', value => calls.push(value)] },
+        './ApplicationForm': { default: 'ApplicationForm', APPLICATION_TARGET: 'application-title-0' },
+        './useCareersAnimations': { __esModule: true, default() {} }, '@/lib/careers/application': validation,
+        '@/lib/gsap': { ScrollTrigger: { refresh: () => calls.push('refresh') } },
+        '@/components/common/Heading': { default: 'Heading' }, '@/theme/theme': { tokens: token },
+        '@/components/common/Button': { PrimaryButton: 'PrimaryButton', SecondaryButton: 'SecondaryButton' },
+        '@mui/material/styles': { styled: tag => () => tag, alpha: () => '#071463' },
+    });
+    const nodes = node => !node || typeof node !== 'object' ? [] : Array.isArray(node) ? node.flatMap(nodes) : [node, ...nodes(node.props?.children)];
+    const tree = nodes(page.default({ positions: [] }));
+    const section = tree.find(node => node.type === page.OpenPositionsSection);
+    const event = { button: 0, preventDefault: () => calls.push('preventDefault') };
+    const vacancy = compile('app/careers/page.tsx', { '@/components/sections/careers/CareersPage': { default: 'CareersPage' } }, { process: { env: { NODE_ENV: 'development' } } }).default().props.positions;
+    const listing = nodes(page.OpenPositionsSection({ positions: vacancy, onNavigate: section.props.onNavigate }));
+    const submit = listing.find(node => node.props?.children === 'Submit Your CV');
+    const apply = listing.find(node => node.props?.children === 'Apply Now');
+    assert.equal(submit.props.href, '#application-title-0');
+    assert.equal(apply.props.href, submit.props.href);
+    assert.equal(tree.find(node => node.props?.children === 'Submit Your CV').props.onClick, submit.props.onClick);
+    apply.props.onClick(event);
+    assert.deepEqual(calls, ['preventDefault', 'Senior MERN Stack Developer', 'navigate']);
+    calls.length = 0;
+    submit.props.onClick(event); submit.props.onClick(event);
+    assert.deepEqual(calls, ['preventDefault', 'navigate', 'preventDefault', 'navigate']);
+    assert.ok(listing.some(node => node.type === 'details'));
+    listing.find(node => node.type === 'details').props.onToggle();
+    assert.equal(calls.at(-1), 'refresh');
+    assert.equal(nodes(page.OpenPositionsSection({ positions: vacancy.map(position => ({ ...position, status: 'closed' })), onNavigate() {} })).some(node => node.props?.['data-careers-job'] !== undefined), false);
+});
 
 test('step gates reject missing fields; navigation and review edits retain values and resume', () => {
     const form = formHarness();

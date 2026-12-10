@@ -1,4 +1,20 @@
-export interface CareerPosition { id: string; title: string }
+export interface CareerPosition {
+    id: string;
+    title: string;
+    status: 'open' | 'closed';
+    department: string;
+    employmentType: string;
+    experience: string;
+    location: string;
+    description: string;
+    responsibilities: readonly string[];
+    requirements: readonly string[];
+    isTest?: boolean;
+}
+
+export function getOpenPositions(positions: readonly CareerPosition[]) {
+    return positions.filter(position => position.status === 'open');
+}
 
 export const applicationSteps = ['Personal Information', 'Career Information', 'Application Documents', 'Review & Submit'] as const;
 // Client-side selection limit only; Netlify and SMTP delivery remain blocked pending verification.

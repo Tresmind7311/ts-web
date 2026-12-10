@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from 'react';
+import { useEffect, useImperativeHandle, useRef, useState, useSyncExternalStore, type FormEvent, type Ref } from 'react';
 import { alpha, styled } from '@mui/material/styles';
 import UploadFileOutlinedIcon from '@mui/icons-material/UploadFileOutlined';
 import PersonOutlineIcon from '@mui/icons-material/PersonOutlined';
@@ -154,8 +154,11 @@ const EditButton = styled('button')({
     '&:focus-visible': { outline: `2px solid ${tokens.color.uv500}`, outlineOffset: 3 },
 });
 
-export default function ApplicationForm({ position, onPositionChange }: {
-    position: string; onPositionChange: (position: string) => void;
+export const APPLICATION_TARGET = 'application-title-0';
+export interface ApplicationFormHandle { goToStart: () => void }
+
+export default function ApplicationForm({ position, onPositionChange, ref }: {
+    position: string; onPositionChange: (position: string) => void; ref?: Ref<ApplicationFormHandle>;
 }) {
     const ready = useSyncExternalStore(subscribe, clientSnapshot, serverSnapshot);
     const shellRef = useRef<HTMLDivElement>(null);
@@ -168,6 +171,25 @@ export default function ApplicationForm({ position, onPositionChange }: {
     const [consent, setConsent] = useState(false);
     const [errors, setErrors] = useState<ApplicationErrors>({});
     const [dragging, setDragging] = useState(false);
+    const navigationFrame = useRef(0);
+
+    useImperativeHandle(ref, () => ({
+        goToStart() {
+            setStep(0);
+            cancelAnimationFrame(navigationFrame.current);
+            navigationFrame.current = requestAnimationFrame(() => {
+                const heading = shellRef.current?.querySelector<HTMLElement>(`#${APPLICATION_TARGET}`);
+                if (!heading) return;
+                heading.focus({ preventScroll: true });
+                const headerHeight = document.querySelector('header[role="banner"]')?.getBoundingClientRect().height ?? 0;
+                window.scrollTo({
+                    top: window.scrollY + heading.getBoundingClientRect().top - headerHeight,
+                    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+                });
+            });
+        },
+    }), []);
+    useEffect(() => () => cancelAnimationFrame(navigationFrame.current), []);
 
     useEffect(() => {
         const shell = shellRef.current;
@@ -279,7 +301,7 @@ export default function ApplicationForm({ position, onPositionChange }: {
         <WizardForm onSubmit={submit} noValidate aria-label="Careers application" aria-describedby="application-availability">
             <Controls disabled={!ready}>
                 <Panel id="application-panel-0" data-application-panel="0" hidden={step !== 0} aria-labelledby="application-title-0">
-                    <PanelHeading id="application-title-0" tabIndex={-1}><span>01</span>Personal Information</PanelHeading>
+                    <PanelHeading id={APPLICATION_TARGET} tabIndex={-1}><span>01</span>Personal Information</PanelHeading>
                     <Fields>{field('fullName', 'Full Name *', 'Enter your full name', { autoComplete: 'name', required: true, maxLength: 120 })}{field('email', 'Email Address *', 'Enter your email address', { type: 'email', autoComplete: 'email', required: true, maxLength: 254 })}{field('phone', 'Phone Number *', 'Enter your phone number', { type: 'tel', autoComplete: 'tel', required: true, maxLength: 40 })}{field('location', 'Current Location *', 'Enter your location', { autoComplete: 'address-level2', required: true, maxLength: 160 })}{field('qualification', 'Qualification', 'Enter your qualification', { type: 'text', maxLength: 160 })}</Fields>
                 </Panel>
                 <Panel id="application-panel-1" data-application-panel="1" hidden={step !== 1} aria-labelledby="application-title-1">
