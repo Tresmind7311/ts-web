@@ -29,7 +29,7 @@ export function validateApplicationStep(step: number, values: ApplicationValues,
         if (values.email && !/^[^\s@<>\r\n]+@[^\s@<>\r\n]+\.[^\s@<>\r\n]+$/.test(values.email.trim())) errors.email = 'Enter a valid email address.';
     }
     if (step === 1 || step === 3) {
-        if (!position) errors.position = 'Select a position.';
+        if (!position.trim()) errors.position = 'Enter the position you are applying for.';
         for (const key of ['linkedInProfile', 'portfolioLink'] as const) {
             const value = values[key].trim();
             if (!value) continue;

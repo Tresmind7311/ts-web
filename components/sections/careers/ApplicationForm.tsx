@@ -8,7 +8,7 @@ import WorkOutlineIcon from '@mui/icons-material/WorkOutlined';
 import FactCheckOutlinedIcon from '@mui/icons-material/FactCheckOutlined';
 import CheckIcon from '@mui/icons-material/Check';
 import { gsap, ScrollTrigger } from '@/lib/gsap';
-import { applicationSteps, initialApplication, resumeTypeError, validateApplicationStep, type ApplicationValues, type ApplicationErrors, type CareerPosition } from '@/lib/careers/application';
+import { applicationSteps, initialApplication, resumeTypeError, validateApplicationStep, type ApplicationValues, type ApplicationErrors } from '@/lib/careers/application';
 
 export type { CareerPosition } from '@/lib/careers/application';
 export { resumeTypeError } from '@/lib/careers/application';
@@ -43,7 +43,6 @@ const inputStyles = {
     '&:focus-visible': { outline: `2px solid ${tokens.color.uv500}`, outlineOffset: 2 },
 } as const;
 const Input = styled('input')(inputStyles);
-const Select = styled('select')(inputStyles);
 const DropZone = styled('div')({
     position: 'relative', padding: tokens.space[6], textAlign: 'center',
     border: `1px dashed ${alpha(tokens.color.uv500, 0.5)}`, borderRadius: tokens.radius.lg,
@@ -155,8 +154,8 @@ const EditButton = styled('button')({
     '&:focus-visible': { outline: `2px solid ${tokens.color.uv500}`, outlineOffset: 3 },
 });
 
-export default function ApplicationForm({ positions, positionId, onPositionChange }: {
-    positions: readonly CareerPosition[]; positionId: string; onPositionChange: (id: string) => void;
+export default function ApplicationForm({ position, onPositionChange }: {
+    position: string; onPositionChange: (position: string) => void;
 }) {
     const ready = useSyncExternalStore(subscribe, clientSnapshot, serverSnapshot);
     const shellRef = useRef<HTMLDivElement>(null);
@@ -228,7 +227,7 @@ export default function ApplicationForm({ positions, positionId, onPositionChang
     const navigate = (next: number) => {
         if (next > step) {
             for (let index = 0; index < next; index++) {
-                const issues = validateApplicationStep(index, values, positionId, resume, consent);
+                const issues = validateApplicationStep(index, values, position, resume, consent);
                 if (Object.keys(issues).length) {
                     focusError.current = Object.keys(issues)[0];
                     setErrors(issues); setStep(index); return;
@@ -254,7 +253,7 @@ export default function ApplicationForm({ positions, positionId, onPositionChang
         event.preventDefault();
         if (step < 3) { navigate(step + 1); return; }
         // Live delivery stays blocked until provider capacity and shared abuse protection are verified.
-        const issues = validateApplicationStep(3, values, positionId, resume, consent);
+        const issues = validateApplicationStep(3, values, position, resume, consent);
         setErrors(issues);
     };
     const field = (key: keyof ApplicationValues, label: string, placeholder: string, options: { type?: string; autoComplete?: string; maxLength: number; required?: boolean }) => <Field key={key}>
@@ -265,7 +264,7 @@ export default function ApplicationForm({ positions, positionId, onPositionChang
         ['Full Name', values.fullName, 0], ['Email Address', values.email, 0], ['Phone Number', values.phone, 0], ['Current Location', values.location, 0],
         ['Qualification', values.qualification || 'Not provided', 0],
         ['Current Designation', values.currentDesignation || 'Not provided', 1], ['LinkedIn Profile', values.linkedInProfile || 'Not provided', 1], ['Portfolio Link', values.portfolioLink || 'Not provided', 1],
-        ['Position Applied For', positionId === 'general' ? 'General application' : positions.find(position => position.id === positionId)?.title ?? '', 1],
+        ['Position Applied For', position, 1],
         ['Current Salary', values.currentSalary || 'Not provided', 1], ['Expected Salary', values.expectedSalary || 'Not provided', 1], ['Upload Resume', resume?.name ?? '', 2],
     ] as const;
 
@@ -285,7 +284,7 @@ export default function ApplicationForm({ positions, positionId, onPositionChang
                 </Panel>
                 <Panel id="application-panel-1" data-application-panel="1" hidden={step !== 1} aria-labelledby="application-title-1">
                     <PanelHeading id="application-title-1" tabIndex={-1}><span>02</span>Career Information</PanelHeading>
-                    <Fields><Field>Position Applied For *<Select id="career-position" name="position" value={positionId} onChange={event => { onPositionChange(event.target.value); setErrors(previous => ({ ...previous, position: undefined })); }} required aria-invalid={Boolean(errors.position)} aria-describedby={errors.position ? 'career-position-error' : undefined}><option value="" disabled>Select a position</option><option value="general">General application</option>{positions.map(position => <option value={position.id} key={position.id}>{position.title}</option>)}</Select>{errors.position && <FieldError id="career-position-error">{errors.position}</FieldError>}</Field>{field('currentDesignation', 'Current Designation', 'Enter your current designation', { type: 'text', maxLength: 160 })}{field('linkedInProfile', 'LinkedIn Profile', 'Enter your LinkedIn profile URL', { type: 'url', maxLength: 2048 })}{field('portfolioLink', 'Portfolio Link', 'Enter your portfolio URL', { type: 'url', maxLength: 2048 })}{field('currentSalary', 'Current Salary', 'Enter your current salary', { maxLength: 100 })}{field('expectedSalary', 'Expected Salary', 'Enter your expected salary', { maxLength: 100 })}</Fields>
+                    <Fields><Field>Position Applied For *<ActiveInput type="text" placeholder="Enter the position you are applying for" id="career-position" name="position" value={position} onChange={event => { onPositionChange(event.target.value); setErrors(previous => ({ ...previous, position: undefined })); }} required aria-invalid={Boolean(errors.position)} aria-describedby={errors.position ? 'career-position-error' : undefined} />{errors.position && <FieldError id="career-position-error">{errors.position}</FieldError>}</Field>{field('currentDesignation', 'Current Designation', 'Enter your current designation', { type: 'text', maxLength: 160 })}{field('linkedInProfile', 'LinkedIn Profile', 'Enter your LinkedIn profile URL', { type: 'url', maxLength: 2048 })}{field('portfolioLink', 'Portfolio Link', 'Enter your portfolio URL', { type: 'url', maxLength: 2048 })}{field('currentSalary', 'Current Salary', 'Enter your current salary', { maxLength: 100 })}{field('expectedSalary', 'Expected Salary', 'Enter your expected salary', { maxLength: 100 })}</Fields>
                 </Panel>
                 <Panel id="application-panel-2" data-application-panel="2" hidden={step !== 2} aria-labelledby="application-title-2">
                     <PanelHeading id="application-title-2" tabIndex={-1}><span>03</span>Application Documents</PanelHeading>

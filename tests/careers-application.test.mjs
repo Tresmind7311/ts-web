@@ -28,9 +28,18 @@ test('four steps preserve exact order; required fields, email, position and cons
     assert.ok(validation.validateApplicationStep(0, { ...valid, email: 'invalid' }, '', null, false).email);
     assert.ok(validation.validateApplicationStep(0, { ...valid, fullName: '   ' }, '', null, false).fullName);
     assert.ok(validation.validateApplicationStep(1, valid, '', null, false).position);
-    assert.ok(validation.validateApplicationStep(2, valid, 'general', null, false).resume);
-    assert.ok(validation.validateApplicationStep(3, valid, 'general', resume(), false).consent);
-    assert.deepEqual(validation.validateApplicationStep(3, valid, 'general', resume(), true), {});
+    assert.ok(validation.validateApplicationStep(2, valid, 'Custom Platform Engineer', null, false).resume);
+    assert.ok(validation.validateApplicationStep(3, valid, 'Custom Platform Engineer', resume(), false).consent);
+    assert.deepEqual(validation.validateApplicationStep(3, valid, 'Custom Platform Engineer', resume(), true), {});
+});
+
+test('position accepts custom names and rejects whitespace on career and review steps', () => {
+    for (const step of [1, 3]) {
+        for (const position of ['', '   ', '\t\n']) {
+            assert.equal(validation.validateApplicationStep(step, valid, position, resume(), true).position, 'Enter the position you are applying for.');
+        }
+        assert.deepEqual(validation.validateApplicationStep(step, valid, 'Custom Platform Engineer', resume(), true), {});
+    }
 });
 
 test('file metadata rejects wrong extension/MIME, empty and oversized resumes; accepts boundary and supported types', () => {
@@ -50,7 +59,7 @@ test('file metadata rejects wrong extension/MIME, empty and oversized resumes; a
 
 test('new fields remain optional; provided URLs require HTTP or HTTPS on career and review steps', () => {
     for (const step of [1, 3]) {
-        const check = values => validation.validateApplicationStep(step, values, 'general', resume(), true);
+        const check = values => validation.validateApplicationStep(step, values, 'Custom Platform Engineer', resume(), true);
         assert.deepEqual(check(valid), {});
         for (const key of ['linkedInProfile', 'portfolioLink']) {
             for (const value of ['', '   ', 'https://example.test/profile', 'http://example.test/work?project=1']) {
@@ -66,7 +75,7 @@ test('new fields remain optional; provided URLs require HTTP or HTTPS on career 
 // Source-level React fixture: retains hook state and invokes rendered handlers without a browser or DOM renderer.
 function formHarness({ reduced = false, effects = false } = {}) {
     const states = [], refs = [], effectSlots = [], pending = [], calls = [], observers = [];
-    let stateIndex = 0, refIndex = 0, effectIndex = 0, positionId = '', tree;
+    let stateIndex = 0, refIndex = 0, effectIndex = 0, position = '', tree;
     const fakeNode = { focus: () => calls.push('focus'), click: () => calls.push('browse'), value: '' };
     const shell = { querySelector: () => ({ ...fakeNode, querySelector: () => fakeNode }) };
     const react = {
@@ -116,7 +125,7 @@ function formHarness({ reduced = false, effects = false } = {}) {
     }, { IntersectionObserver: Observer, ResizeObserver: Observer, requestAnimationFrame: callback => { callback(); return 1; }, cancelAnimationFrame: () => calls.push('cancel') });
     function render() {
         stateIndex = 0; refIndex = 0; effectIndex = 0;
-        tree = formModule.default({ positions: [], positionId, onPositionChange: id => { positionId = id; } });
+        tree = formModule.default({ position, onPositionChange: value => { position = value; } });
         if (effects) pending.splice(0).forEach(callback => callback()); else pending.length = 0;
         return tree;
     }
@@ -136,12 +145,24 @@ function formHarness({ reduced = false, effects = false } = {}) {
 
 test('step gates reject missing fields; navigation and review edits retain values and resume', () => {
     const form = formHarness();
+    assert.equal(form.input('position').type, 'input');
+    assert.equal(form.input('position').props.type, 'text');
+    assert.equal(form.input('position').props.required, true);
+    assert.equal(form.input('position').props.placeholder, 'Enter the position you are applying for');
+    assert.equal(form.input('position').props.value, '');
     form.next(); assert.equal(form.step(), 0); assert.equal(form.input('fullName').props['aria-invalid'], true);
     for (const [key, value] of Object.entries(valid)) form.enter(key, value);
     form.next(); assert.equal(form.step(), 1);
     form.next(); assert.equal(form.step(), 1);
-    form.enter('position', 'general'); form.enter('currentSalary', '100'); form.next(); assert.equal(form.step(), 2);
+    form.enter('position', '   '); form.next(); assert.equal(form.step(), 1);
+    assert.equal(form.input('position').props['aria-invalid'], true);
+    form.enter('position', 'Custom Platform Engineer'); assert.equal(form.input('position').props['aria-invalid'], false); form.enter('currentSalary', '100'); form.next(); assert.equal(form.step(), 2);
     const file = resume(); form.input('resume').props.onChange({ currentTarget: { files: [file] } }); form.render(); form.next(); assert.equal(form.step(), 3);
+    assert.ok(form.find(node => node.type === 'dd' && node.props.children === 'Custom Platform Engineer'));
+    form.find(node => node.props?.['aria-label'] === 'Edit Position Applied For').props.onClick(); form.render();
+    assert.equal(form.step(), 1); assert.equal(form.input('position').props.value, 'Custom Platform Engineer');
+    form.enter('position', 'Research Engineer'); form.next(); form.next();
+    assert.ok(form.find(node => node.type === 'dd' && node.props.children === 'Research Engineer'));
     form.find(node => node.props?.['aria-label'] === 'Edit Full Name').props.onClick(); form.render(); assert.equal(form.step(), 0);
     assert.equal(form.input('fullName').props.value, valid.fullName);
     form.next(); assert.equal(form.input('currentSalary').props.value, '100'); form.next(); form.next(); assert.equal(form.step(), 3);
@@ -166,7 +187,7 @@ test('optional fields appear in review, edit correct steps, retain values, and s
     assert.equal(form.input('qualification').props.placeholder, 'Enter your qualification');
     for (const key of Object.keys(optional)) assert.ok(!form.input(key).props.required);
     for (const key of ['linkedInProfile', 'portfolioLink']) assert.equal(form.input(key).props.type, 'url');
-    form.enter('position', 'general');
+    form.enter('position', 'Custom Platform Engineer');
     form.input('resume').props.onChange({ currentTarget: { files: [resume()] } }); form.render();
     form.next(); form.next(); form.next(); assert.equal(form.step(), 3);
     for (const [key, label, step] of [['qualification', 'Qualification', 0], ['currentDesignation', 'Current Designation', 1], ['linkedInProfile', 'LinkedIn Profile', 1], ['portfolioLink', 'Portfolio Link', 1]]) {

@@ -184,21 +184,21 @@ const ApplicationLayout = styled('div')({ display: 'grid', gap: tokens.space[12]
 const ApplicationCopy = styled(Split)({ alignItems: 'center' });
 const ApplicationPhoto = styled(PhotoFrame)({ marginTop: tokens.space[10], aspectRatio: '1.35' });
 
-export function OpenPositionsSection({ positions, onSelect }: { positions: readonly CareerPosition[]; onSelect: (id: string) => void }) {
+export function OpenPositionsSection({ positions, onSelect }: { positions: readonly CareerPosition[]; onSelect: (title: string) => void }) {
     return <Section id="open-positions" aria-labelledby="careers-positions-heading" data-careers-positions>
         <Container maxWidth="xl">
             <PositionsLayout>
                 <div><Eyebrow>Open Positions</Eyebrow><SectionHeading id="careers-positions-heading" variant="h2">Find Your Next Opportunity</SectionHeading><Copy>Explore opportunities to work with talented people, solve meaningful challenges, and build technology that makes an impact.</Copy></div>
                 <Actions><SecondaryButton href="#application">Submit Your CV</SecondaryButton></Actions>
             </PositionsLayout>
-            {positions.length > 0 && <JobList>{positions.map(position => <JobRow key={position.id} data-careers-job><CardTitle variant="h4" component="h3" gradient={false}>{position.title}</CardTitle><SecondaryButton href="#application" onClick={() => onSelect(position.id)}>Submit Your CV</SecondaryButton></JobRow>)}</JobList>}
+            {positions.length > 0 && <JobList>{positions.map(position => <JobRow key={position.id} data-careers-job><CardTitle variant="h4" component="h3" gradient={false}>{position.title}</CardTitle><SecondaryButton href="#application" onClick={() => onSelect(position.title)}>Submit Your CV</SecondaryButton></JobRow>)}</JobList>}
         </Container>
     </Section>;
 }
 
 export default function CareersPage({ positions }: { positions: readonly CareerPosition[] }) {
     const pageRef = useRef<HTMLElement>(null);
-    const [positionId, setPositionId] = useState('');
+    const [position, setPosition] = useState('');
     useCareersAnimations(pageRef);
 
     return <Main ref={pageRef}>
@@ -217,11 +217,11 @@ export default function CareersPage({ positions }: { positions: readonly CareerP
             <ProcessList>{hiringSteps.map(({ title, description, Icon }, index) => <ProcessStep key={title} data-careers-step><StepIcon aria-hidden="true"><Icon /></StepIcon><div data-careers-step-copy><StepNumber aria-hidden="true">0{index + 1}</StepNumber><CardTitle variant="h4" component="h3" gradient={false}>{title}</CardTitle><CardCopy>{description}</CardCopy></div></ProcessStep>)}</ProcessList>
         </Container></ProcessSection>
 
-        <OpenPositionsSection positions={positions} onSelect={setPositionId} />
+        <OpenPositionsSection positions={positions} onSelect={setPosition} />
 
         <ApplicationSection id="application" aria-labelledby="careers-application-heading" data-careers-application><Container maxWidth="xl"><ApplicationLayout>
             <ApplicationCopy data-careers-application-copy><div><Eyebrow>Apply Now</Eyebrow><SectionHeading id="careers-application-heading" variant="h2">Take the First Step Toward Your Future</SectionHeading><Copy>Haven&apos;t found the right opportunity?</Copy><Copy>We would still love to hear from you. Share your details and let&apos;s explore possibilities together.</Copy></div><ApplicationPhoto><Image src="/images/Portfolio/portfolio-about-1.png" alt="A professional conversation across a meeting table" fill sizes="(max-width: 959px) 100vw, 38vw" /></ApplicationPhoto></ApplicationCopy>
-            <ApplicationForm positions={positions} positionId={positionId} onPositionChange={setPositionId} />
+            <ApplicationForm position={position} onPositionChange={setPosition} />
         </ApplicationLayout></Container></ApplicationSection>
     </Main>;
 }
