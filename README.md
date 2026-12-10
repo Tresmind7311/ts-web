@@ -12,7 +12,7 @@ Set these server-side environment variables for the `/contact` form. Do not pref
 | `SMTP_USER` | SMTP authentication username |
 | `SMTP_PASSWORD` | SMTP authentication password |
 | `CONTACT_EMAIL_FROM` | Verified sender email address |
-| `CONTACT_EMAIL_TO` | `info@tresmind.com` |
+| `CONTACT_EMAIL_TO` | `hello@tresmind.com` |
 
 The form reports a generic error and sends nothing if this configuration is missing or invalid. SMTP acceptance must be verified with the approved provider before claiming delivery.
 

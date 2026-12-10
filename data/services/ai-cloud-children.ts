@@ -1,11 +1,6 @@
 import type { ChildPage } from './mobile-children';
 
-const aiImages = [
-    '/images/services/ai-development/what-we-build/AI-Assistants.png',
-    '/images/services/ai-development/what-we-build/AI-Powered-Automation.png',
-    '/images/services/ai-development/what-we-build/Machine-Learning-Solutions.png',
-    '/images/services/ai-development/what-we-build/AI-Integration.png',
-];
+
 const cloudImages = [
     '/images/services/cloud-consulting/what-we-build/Cloud-Infrastructure.png',
     '/images/services/cloud-consulting/what-we-build/Cloud-Migration.png',

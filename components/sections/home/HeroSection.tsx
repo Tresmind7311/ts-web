@@ -115,7 +115,7 @@ const ScrollIndicator = styled(Box)({
     },
 });
 
-const ContentOverlay = styled(Box)(({ theme }) => ({
+const ContentOverlay = styled(Box)(() => ({
     position: 'absolute',
     inset: 0,
     display: 'flex',
@@ -186,30 +186,7 @@ const SubCopy = styled(Typography)(({ theme }) => ({
     },
 }));
 
-const CtaButton = styled('a')({
-    fontFamily: 'var(--font-body)',
-    fontWeight: 500,
-    fontSize: '15px',
-    letterSpacing: '0.08em',
-    textTransform: 'uppercase',
-    textDecoration: 'none',
-    color: tokens.color.neutral50,
-    background: tokens.color.transparent0,
-    padding: '14px 28px',
-    borderRadius: '10px',
-    border: `1px solid ${tokens.color.neutral50}`,
-    maxWidth: '250px',
-    textAlign: 'center',
-    pointerEvents: 'all',
-    animation: `${fadeSlideIn} 0.8s ${EASE} 0.62s both`,
-    transition: `transform ${tokens.motion.base} ${tokens.motion.ease},
-                 box-shadow ${tokens.motion.base} ${tokens.motion.ease}`,
-    '&:hover': {
-        transform: 'translateY(-2px)',
-        boxShadow: `0 12px 32px ${alpha(tokens.color.ink900, 0.5)}`,
-    },
-    '&:active': { transform: 'translateY(0)' },
-});
+
 
 // ═══════════════════════════════════════════════════════════════════
 // Component
@@ -265,6 +242,7 @@ export default function HeroSection() {
             // At the point where it previously appeared, it now hides.
             const isComplete = progress >= 0.35;
 
+            overlay.inert = isComplete;
             overlay.style.opacity = isComplete ? '0' : '1';
             overlay.style.pointerEvents = isComplete
                 ? 'none'

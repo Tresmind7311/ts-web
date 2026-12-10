@@ -497,6 +497,13 @@ export default function Navbar() {
     // The homepage keeps its existing hero reveal gate.
     // Every other route shows the navbar immediately.
     const [homeNavVisible, setHomeNavVisible] = useState(false);
+    const [previousPathname, setPreviousPathname] = useState(pathname);
+    // Reset route-owned state during render so no stale reveal is painted on return.
+    if (previousPathname !== pathname) {
+        setPreviousPathname(pathname);
+        if (pathname === '/') setHomeNavVisible(false);
+        else setActiveLink('');
+    }
     const heroGlass = pathname === '/' && atTop && !homeNavVisible;
     const navVisible = (heroGlass || pathname !== '/' || homeNavVisible)
         && (!scrollHidden || drawerOpen || megaOpen);
@@ -517,7 +524,6 @@ export default function Navbar() {
     useEffect(() => {
         let previousY = Math.max(0, window.scrollY);
         let raf = 0;
-        setScrollHidden(false);
         const update = () => {
             raf = 0;
             const y = Math.max(0, window.scrollY);
@@ -535,7 +541,7 @@ export default function Navbar() {
         const schedule = () => {
             if (!raf) raf = window.requestAnimationFrame(update);
         };
-        update();
+        raf = window.requestAnimationFrame(() => { setScrollHidden(false); update(); });
         window.addEventListener('scroll', schedule, { passive: true });
         window.addEventListener('resize', schedule);
         // Deferred sections can replace placeholders without a scroll event.
@@ -557,7 +563,6 @@ export default function Navbar() {
     // Highlight homepage sections only.
     useEffect(() => {
         if (pathname !== '/') {
-            setActiveLink('');
             return;
         }
         const ids = NAV_LINKS
@@ -580,11 +585,6 @@ export default function Navbar() {
         return () => obs.disconnect();
     }, [pathname]);
     // Reset the homepage reveal state whenever we enter the homepage.
-    useEffect(() => {
-        if (pathname === '/') {
-            setHomeNavVisible(false);
-        }
-    }, [pathname]);
     // ── Homepage hero reveal-gate listener ─────────────────────────
     useEffect(() => {
         const onHeroChange = (e: Event) => {

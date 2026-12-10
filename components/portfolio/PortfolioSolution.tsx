@@ -256,7 +256,6 @@ export default function PortfolioSolution() {
                 (context) => {
                     const {
                         desktop,
-                        mobile,
                         reduceMotion,
                     } = context.conditions as {
                         desktop: boolean;

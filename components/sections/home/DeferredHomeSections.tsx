@@ -6,6 +6,7 @@ import {
     useRef,
     useState,
     type ComponentType,
+    type ReactNode,
 } from 'react';
 
 import { ScrollTrigger } from '@/lib/gsap';
@@ -20,6 +21,7 @@ type DeferredSectionProps = {
     reserveClassName: string;
     anchorId?: string;
     rootMargin?: string;
+    fallback: ReactNode;
 };
 
 const LOAD_AHEAD_ROOT_MARGIN = '100% 0px';
@@ -77,10 +79,11 @@ const loadTestimonialsSection: SectionLoader = async () => {
     };
 };
 
-function DeferredSection({
+export function DeferredSection({
     loader,
     reserveClassName,
     anchorId,
+    fallback,
     rootMargin = LOAD_AHEAD_ROOT_MARGIN,
 }: DeferredSectionProps) {
     const slotRef = useRef<HTMLDivElement>(null);
@@ -99,6 +102,7 @@ function DeferredSection({
         let cancelled = false;
         let retryTimer = 0;
         let observer: IntersectionObserver | null = null;
+        let releaseFocusedFallback: ((event: FocusEvent) => void) | null = null;
 
         const requestSection = async () => {
             if (cancelled || requestStartedRef.current) {
@@ -114,7 +118,16 @@ function DeferredSection({
                     return;
                 }
 
-                setLoadedSection(() => Section);
+                const reveal = () => { if (!cancelled) setLoadedSection(() => Section); };
+                // Do not remove a fallback link while someone is using it.
+                if (slot.contains(document.activeElement)) {
+                    releaseFocusedFallback = event => {
+                        if (event.relatedTarget instanceof Node && slot.contains(event.relatedTarget)) return;
+                        slot.removeEventListener('focusout', releaseFocusedFallback!);
+                        reveal();
+                    };
+                    slot.addEventListener('focusout', releaseFocusedFallback);
+                } else reveal();
                 observer?.disconnect();
             } catch (error) {
                 requestStartedRef.current = false;
@@ -137,11 +150,11 @@ function DeferredSection({
         };
 
         if (!('IntersectionObserver' in window)) {
-            void requestSection();
-
+            // Animation sections also need observers; retain usable server content instead.
             return () => {
                 cancelled = true;
                 window.clearTimeout(retryTimer);
+                if (releaseFocusedFallback) slot.removeEventListener('focusout', releaseFocusedFallback);
             };
         }
 
@@ -164,6 +177,7 @@ function DeferredSection({
             cancelled = true;
             observer?.disconnect();
             window.clearTimeout(retryTimer);
+            if (releaseFocusedFallback) slot.removeEventListener('focusout', releaseFocusedFallback);
         };
     }, [loader, rootMargin]);
 
@@ -214,36 +228,40 @@ function DeferredSection({
             className={className}
             data-deferred-home-section={anchorId ?? 'section'}
         >
-            {LoadedSection ? <LoadedSection /> : null}
+            {LoadedSection ? <LoadedSection /> : fallback}
         </div>
     );
 }
 
-export default function DeferredHomeSections() {
+export default function DeferredHomeSections({ fallbacks }: { fallbacks: readonly ReactNode[] }) {
     return (
         <>
             <DeferredSection
                 loader={loadStatsSection}
                 reserveClassName={styles.statsReserve}
                 anchorId="news"
+                fallback={fallbacks[0]}
             />
 
             <DeferredSection
                 loader={loadLabSection}
                 reserveClassName={styles.labReserve}
                 anchorId="lab"
+                fallback={fallbacks[1]}
             />
 
             <DeferredSection
                 loader={loadAnimationSection}
                 reserveClassName={styles.animationReserve}
                 anchorId="services"
+                fallback={fallbacks[2]}
             />
 
             <DeferredSection
                 loader={loadServicesOverviewSection}
                 reserveClassName={styles.servicesOverviewReserve}
                 anchorId="services-v2"
+                fallback={fallbacks[3]}
             />
 
             <ClientLogosSection />
@@ -252,11 +270,13 @@ export default function DeferredHomeSections() {
                 loader={loadTestimonialsSection}
                 reserveClassName={styles.testimonialsReserve}
                 anchorId="testimonials"
+                fallback={fallbacks[4]}
             />
 
             <DeferredSection
                 loader={loadDotGlobeSection}
                 reserveClassName={styles.globeReserve}
+                fallback={fallbacks[5]}
             />
         </>
     );

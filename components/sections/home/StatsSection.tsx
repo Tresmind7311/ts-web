@@ -12,6 +12,8 @@ import Typography from '@mui/material/Typography';
 import ImageSequenceCanvas from '@/components/canvas/ImageSequenceCanvas';
 import { generateFrameUrls } from '@/lib/frameUtils';
 import { tokens } from '@/theme/theme';
+import { gsap } from '@/lib/gsap';
+import { STATS } from '@/data/home-sections';
 
 /* ============================================
    FRAME CONFIG
@@ -39,11 +41,7 @@ const MOBILE_FRAMES = generateFrameUrls(
 
 const SCROLL_HEIGHT = '600vh';
 
-const STATS = {
-    satisfaction: 90,
-    projects: 1500,
-    countries: 15,
-};
+
 
 /* ============================================
    HELPERS
@@ -95,6 +93,11 @@ const ScrollContainer = styled(Box)({
     position: 'relative',
     width: '100%',
     height: SCROLL_HEIGHT,
+    '@media (prefers-reduced-motion: reduce)': {
+        '& [data-stats-frame]': { position: 'relative', top: 0, height: 'auto', visibility: 'visible', pointerEvents: 'auto' },
+        '& [data-stats-stage]': { position: 'relative', inset: 'auto', opacity: 1, transform: 'none', padding: '24px', display: 'block' },
+        '& [data-stats-shade]': { display: 'none' },
+    },
     // background: 'linear-gradient(135deg, #0F172A 0%, #1E293B 100%)',
 });
 
@@ -334,155 +337,166 @@ export default function StatsSection() {
             return;
         }
 
-        const setStage = (
-            element: HTMLElement,
-            opacity: number,
-            y: number,
-            scale = 1,
-        ) => {
-            element.style.opacity = String(clamp01(opacity));
-            element.style.transform = `translate3d(0, ${y}px, 0) scale(${scale})`;
-        };
+        const media = gsap.matchMedia();
+        media.add('(prefers-reduced-motion: reduce)', () => {
+            if (satisfactionNumberRef.current) satisfactionNumberRef.current.textContent = String(STATS.satisfaction);
+            if (projectsNumberRef.current) projectsNumberRef.current.textContent = String(STATS.projects);
+            if (countriesNumberRef.current) countriesNumberRef.current.textContent = String(STATS.countries);
+        });
+        media.add('(prefers-reduced-motion: no-preference)', () => {
+            const setStage = (
+                element: HTMLElement,
+                opacity: number,
+                y: number,
+                scale = 1,
+            ) => {
+                element.style.opacity = String(clamp01(opacity));
+                element.style.transform = `translate3d(0, ${y}px, 0) scale(${scale})`;
+            };
 
-        const setCounterStage = (
-            element: HTMLElement,
-            opacity: number,
-            yPx: number,
-        ) => {
-            element.style.opacity = String(clamp01(opacity));
-            element.style.transform = `translate3d(0, ${yPx}px, 0)`;
-        };
+            const setCounterStage = (
+                element: HTMLElement,
+                opacity: number,
+                yPx: number,
+            ) => {
+                element.style.opacity = String(clamp01(opacity));
+                element.style.transform = `translate3d(0, ${yPx}px, 0)`;
+            };
 
-        const renderContent = (progress: number) => {
-            const p = clamp01(progress);
-            const vhPx = window.innerHeight;
+            const renderContent = (progress: number) => {
+                const p = clamp01(progress);
+                const vhPx = window.innerHeight;
 
-            /* ----------------------------
-               01 INTRO
-            ---------------------------- */
-            const introOpacity = stageOpacity(p, 0.00, 0.015, 0.145, 0.205);
-            setStage(
-                intro,
-                introOpacity,
-                (1 - introOpacity) * 24,
-                0.985 + introOpacity * 0.015,
-            );
+                /* ----------------------------
+                   01 INTRO
+                ---------------------------- */
+                const introOpacity = stageOpacity(p, 0.00, 0.015, 0.145, 0.205);
+                setStage(
+                    intro,
+                    introOpacity,
+                    (1 - introOpacity) * 24,
+                    0.985 + introOpacity * 0.015,
+                );
 
-            /* ----------------------------
-               02 KEY FACTS
-            ---------------------------- */
-            const keyFactsOpacity = stageOpacity(p, 0.17, 0.215, 0.325, 0.39);
-            setStage(keyFacts, keyFactsOpacity, (1 - keyFactsOpacity) * 30);
+                /* ----------------------------
+                   02 KEY FACTS
+                ---------------------------- */
+                const keyFactsOpacity = stageOpacity(p, 0.17, 0.215, 0.325, 0.39);
+                setStage(keyFacts, keyFactsOpacity, (1 - keyFactsOpacity) * 30);
 
-            /* ----------------------------
-               03 FORMER COUNTER STAGE — LEFT
-               C2 starts as this nears exit.
-            ---------------------------- */
-            const SAT_ENTRY = 0.355;
-            const SAT_CENTER = 0.485;
-            const SAT_EXIT = 0.635;
+                /* ----------------------------
+                   03 FORMER COUNTER STAGE — LEFT
+                   C2 starts as this nears exit.
+                ---------------------------- */
+                const SAT_ENTRY = 0.355;
+                const SAT_CENTER = 0.485;
+                const SAT_EXIT = 0.635;
 
-            const satOpacity = stageOpacity(
-                p, SAT_ENTRY, SAT_ENTRY + 0.03, SAT_EXIT - 0.03, SAT_EXIT,
-            );
-            const satY =
-                p < SAT_CENTER
-                    ? (1 - rangeProgress(p, SAT_ENTRY, SAT_CENTER)) * vhPx
-                    : -rangeProgress(p, SAT_CENTER, SAT_EXIT) * vhPx;
+                const satOpacity = stageOpacity(
+                    p, SAT_ENTRY, SAT_ENTRY + 0.03, SAT_EXIT - 0.03, SAT_EXIT,
+                );
+                const satY =
+                    p < SAT_CENTER
+                        ? (1 - rangeProgress(p, SAT_ENTRY, SAT_CENTER)) * vhPx
+                        : -rangeProgress(p, SAT_CENTER, SAT_EXIT) * vhPx;
 
-            setCounterStage(counter1, satOpacity, satY);
+                setCounterStage(counter1, satOpacity, satY);
 
-            const satCounter = rangeProgress(p, SAT_ENTRY - 0.05, SAT_ENTRY);
-            if (satisfactionNumberRef.current) {
-                satisfactionNumberRef.current.textContent =
-                    String(Math.round(STATS.satisfaction * satCounter));
-            }
+                const satCounter = rangeProgress(p, SAT_ENTRY - 0.05, SAT_ENTRY);
+                if (satisfactionNumberRef.current) {
+                    satisfactionNumberRef.current.textContent =
+                        String(Math.round(STATS.satisfaction * satCounter));
+                }
 
-            /* ----------------------------
-               04 FORMER COUNTER STAGE — RIGHT
-               Starts entering while C1 is moving out.
-            ---------------------------- */
-            const PROJ_ENTRY = 0.545;
-            const PROJ_CENTER = 0.655;
-            const PROJ_EXIT = 0.765;
+                /* ----------------------------
+                   04 FORMER COUNTER STAGE — RIGHT
+                   Starts entering while C1 is moving out.
+                ---------------------------- */
+                const PROJ_ENTRY = 0.545;
+                const PROJ_CENTER = 0.655;
+                const PROJ_EXIT = 0.765;
 
-            const projOpacity = stageOpacity(
-                p, PROJ_ENTRY, PROJ_ENTRY + 0.03, PROJ_EXIT - 0.03, PROJ_EXIT,
-            );
-            const projY =
-                p < PROJ_CENTER
-                    ? (1 - rangeProgress(p, PROJ_ENTRY, PROJ_CENTER)) * vhPx
-                    : -rangeProgress(p, PROJ_CENTER, PROJ_EXIT) * vhPx;
+                const projOpacity = stageOpacity(
+                    p, PROJ_ENTRY, PROJ_ENTRY + 0.03, PROJ_EXIT - 0.03, PROJ_EXIT,
+                );
+                const projY =
+                    p < PROJ_CENTER
+                        ? (1 - rangeProgress(p, PROJ_ENTRY, PROJ_CENTER)) * vhPx
+                        : -rangeProgress(p, PROJ_CENTER, PROJ_EXIT) * vhPx;
 
-            setCounterStage(counter2, projOpacity, projY);
+                setCounterStage(counter2, projOpacity, projY);
 
-            const projCounter = rangeProgress(p, PROJ_ENTRY - 0.05, PROJ_ENTRY);
-            if (projectsNumberRef.current) {
-                projectsNumberRef.current.textContent =
-                    String(Math.round(STATS.projects * projCounter));
-            }
+                const projCounter = rangeProgress(p, PROJ_ENTRY - 0.05, PROJ_ENTRY);
+                if (projectsNumberRef.current) {
+                    projectsNumberRef.current.textContent =
+                        String(Math.round(STATS.projects * projCounter));
+                }
 
-            /* ----------------------------
-               05 FORMER COUNTER STAGE — LEFT
-               Starts entering while C2 is moving out.
-            ---------------------------- */
-            const CTRY_ENTRY = 0.67;
-            const CTRY_CENTER = 0.78;
-            const CTRY_EXIT = 1;
+                /* ----------------------------
+                   05 FORMER COUNTER STAGE — LEFT
+                   Starts entering while C2 is moving out.
+                ---------------------------- */
+                const CTRY_ENTRY = 0.67;
+                const CTRY_CENTER = 0.78;
+                const CTRY_EXIT = 1;
 
-            const ctryOpacity = stageOpacity(
-                p, CTRY_ENTRY, CTRY_ENTRY + 0.03, CTRY_EXIT - 0.03, CTRY_EXIT,
-            );
-            const ctryY =
-                p < CTRY_CENTER
-                    ? (1 - rangeProgress(p, CTRY_ENTRY, CTRY_CENTER)) * vhPx
-                    : -rangeProgress(p, CTRY_CENTER, CTRY_EXIT) * vhPx;
+                const ctryOpacity = stageOpacity(
+                    p, CTRY_ENTRY, CTRY_ENTRY + 0.03, CTRY_EXIT - 0.03, CTRY_EXIT,
+                );
+                const ctryY =
+                    p < CTRY_CENTER
+                        ? (1 - rangeProgress(p, CTRY_ENTRY, CTRY_CENTER)) * vhPx
+                        : -rangeProgress(p, CTRY_CENTER, CTRY_EXIT) * vhPx;
 
-            setCounterStage(counter3, ctryOpacity, ctryY);
+                setCounterStage(counter3, ctryOpacity, ctryY);
 
-            const ctryCounter = rangeProgress(p, CTRY_ENTRY, CTRY_EXIT);
-            if (countriesNumberRef.current) {
-                countriesNumberRef.current.textContent =
-                    String(Math.round(STATS.countries * ctryCounter));
-            }
+                const ctryCounter = rangeProgress(p, CTRY_ENTRY, CTRY_EXIT);
+                if (countriesNumberRef.current) {
+                    countriesNumberRef.current.textContent =
+                        String(Math.round(STATS.countries * ctryCounter));
+                }
 
-        };
+            };
 
-        const onScroll = () => {
-            const rect = container.getBoundingClientRect();
-            const scrollable = container.offsetHeight - window.innerHeight;
+            const onScroll = () => {
+                const rect = container.getBoundingClientRect();
+                const scrollable = container.offsetHeight - window.innerHeight;
 
-            const hasStarted = rect.top <= 0;
-            const hasEnded = rect.bottom <= window.innerHeight;
-            const visible = hasStarted && rect.bottom > 0;
+                const hasStarted = rect.top <= 0;
+                const hasEnded = rect.bottom <= window.innerHeight;
+                const visible = hasStarted && rect.bottom > 0;
 
-            // Keep the completed frame in the final viewport of the container.
-            // Recompute from geometry so reverse scroll and jumps restore fixed mode.
-            frame.style.position = hasEnded ? 'absolute' : 'fixed';
-            frame.style.top = hasEnded ? 'auto' : '0px';
-            frame.style.bottom = hasEnded ? '0px' : 'auto';
-            frame.style.visibility = visible ? 'visible' : 'hidden';
-            frame.style.pointerEvents = visible ? '' : 'none';
+                // Keep the completed frame in the final viewport of the container.
+                // Recompute from geometry so reverse scroll and jumps restore fixed mode.
+                frame.style.position = hasEnded ? 'absolute' : 'fixed';
+                frame.style.top = hasEnded ? 'auto' : '0px';
+                frame.style.bottom = hasEnded ? '0px' : 'auto';
+                frame.style.visibility = visible ? 'visible' : 'hidden';
+                frame.style.pointerEvents = visible ? '' : 'none';
 
-            if (scrollable <= 0) return;
+                if (scrollable <= 0) return;
 
-            const progress = clamp01(-rect.top / scrollable);
-            renderContent(progress);
-        };
+                const progress = clamp01(-rect.top / scrollable);
+                renderContent(progress);
+            };
 
-        window.addEventListener('scroll', onScroll, { passive: true });
-        window.addEventListener('resize', onScroll, { passive: true });
-        onScroll();
+            window.addEventListener('scroll', onScroll, { passive: true });
+            window.addEventListener('resize', onScroll, { passive: true });
+            onScroll();
 
-        return () => {
-            window.removeEventListener('scroll', onScroll);
-            window.removeEventListener('resize', onScroll);
-        };
+            return () => {
+                window.removeEventListener('scroll', onScroll);
+                window.removeEventListener('resize', onScroll);
+                [intro, keyFacts, counter1, counter2, counter3].forEach(stage => { stage.style.opacity = ''; stage.style.transform = ''; });
+                ['position', 'top', 'bottom', 'visibility', 'pointer-events'].forEach(property => frame.style.removeProperty(property));
+            };
+        }, container);
+        return () => media.revert();
     }, []);
 
     return (
         <ScrollContainer ref={scrollRef} id="news">
-            <FixedFrame ref={frameRef}>
+            <FixedFrame ref={frameRef} data-stats-frame>
 
                 <CanvasLayer>
                     <ImageSequenceCanvas
@@ -491,12 +505,13 @@ export default function StatsSection() {
                         containerRef={scrollRef}
                         objectFit="cover"
                         mouseInteraction={false}
+                        staticWhenReduced
                     />
                 </CanvasLayer>
 
-                <CanvasShade />
+                <CanvasShade data-stats-shade />
 
-                <IntroStage ref={introRef}>
+                <IntroStage ref={introRef} data-stats-stage>
                     <IntroInner>
                         <DecorLine />
                         <Eyebrow>Chapter 01 — The Prism</Eyebrow>
@@ -511,7 +526,7 @@ export default function StatsSection() {
                     </IntroInner>
                 </IntroStage>
 
-                <KeyFactsStage ref={keyFactsRef}>
+                <KeyFactsStage ref={keyFactsRef} data-stats-stage>
                     <KeyFactsInner>
                         <Eyebrow>Chapter 02 — What We Build</Eyebrow>
                         <KeyFactsHeadline>Our Work</KeyFactsHeadline>
@@ -521,7 +536,7 @@ export default function StatsSection() {
                     </KeyFactsInner>
                 </KeyFactsStage>
 
-                <Counter1Stage ref={counter1Ref}>
+                <Counter1Stage ref={counter1Ref} data-stats-stage>
                     <StatWrap>
                         <StatNumber>
                             <span ref={satisfactionNumberRef}>0</span>
@@ -531,7 +546,7 @@ export default function StatsSection() {
                     </StatWrap>
                 </Counter1Stage>
 
-                <Counter2Stage ref={counter2Ref}>
+                <Counter2Stage ref={counter2Ref} data-stats-stage>
                     <StatWrap>
                         <StatNumber>
                             <span ref={projectsNumberRef}>0</span>
@@ -543,7 +558,7 @@ export default function StatsSection() {
                     </StatWrap>
                 </Counter2Stage>
 
-                <Counter3Stage ref={counter3Ref}>
+                <Counter3Stage ref={counter3Ref} data-stats-stage>
                     <StatWrap>
                         <StatNumber>
                             <span ref={countriesNumberRef}>0</span>

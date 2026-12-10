@@ -4,6 +4,7 @@ import { ImageSequenceProps } from '@/types/canvas';
 import { gsap, ScrollTrigger } from '@/lib/gsap';
 
 export interface ImageSequenceCanvasProps extends ImageSequenceProps {
+    staticWhenReduced?: boolean;
     mouseInteraction?: boolean;
     mobileObjectFit?: 'cover' | 'contain';
     /** Complete the sequence when the container leaves the viewport, not one viewport earlier. */
@@ -57,10 +58,12 @@ export default function ImageSequenceCanvas({
     mobileObjectFit,
     mouseInteraction = false,
     completeAtSectionEnd = false,
+    staticWhenReduced = false,
 }: ImageSequenceCanvasProps) {
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const imagesRef = useRef<HTMLImageElement[]>([]);
     const loadedRef = useRef<Set<number>>(new Set());
+    const reducedMotionRef = useRef(false);
     const [isMobile, setIsMobile] = useState(() =>
         typeof window !== 'undefined' && window.innerWidth < 768);
     const requestFrameRef = useRef<(index: number) => void>(() => {});
@@ -85,6 +88,15 @@ export default function ImageSequenceCanvas({
     // Tracks the index that was actually drawn (not just the target frameIdx)
     // so the skip check stays correct when a fallback frame was used.
     const lastDrawnIdxRef = useRef(-1);
+
+    useEffect(() => {
+        if (!staticWhenReduced) return;
+        const query = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const update = () => { reducedMotionRef.current = query.matches; lastDrawnIdxRef.current = -1; };
+        update();
+        query.addEventListener('change', update);
+        return () => query.removeEventListener('change', update);
+    }, [staticWhenReduced]);
 
     // ── perf: IO-driven render gate ───────────────────────────────────────────
     const isVisibleRef = useRef(false);
@@ -191,7 +203,7 @@ export default function ImageSequenceCanvas({
                 if (loadedRef.current.has(index) || requested.has(index) || failedFrames.has(index)) continue;
                 return index;
             }
-            if (!backgroundEnabled) return -1;
+            if (!backgroundEnabled || reducedMotionRef.current) return -1;
             while (backgroundCursor < frames.length) {
                 const index = backgroundCursor++;
                 if (loadedRef.current.has(index) || requested.has(index)) continue;
@@ -258,6 +270,7 @@ export default function ImageSequenceCanvas({
                     loadedRef.current.add(index);
                     retryCounts.delete(index);
                 } else {
+                    delete imagesRef.current[index];
                     // A failed static-asset request must not permanently create a hole.
                     scheduleRetry(index);
                 }
@@ -309,11 +322,9 @@ export default function ImageSequenceCanvas({
         const preloadMarginPx = Math.max(800, Math.round(window.innerHeight * PRELOAD_AHEAD_VIEWPORTS));
         const io = new IntersectionObserver(
             ([entry]) => {
-                if (entry.isIntersecting) {
-                    backgroundEnabled = true;
-                    pump();
-                    io.disconnect();
-                }
+                // Keep demand slots available; pause speculative work away from the section.
+                backgroundEnabled = entry.isIntersecting;
+                if (backgroundEnabled) pump();
             },
             { rootMargin: `0px 0px ${preloadMarginPx}px 0px`, threshold: 0 },
         );
@@ -404,7 +415,7 @@ export default function ImageSequenceCanvas({
             const ch = canvas.height;
 
             const scrolled = window.scrollY - containerTopRef.current;
-            const progress = Math.max(0, Math.min(1, scrolled / containerScrollHeightRef.current));
+            const progress = reducedMotionRef.current ? 0 : Math.max(0, Math.min(1, scrolled / containerScrollHeightRef.current));
             const frameIdx = Math.min(
                 frames.length - 1,
                 Math.max(0, Math.round(progress * (frames.length - 1))),

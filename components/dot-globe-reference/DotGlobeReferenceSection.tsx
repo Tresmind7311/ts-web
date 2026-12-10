@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 import {
     useCallback,
     useEffect,
@@ -110,7 +112,6 @@ export default function DotGlobeReferenceSection({
     phoneNumber = "",
     emailAddress = "hello@tresmind.com",
     locationText = "US · UK · Europe · Australia · UAE · Saudi Arabia",
-    contactCta,
     textColor,
     mutedTextColor,
 }: DotGlobeReferenceSectionProps = {}) {
@@ -568,7 +569,7 @@ export default function DotGlobeReferenceSection({
                             ref={(element) => { itemRefs.current[index] = element; }}
                             className={`${styles.finalReveal} ${styles.contactItem}`}
                         >
-                            <img
+                            <Image
                                 className={styles.contactIcon}
                                 src={`/images/${item.icon}-icon.svg`}
                                 width={48}

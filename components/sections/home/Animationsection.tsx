@@ -7,46 +7,10 @@ import Typography from '@mui/material/Typography';
 
 import { gsap, ScrollTrigger } from '@/lib/gsap';
 import { tokens } from '@/theme/theme';
+import { REEL_CARDS } from '@/data/home-sections';
 
 // ─── Card data ─────────────────────────────────────────────────────
-const REEL_CARDS = [
-    {
-        image: 'UIUX-Design.jpg',
-        number: '01',
-        heading: 'UI/UX Design',
-        description: 'Interfaces shaped around how people actually move.',
-    },
-    {
-        image: 'Brand-Identity.jpg',
-        number: '02',
-        heading: 'Brand Identity',
-        description: 'Systems of type, color, and voice that endure.',
-    },
-    {
-        image: 'Web-Design-and-Dev.jpg',
-        number: '03',
-        heading: 'Web Design & Development',
-        description: 'Sites engineered to feel as good as they look.',
-    },
-    {
-        image: 'Motion-Graphics.jpg',
-        number: '04',
-        heading: 'Motion Graphics',
-        description: 'Movement with intent, never decoration.',
-    },
-    {
-        image: 'Creative-Strategy.jpg',
-        number: '05',
-        heading: 'Creative Strategy',
-        description: 'Decisions grounded in research, not fashion.',
-    },
-    {
-        image: 'Ai.jpg',
-        number: '06',
-        heading: 'AI-Powered Creative',
-        description: 'New tools, applied with editorial judgment.',
-    },
-];
+
 
 // ─── Motion config ─────────────────────────────────────────────────
 const SCROLL_PER_STEP = 760;
@@ -79,7 +43,7 @@ const StickyContent = styled(Box)(({ theme }) => ({
     cursor: 'default',
     touchAction: 'pan-y',
     isolation: 'isolate',
-    [theme.breakpoints.down('md')]: {
+    [`${theme.breakpoints.down('md')}, (prefers-reduced-motion: reduce)`]: {
         height: 'auto',
         minHeight: 'clamp(540px, 75svh, 640px)',
         display: 'flex',
@@ -135,7 +99,7 @@ const CarouselScene = styled(Box)(({ theme }) => ({
     transformStyle: 'preserve-3d',
     overflow: 'visible',
 
-    [theme.breakpoints.down('md')]: {
+    [`${theme.breakpoints.down('md')}, (prefers-reduced-motion: reduce)`]: {
         position: 'relative',
         inset: 'auto',
         width: '100%',
@@ -185,7 +149,7 @@ const CarouselCard = styled(Box)(({ theme }) => ({
         ].join(', '),
     },
 
-    [theme.breakpoints.down('md')]: {
+    [`${theme.breakpoints.down('md')}, (prefers-reduced-motion: reduce)`]: {
         position: 'relative',
         left: 'auto',
         top: 'auto',
@@ -215,7 +179,7 @@ const CardImageWrapper = styled(Box)(({ theme }) => ({
     borderRadius: '14px',
     background: alpha(tokens.color.ink900, 0.035),
 
-    [theme.breakpoints.down('md')]: {
+    [`${theme.breakpoints.down('md')}, (prefers-reduced-motion: reduce)`]: {
         height: 'auto',
         aspectRatio: '16 / 10',
         flexShrink: 0,
@@ -233,12 +197,18 @@ const CardImage = styled('img')({
     userSelect: 'none',
 });
 
+const CardSelect = styled('button')({
+    position: 'absolute', inset: 0, zIndex: 1, width: '100%', height: '100%',
+    padding: 0, border: 0, borderRadius: 'inherit', background: 'transparent', cursor: 'inherit',
+    '&:focus-visible': { outline: `3px solid ${tokens.color.uv500}`, outlineOffset: '-6px' },
+});
+
 const CardContent = styled(Box)(({ theme }) => ({
     padding: '0 30px 30px',
     display: 'flex',
     flexDirection: 'column',
 
-    [theme.breakpoints.down('md')]: {
+    [`${theme.breakpoints.down('md')}, (prefers-reduced-motion: reduce)`]: {
         flex: 1,
         padding: '0 20px 24px',
     },
@@ -259,7 +229,7 @@ const CardNumber = styled(Typography)(({ theme }) => ({
     fontWeight: 500,
     lineHeight: 1,
 
-    [theme.breakpoints.down('md')]: {
+    [`${theme.breakpoints.down('md')}, (prefers-reduced-motion: reduce)`]: {
         fontSize: '12px',
         color: alpha(tokens.color.ink900, 0.65),
     },
@@ -281,7 +251,7 @@ const CardHeading = styled('h2')(({ theme }) => ({
     lineHeight: 1.06,
     letterSpacing: '-0.025em',
 
-    [theme.breakpoints.down('md')]: {
+    [`${theme.breakpoints.down('md')}, (prefers-reduced-motion: reduce)`]: {
         marginTop: '14px',
         fontSize: 'clamp(22px, 5.5vw, 28px)',
         lineHeight: 1.2,
@@ -296,7 +266,7 @@ const CardDescription = styled(Typography)(({ theme }) => ({
     fontWeight: 400,
     lineHeight: 1.45,
 
-    [theme.breakpoints.down('md')]: {
+    [`${theme.breakpoints.down('md')}, (prefers-reduced-motion: reduce)`]: {
         marginTop: '12px',
         fontSize: '15px',
         lineHeight: 1.6,
@@ -311,7 +281,7 @@ const SectionCounter = styled(Box)(({ theme }) => ({
     zIndex: 20,
     pointerEvents: 'none',
 
-    [theme.breakpoints.down('md')]: {
+    [`${theme.breakpoints.down('md')}, (prefers-reduced-motion: reduce)`]: {
         position: 'relative',
         left: 'auto',
         bottom: 'auto',
@@ -333,7 +303,7 @@ const CounterLabel = styled(Typography)(({ theme }) => ({
     lineHeight: 1,
     letterSpacing: '0.14em',
     textTransform: 'uppercase',
-    [theme.breakpoints.down('md')]: { fontSize: '18px' },
+    [`${theme.breakpoints.down('md')}, (prefers-reduced-motion: reduce)`]: { fontSize: '18px' },
 }));
 
 const CounterValue = styled(Box)(({ theme }) => ({
@@ -345,7 +315,7 @@ const CounterValue = styled(Box)(({ theme }) => ({
     fontFamily: 'var(--font-body)',
     fontSize: '13px',
     lineHeight: 1,
-    [theme.breakpoints.down('md')]: { marginTop: 0 },
+    [`${theme.breakpoints.down('md')}, (prefers-reduced-motion: reduce)`]: { marginTop: 0 },
 }));
 
 const CounterCurrent = styled('span')({
@@ -505,9 +475,6 @@ export default function AnimationSection() {
                 1,
             );
 
-            const blur =
-                side3D * 2.2 +
-                distancePastSide * 3.2;
 
             const visible =
                 absRelative < 1.95 &&
@@ -568,7 +535,7 @@ export default function AnimationSection() {
             prevActiveRef.current = -1;
         };
         const media = gsap.matchMedia();
-        media.add('(min-width: 900px)', () => {
+        media.add('(min-width: 900px) and (prefers-reduced-motion: no-preference)', () => {
             resetCards();
             renderFrame(0);
 
@@ -683,7 +650,7 @@ export default function AnimationSection() {
             };
 
         });
-        media.add('(max-width: 899.95px)', () => {
+        media.add('(max-width: 899.95px), (prefers-reduced-motion: reduce)', () => {
             resetCards();
             carousel.setAttribute('data-lenis-prevent-touch', '');
             const updateCounter = () => {
@@ -717,7 +684,7 @@ export default function AnimationSection() {
 
     const scrollToCard = useCallback((index: number) => {
         // Mobile cards are browsed by the browser's native horizontal scrolling.
-        if (window.matchMedia('(max-width: 899.95px)').matches) return;
+        if (window.matchMedia('(max-width: 899.95px), (prefers-reduced-motion: reduce)').matches) return;
 
         const section = sectionRef.current;
 
@@ -756,10 +723,13 @@ export default function AnimationSection() {
                             ref={(element) => {
                                 cardRefs.current[index] = element as HTMLDivElement | null;
                             }}
-                            onClick={() => {
-                                scrollToCard(index);
-                            }}
                         >
+                            <CardSelect type="button" aria-label={`Select ${card.heading}`} onClick={() => scrollToCard(index)} onFocus={event => {
+                                if (event.currentTarget.matches(':focus-visible')) {
+                                    if (window.matchMedia('(min-width: 900px) and (prefers-reduced-motion: no-preference)').matches && carouselRef.current) carouselRef.current.scrollLeft = 0;
+                                    scrollToCard(index);
+                                }
+                            }} />
                             <CardImageWrapper>
                                 <CardImage
                                     src={card.image}

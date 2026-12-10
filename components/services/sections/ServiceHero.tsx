@@ -112,31 +112,7 @@ const Eyebrow = styled(Typography)<{ component?: React.ElementType }>(({ theme }
     },
 }));
 
-const Title = styled(Typography)<{ component?: React.ElementType }>(({ theme }) => ({
-    margin: 0,
-    maxWidth: '660px',
-    fontFamily: tokens.font.display,
-    fontSize: 'clamp(48px, 5.2vw, 78px)',
-    fontWeight: 700,
-    lineHeight: 0.99,
-    letterSpacing: '-0.045em',
-    textTransform: 'uppercase',
-    color: tokens.color.uv800,
 
-    [theme.breakpoints.down('lg')]: {
-        fontSize: 'clamp(44px, 5vw, 66px)',
-    },
-
-    [theme.breakpoints.down('md')]: {
-        maxWidth: '620px',
-        fontSize: 'clamp(42px, 8vw, 66px)',
-    },
-
-    [theme.breakpoints.down('sm')]: {
-        fontSize: 'clamp(38px, 12vw, 54px)',
-        lineHeight: 1.02,
-    },
-}));
 
 const Description = styled(Typography)<{ component?: React.ElementType }>(({ theme }) => ({
     margin: 'clamp(22px, 2.1vw, 30px) 0 0',

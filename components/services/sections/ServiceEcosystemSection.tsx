@@ -14,7 +14,7 @@ interface Props {
     data: ServiceEcosystemData;
 }
 
-const Section = styled('section')(({ theme }) => ({
+const Section = styled('section')(() => ({
     position: 'relative',
     width: '100%',
     overflow: 'hidden',

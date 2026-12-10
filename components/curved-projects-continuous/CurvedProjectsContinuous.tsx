@@ -429,6 +429,8 @@ export default function CurvedProjectsContinuous({
                             tabIndex={project.href && (index < startIndex || index >= startIndex + projectCount) ? -1 : undefined}
                         >
                             <DomMedia data-dom-media="true">
+                                {/* Native fallback mirrors the canvas source without an optimizer URL or srcset. */}
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
                                 <img
                                     src={project.image}
                                     alt=""

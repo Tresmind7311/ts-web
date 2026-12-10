@@ -33,7 +33,7 @@ export interface AppButtonProps extends ButtonProps {
     hoverBorderEnd?: string;
 }
 
-export interface SecondaryButtonProps extends AppButtonProps { }
+export type SecondaryButtonProps = AppButtonProps;
 
 const primaryGradient = `linear-gradient(
         150deg,

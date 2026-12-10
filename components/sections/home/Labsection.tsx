@@ -31,6 +31,13 @@ const SectionWrapper = styled(Box)({
   height: '100vh',
   background: tokens.color.ink900,
   overflow: 'hidden',
+  '@media (prefers-reduced-motion: reduce)': {
+    height: 'auto',
+    '& [data-lab-frame]': { height: 'auto', overflow: 'visible' },
+    '& [data-lab-track]': { flexDirection: 'column', width: '100%', alignItems: 'flex-start', gap: 40, paddingBlock: 40 },
+    '& [data-lab-track] > div': { width: '100%', height: 'auto', margin: 0, paddingInline: 'clamp(24px, 5vw, 72px)' },
+    '& [data-project-card] img': { maxWidth: '100%' },
+  },
 });
 
 const StickyFrame = styled(Box)({
@@ -224,7 +231,8 @@ export default function LabSection() {
       if (!visible && document.activeElement === cta) cta.blur();
     };
 
-    const ctx = gsap.context(() => {
+    const media = gsap.matchMedia();
+    media.add('(prefers-reduced-motion: no-preference)', () => {
       const getScrollAmount = () => -(track.scrollWidth - window.innerWidth);
 
       const tween = gsap.to(track, {
@@ -262,24 +270,25 @@ export default function LabSection() {
         tween.progress(progress);
       };
 
+      syncCtaFocus();
       track.addEventListener('focusin', revealFocusedProject);
       return () => track.removeEventListener('focusin', revealFocusedProject);
     }, section);
 
-    syncCtaFocus();
+    media.add('(prefers-reduced-motion: reduce)', () => { cta.tabIndex = 0; }, section);
 
     return () => {
-      ctx.revert();
+      media.revert();
       cta.tabIndex = -1;
     };
   }, []);
 
   return (
     <SectionWrapper ref={sectionRef} id="lab">
-      <StickyFrame ref={frameRef}>
+      <StickyFrame ref={frameRef} data-lab-frame>
         <GridBackground />
 
-        <GalleryTrack ref={trackRef}>
+        <GalleryTrack ref={trackRef} data-lab-track>
 
           {/* TextPanel is the first horizontal item — scrolls with the track */}
           <TextPanel>

@@ -36,7 +36,7 @@ const ACTIVE_COLOR = tokens.color.uv800;
 
 const Pill = styled('button', {
   shouldForwardProp: (prop) => prop !== 'active',
-})<{ active: boolean }>(({ theme, active }) => ({
+})<{ active: boolean }>(({ active }) => ({
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'center',

@@ -1,6 +1,6 @@
 'use client';
 
-import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
+import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef } from 'react';
 
 // ─── Public API ───────────────────────────────────────────────────────────────
 export interface FrameCanvasHandle {
@@ -49,7 +49,7 @@ const FrameCanvas = forwardRef<FrameCanvasHandle, Props>(({ frames, style }, ref
     }, []);
 
     // Internal draw — reads live refs, safe to call any time
-    const drawFrame = (progress: number) => {
+    const drawFrame = useCallback((progress: number) => {
         const canvas = canvasRef.current;
         if (!canvas) return;
 
@@ -66,10 +66,10 @@ const FrameCanvas = forwardRef<FrameCanvasHandle, Props>(({ frames, style }, ref
         const sw = iw * scale;
         const sh = ih * scale;
         ctx.drawImage(img, (cw - sw) / 2, (ch - sh) / 2, sw, sh);
-    };
+    }, [frames.length]);
 
-    // Expose setProgress — deps [] is correct; drawFrame reads refs at call-time
-    useImperativeHandle(ref, () => ({ setProgress: drawFrame }), []);
+    // Expose setProgress with the current frame count; image data stays in refs.
+    useImperativeHandle(ref, () => ({ setProgress: drawFrame }), [drawFrame]);
 
     return (
         <canvas

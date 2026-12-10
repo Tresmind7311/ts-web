@@ -3,6 +3,24 @@
     min-width: 0;
 }
 
+.fallback {
+    max-height: 100svh;
+    overflow: auto;
+    max-width: 1536px;
+    margin-inline: auto;
+    padding: 64px var(--content-gutter);
+    font-family: var(--font-body);
+    line-height: 1.65;
+}
+
+.fallback h2 { font-family: var(--font-display); }
+.fallback p { max-width: 75ch; }
+.fallback ul { padding-left: 24px; }
+.fallback li { margin-block: 12px; }
+.fallback a { text-decoration: underline; }
+.fallback a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.fallback cite { display: block; }
+
 /* StatsSection owns an exact 600vh scroll container. */
 .statsReserve {
     min-height: 600vh;

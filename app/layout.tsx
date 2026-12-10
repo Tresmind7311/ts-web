@@ -1,10 +1,8 @@
-import type { Metadata } from 'next';
 import { Inter, Plus_Jakarta_Sans, Nunito_Sans, JetBrains_Mono } from 'next/font/google';
 import ThemeRegistry from '@/theme/ThemeRegistry';
 import Navbar from '@/components/layout/Navbar';
 import './globals.css';
 import LenisProvider from '@/components/LenisProvider';
-import FooterSection from '@/components/layout/FooterSection';
 import FooterVideoSection from '@/components/layout/FooterVideoSection';
 
 // ─── Fonts ────────────────────────────────────────────────────────

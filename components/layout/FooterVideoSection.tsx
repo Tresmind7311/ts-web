@@ -79,6 +79,7 @@ const InlineGif = styled('img')({
     height: '100%',
     objectFit: 'cover',
     pointerEvents: 'none',
+    '@media (prefers-reduced-motion: reduce)': { visibility: 'hidden' },
 });
 
 const Scrim = styled('div')({
@@ -113,9 +114,6 @@ const AnimSlot = styled('div')({
     width: '100%',
     display: 'flex',
     justifyContent: 'center',
-    opacity: 0,
-    transform: `translateY(${LIFT_PX}px)`,
-    willChange: 'opacity, transform',
 });
 
 const Eyebrow = styled('span')({
@@ -398,23 +396,31 @@ export default function FooterVideoSection() {
         );
         if (slots.length !== SLOT_COUNT) return;
 
-        const context = gsap.context(() => {
-            gsap.timeline({
-                defaults: { duration: SLOT_DURATION, ease: 'power3.out' },
-                scrollTrigger: {
-                    trigger: section,
-                    start: 'top 85%',
-                    once: true,
-                },
-            }).to(slots, { opacity: 1, y: 0, stagger: SLOT_STAGGER });
-        }, section);
+        const media = gsap.matchMedia();
+        try {
+            media.add('(prefers-reduced-motion: no-preference)', () => {
+                const timeline = gsap.timeline({
+                    defaults: { duration: SLOT_DURATION, ease: 'power3.out' },
+                    scrollTrigger: {
+                        trigger: section,
+                        start: 'top 85%',
+                        once: true,
+                    },
+                }).fromTo(slots, { opacity: 0, y: LIFT_PX }, { opacity: 1, y: 0, stagger: SLOT_STAGGER, clearProps: 'opacity,transform' });
+                const revealFocusedContent = () => timeline.progress(1);
+                section.addEventListener('focusin', revealFocusedContent);
+                return () => section.removeEventListener('focusin', revealFocusedContent);
+            }, section);
+        } catch {
+            // Animation is optional; never leave the enquiry form hidden after setup fails.
+            media.revert();
+            slots.forEach(slot => { slot.style.opacity = ''; slot.style.transform = ''; });
+        }
 
-        return () => context.revert();
+        return () => media.revert();
     }, []);
 
-    const slot = (i: number) => (el: HTMLDivElement | null) => {
-        slotRefs.current[i] = el;
-    };
+
 
     return (
         <Root ref={sectionRef} id="contact">
@@ -429,7 +435,7 @@ export default function FooterVideoSection() {
             <ContentWrap>
 
                 {/* Slot 0 — rotating crystal GIF */}
-                <AnimSlot ref={slot(0)}>
+                <AnimSlot ref={element => { slotRefs.current[0] = element; }}>
                     <InlineGifWrap>
                         <InlineGif
                             src={GIF_SRC}
@@ -441,24 +447,24 @@ export default function FooterVideoSection() {
                 </AnimSlot>
 
                 {/* Slot 1 — eyebrow */}
-                <AnimSlot ref={slot(1)}>
+                <AnimSlot ref={element => { slotRefs.current[1] = element; }}>
                     <Eyebrow>Tresmind Solutions</Eyebrow>
                 </AnimSlot>
 
                 {/* Slot 2 — main headline */}
-                <AnimSlot ref={slot(2)} style={{ marginTop: '-4px' }}>
+                <AnimSlot ref={element => { slotRefs.current[2] = element; }} style={{ marginTop: '-4px' }}>
                     <Headline>Have a project in mind?</Headline>
                 </AnimSlot>
 
                 {/* Slot 3 — subtitle */}
-                <AnimSlot ref={slot(3)}>
+                <AnimSlot ref={element => { slotRefs.current[3] = element; }}>
                     <SubHead>
                         Tell us what you want to build. We work with businesses in the US, UK, Europe, Australia, the UAE and Saudi Arabia.
                     </SubHead>
                 </AnimSlot>
 
                 {/* Slot 4 — query form */}
-                <AnimSlot ref={slot(4)}>
+                <AnimSlot ref={element => { slotRefs.current[4] = element; }}>
                     <ContactPanel>
                         <ContactIntro>
                             <ContactKicker>Get in touch</ContactKicker>
@@ -522,12 +528,12 @@ export default function FooterVideoSection() {
                 </AnimSlot>
 
                 {/* Slot 5 — divider */}
-                <AnimSlot ref={slot(5)} style={{ margin: '4px 0' }}>
+                <AnimSlot ref={element => { slotRefs.current[5] = element; }} style={{ margin: '4px 0' }}>
                     <FooterRule />
                 </AnimSlot>
 
                 {/* Slot 6 — nav links */}
-                <AnimSlot ref={slot(6)}>
+                <AnimSlot ref={element => { slotRefs.current[6] = element; }}>
                     <NavRow aria-label="Footer navigation">
                         {NAV_LINKS.map(({ label, href }) => (
                             <NavLink key={label} href={href}>
@@ -538,7 +544,7 @@ export default function FooterVideoSection() {
                 </AnimSlot>
 
                 {/* Slot 7 — contact + social + copyright */}
-                <AnimSlot ref={slot(7)}>
+                <AnimSlot ref={element => { slotRefs.current[7] = element; }}>
                     <BottomRow>
                         <BottomLink href={`mailto:${EMAIL}`}>{EMAIL}</BottomLink>
                         {SOCIAL_LINKS.map(({ label, href }) => href ? (

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 
 import HeroSection from '@/components/sections/home/HeroSection';
 import DeferredHomeSections from '@/components/sections/home/DeferredHomeSections';
+import HomeSectionFallback from '@/components/sections/home/HomeSectionFallback';
 
 export const metadata: Metadata = {
     title: 'Software & App Development Company | Tresmind Solutions',
@@ -24,7 +25,9 @@ export default function HomePage() {
     return (
         <main>
             <HeroSection />
-            <DeferredHomeSections />
+            <DeferredHomeSections fallbacks={(['stats', 'lab', 'animation', 'services', 'testimonials', 'globe'] as const).map(section =>
+                <HomeSectionFallback key={section} section={section} />
+            )} />
         </main>
     );
 }

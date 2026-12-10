@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from 'react';
 import { styled } from '@mui/material/styles';
-import { gsap } from '@/lib/gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
 import FrameCanvas, { type FrameCanvasHandle } from '@/components/canvas/FrameCanvas';
 
@@ -29,7 +28,7 @@ const CANVAS_THRESHOLD = 0.65; // canvas done at 65 % of total scroll
  * Slot stagger: slot i starts animating at contentProgress = i × SLOT_STEP,
  * finishes SLOT_DURATION later. Slots overlap slightly → cascade effect.
  */
-const SLOT_COUNT = 6;
+
 const SLOT_STEP = 0.14;  // 6 slots × 0.14 → last starts at 0.70
 const SLOT_DURATION = 0.22;  // each slot takes 22 % of content phase
 
@@ -218,10 +217,8 @@ export default function FooterSection() {
         return () => st.kill();
     }, []);
 
-    // Shorthand: assign slotRefs by index
-    const slot = (i: number) => (el: HTMLDivElement | null) => {
-        slotRefs.current[i] = el;
-    };
+    // Assign slot refs directly in commit callbacks.
+
 
     return (
         <Root ref={sectionRef} id="contact">
@@ -238,29 +235,29 @@ export default function FooterSection() {
             <ContentWrap>
 
                 {/* Slot 0 — eyebrow */}
-                <AnimSlot ref={slot(0)}>
+                <AnimSlot ref={element => { slotRefs.current[0] = element; }}>
                     <Eyebrow>Tresmind Solutions</Eyebrow>
                 </AnimSlot>
 
                 {/* Slot 1 — main headline */}
-                <AnimSlot ref={slot(1)} style={{ marginTop: '-4px' }}>
+                <AnimSlot ref={element => { slotRefs.current[1] = element; }} style={{ marginTop: '-4px' }}>
                     <Headline>Have a project in mind?</Headline>
                 </AnimSlot>
 
                 {/* Slot 2 — subtitle */}
-                <AnimSlot ref={slot(2)}>
+                <AnimSlot ref={element => { slotRefs.current[2] = element; }}>
                     <SubHead>
                         Tell us what you want to build. We work with businesses in the US, UK, Europe, Australia, the UAE and Saudi Arabia.
                     </SubHead>
                 </AnimSlot>
 
                 {/* Slot 3 — divider */}
-                <AnimSlot ref={slot(3)} style={{ margin: '4px 0' }}>
+                <AnimSlot ref={element => { slotRefs.current[3] = element; }} style={{ margin: '4px 0' }}>
                     <FooterRule />
                 </AnimSlot>
 
                 {/* Slot 4 — nav links */}
-                <AnimSlot ref={slot(4)}>
+                <AnimSlot ref={element => { slotRefs.current[4] = element; }}>
                     <NavRow aria-label="Footer navigation">
                         {NAV_LINKS.map(({ label, href }) => (
                             <NavLink key={label} href={href}>
@@ -271,7 +268,7 @@ export default function FooterSection() {
                 </AnimSlot>
 
                 {/* Slot 5 — contact + social + copyright */}
-                <AnimSlot ref={slot(5)}>
+                <AnimSlot ref={element => { slotRefs.current[5] = element; }}>
                     <BottomRow>
                         <BottomLink href={`mailto:${EMAIL}`}>{EMAIL}</BottomLink>
                         {SOCIAL_LINKS.map(({ label, href }) => href ? (

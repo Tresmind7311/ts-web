@@ -13,10 +13,10 @@ const configuredEnv = {
     SMTP_USER: 'test-user',
     SMTP_PASSWORD: 'test-password',
     CONTACT_EMAIL_FROM: 'verified@example.test',
-    CONTACT_EMAIL_TO: 'info@tresmind.com',
+    CONTACT_EMAIL_TO: 'hello@tresmind.com',
 };
 
-function harness({ env = configuredEnv, accepted = ['info@tresmind.com'], reject = false } = {}) {
+function harness({ env = configuredEnv, accepted = ['hello@tresmind.com'], reject = false } = {}) {
     const sent = [];
     const transports = [];
     const diagnostics = [];
@@ -137,6 +137,12 @@ test('success requires configured recipient acceptance', async () => {
     assert.equal((await other.actions.submitContactForm(idle, payload())).status, 'error');
     const recipient = harness();
     assert.equal((await recipient.actions.submitContactForm(idle, payload())).status, 'success');
+});
+
+test('unapproved configured recipient fails before creating SMTP transport', async () => {
+    const { actions, transports } = harness({ env: { ...configuredEnv, CONTACT_EMAIL_TO: 'info@tresmind.com' } });
+    assert.equal((await actions.submitContactForm(idle, payload())).status, 'error');
+    assert.equal(transports.length, 0);
 });
 
 test('client-controlled sender, recipient, and SMTP fields are ignored', async () => {
