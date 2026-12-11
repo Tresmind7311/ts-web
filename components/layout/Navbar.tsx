@@ -403,7 +403,7 @@ const DrawerLink = styled('a')(() => ({
     padding: '14px 0',
     borderBottom: `1px solid ${tokens.color.borderSubtle}`,
     transition: `color ${tokens.motion.fast} ${tokens.motion.ease}`,
-    '&:hover': { color: tokens.color.uv500 },
+    '&:hover, &[aria-current]': { color: tokens.color.uv500 },
     '&:last-child': { borderBottom: 'none' },
 }));
 import Image from 'next/image';
@@ -599,13 +599,11 @@ export default function Navbar() {
             window.removeEventListener('hero-complete-change', onHeroChange);
     }, [pathname]);
     const isLinkActive = (href: string) => {
-        if (href === '/services') {
-            return pathname.startsWith('/services');
-        }
         if (pathname === '/' && href.startsWith('/#')) {
             return activeLink === href.slice(2);
         }
-        return false;
+        if (href === '/portfolio' && pathname.startsWith('/projects/')) return true;
+        return pathname === href || (href !== '/' && pathname.startsWith(`${href}/`));
     };
     const [servicesOpen, setServicesOpen] = useState(false);
     const closeDrawer = useCallback(() => { setDrawerOpen(false); setServicesOpen(false); setExpandedCategory(null); }, []);
@@ -646,6 +644,7 @@ export default function Navbar() {
                                             id="services-trigger"
                                             href={link.href}
                                             className={isLinkActive(link.href) ? 'active' : ''}
+                                            aria-current={isLinkActive(link.href) ? (pathname === link.href ? 'page' : 'location') : undefined}
                                             aria-expanded={megaOpen}
                                             aria-haspopup="true"
                                             aria-controls="services-mega-menu"
@@ -659,6 +658,7 @@ export default function Navbar() {
                                         key={link.label}
                                         href={link.href}
                                         className={isLinkActive(link.href) ? 'active' : ''}
+                                        aria-current={isLinkActive(link.href) ? (pathname === link.href ? 'page' : 'location') : undefined}
                                         onMouseEnter={() => setMegaOpen(false)}
                                         onClick={() => setMegaOpen(false)}
                                     >
@@ -754,6 +754,7 @@ export default function Navbar() {
                                         <DrawerLink
                                             href={link.href}
                                             onClick={closeDrawer}
+                                            aria-current={isLinkActive(link.href) ? 'location' : undefined}
                                             sx={{ flex: 1 }}
                                         >
                                             {link.label}
@@ -800,6 +801,7 @@ export default function Navbar() {
                                 <DrawerLink
                                     key={link.label}
                                     href={link.href}
+                                    aria-current={isLinkActive(link.href) ? (pathname === link.href ? 'page' : 'location') : undefined}
                                     onClick={closeDrawer}
                                 >
                                     {link.label}

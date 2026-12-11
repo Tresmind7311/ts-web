@@ -318,6 +318,9 @@ const DetailItem = styled('li')({
 });
 
 const Cta = styled(Section)({
+    textAlign: 'center',
+    '& > div': { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: tokens.space[4] },
+    '& p': { margin: 0 },
     background: `${tokens.color.uv800} url('/footer-bg.jpg') top center / cover no-repeat`,
     color: tokens.color.neutral0,
     '& h2': { color: tokens.color.neutral0 },

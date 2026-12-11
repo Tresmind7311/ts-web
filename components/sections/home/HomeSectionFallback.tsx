@@ -29,7 +29,7 @@ export default function HomeSectionFallback({ section }: { section: HomeSectionN
         {section === 'lab' && <>
             <p>We explore motion, interaction, branding, AI, product design and immersive digital experiences to shape the future of creative work.</p>
             <ul>{approvedProjects.slice(0, 5).map(project => <li key={project.slug}><a href={`/projects/${project.slug}`}>{project.title}</a></li>)}</ul>
-            <a href="#contact">Explore More</a>
+            <a href="/portfolio#portfolio-projects">Explore More</a>
         </>}
         {section === 'animation' && <ul>{REEL_CARDS.map(card => <li key={card.number}><h3>{card.heading}</h3><p>{card.description}</p></li>)}</ul>}
         {section === 'services' && <>

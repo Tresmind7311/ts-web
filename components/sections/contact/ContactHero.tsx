@@ -2,6 +2,10 @@
 import { useActionState } from 'react';
 import Image from 'next/image';
 import Box from '@mui/material/Box';
+import EmailOutlinedIcon from '@mui/icons-material/EmailOutlined';
+import PhoneOutlinedIcon from '@mui/icons-material/PhoneOutlined';
+import SubjectIcon from '@mui/icons-material/Subject';
+import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutlineOutlined';
 import Container from '@mui/material/Container';
 import { alpha, styled } from '@mui/material/styles';
 import ContactLocations from './ContactLocations';
@@ -275,28 +279,28 @@ export default function ContactHero() {
 
                 <FieldControl>
                     <FieldIconWrap>
-                        <UserIcon />
+                        <EmailOutlinedIcon sx={{ fontSize: 16 }} />
                     </FieldIconWrap>
                     <FieldInput name="email" type="email" placeholder="Work Email" autoComplete="email" aria-label="Work email" required maxLength={254} />
                 </FieldControl>
 
                 <FieldControl>
                     <FieldIconWrap>
-                        <UserIcon />
+                        <PhoneOutlinedIcon sx={{ fontSize: 16 }} />
                     </FieldIconWrap>
                     <FieldInput name="phone" type="tel" placeholder="Phone (optional)" autoComplete="tel" aria-label="Phone (optional)" maxLength={40} />
                 </FieldControl>
 
                 <FieldControl>
                     <FieldIconWrap>
-                        <UserIcon />
+                        <SubjectIcon sx={{ fontSize: 16 }} />
                     </FieldIconWrap>
                     <FieldInput name="subject" type="text" placeholder="Subject" aria-label="Subject" required maxLength={160} />
                 </FieldControl>
 
                 <MessageControl>
                     <MessageIconWrap>
-                        <UserIcon />
+                        <ChatBubbleOutlineIcon sx={{ fontSize: 16 }} />
                     </MessageIconWrap>
                     <MessageField name="message" placeholder="Tell us about your project" aria-label="Tell us about your project" required maxLength={5000} />
                 </MessageControl>

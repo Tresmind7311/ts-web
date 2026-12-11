@@ -324,7 +324,7 @@ export default function LabSection() {
             <ClosingSubCopy>
               Innovation is not a department. It&rsquo;s our mindset.
             </ClosingSubCopy>
-            <ClosingCta ref={ctaRef} href="#contact" tabIndex={-1}>Explore More &rarr;</ClosingCta>
+            <ClosingCta ref={ctaRef} href="/portfolio#portfolio-projects" tabIndex={-1}>Explore More &rarr;</ClosingCta>
           </ClosingColumn>
 
         </GalleryTrack>

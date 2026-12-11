@@ -241,6 +241,15 @@ const PurposeCard = styled('article')(({ theme }) => ({
     backgroundColor: tokens.color.neutral0,
     color: tokens.color.uv800,
     '& p': { margin: '24px 0 0', maxWidth: '58ch', fontFamily: tokens.font.body, fontSize: 18, lineHeight: 1.7, color: tokens.color.neutral700 },
+    transition: `background-color ${tokens.motion.base} ${tokens.motion.ease}, color ${tokens.motion.base} ${tokens.motion.ease}`,
+    '&:hover, &:focus-visible, &:focus-within': {
+        backgroundColor: tokens.color.uv800,
+        color: tokens.color.neutral0,
+        '& p': { color: tokens.color.neutral0 },
+        '& > span': { backgroundColor: tokens.color.neutral0, color: tokens.color.uv800 },
+    },
+    '&:focus-visible': { outline: `3px solid ${tokens.color.uv300}`, outlineOffset: 4 },
+    '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
     [theme.breakpoints.down('sm')]: { padding: 28, '& p': { fontSize: 16 } },
 }));
 const MissionCard = styled(PurposeCard)({
@@ -321,8 +330,8 @@ export default function AboutPage() {
         <Section data-about-who><Container maxWidth="xl"><TwoColumn><Copy><Heading variant="h2">Who we are</Heading><p>We are a team of Engineers, designers, developers, marketers and strategists who care about doing good work and doing it reliably. We work with startups, growing small and mid-sized businesses, and established companies across the United States, United Kingdom, Europe, Australia, the United Arab Emirates and Saudi Arabia.</p><p>Our approach is simple: understand the business goal first, then build the right solution, not just the requested feature.</p></Copy><Art data-about-image-mask><Image src="/images/Portfolio/portfolio-about-1.png" alt="Tresmind digital product work" fill sizes="(max-width: 960px) 100vw, 45vw" /></Art></TwoColumn></Container></Section>
         <ServiceCardsSection id="what-we-do-heading" title="What we do" items={serviceCards} initialVisibleCount={serviceCards.length} columns={3} useSharedCardHeading />
         <AccentSection data-about-purpose><Container maxWidth="xl"><SplitCards>
-            <PurposeCard><PurposeIcon aria-hidden="true"><TravelExploreIcon /></PurposeIcon><PurposeHeading variant="h2" gradient={false}>Our Vision</PurposeHeading><p>To become a globally recognised technology company that empowers businesses through innovative software, intelligent applications, and AI-driven solutions, creating lasting digital impact and shaping the future of technology.</p></PurposeCard>
-            <MissionCard><PurposeIcon aria-hidden="true"><RocketLaunchIcon /></PurposeIcon><PurposeHeading variant="h2" gradient={false}>Our Mission</PurposeHeading><p>To transform business ideas into reliable, scalable, and innovative digital solutions by combining technology, creativity, and expertise. We are committed to helping businesses grow, simplifying complex challenges, building long-term client partnerships, and delivering technology that creates measurable value.</p></MissionCard>
+            <PurposeCard tabIndex={0}><PurposeIcon aria-hidden="true"><TravelExploreIcon /></PurposeIcon><PurposeHeading variant="h2" gradient={false}>Our Vision</PurposeHeading><p>To become a globally recognised technology company that empowers businesses through innovative software, intelligent applications, and AI-driven solutions, creating lasting digital impact and shaping the future of technology.</p></PurposeCard>
+            <MissionCard tabIndex={0}><PurposeIcon aria-hidden="true"><RocketLaunchIcon /></PurposeIcon><PurposeHeading variant="h2" gradient={false}>Our Mission</PurposeHeading><p>To transform business ideas into reliable, scalable, and innovative digital solutions by combining technology, creativity, and expertise. We are committed to helping businesses grow, simplifying complex challenges, building long-term client partnerships, and delivering technology that creates measurable value.</p></MissionCard>
         </SplitCards></Container></AccentSection>
         <CoreValuesSection />
         <ProcessSection data-about-process aria-labelledby="about-process-heading"><Container maxWidth="xl"><SectionHeader><Heading id="about-process-heading" variant="h2">The Way We Deliver</Heading><p>A collaborative approach to designing, developing, and delivering solutions that make a difference.</p></SectionHeader><ProcessGrid data-about-process-grid>{process.map(([title, description], index) => {

@@ -208,16 +208,6 @@ const Counter3Stage = styled(Stage)(({ theme }) => ({
     },
 }));
 
-const Eyebrow = styled(Typography)({
-    marginBottom: '22px',
-    fontFamily: 'var(--font-body)',
-    fontWeight: 700,
-    fontSize: '12px',
-    lineHeight: 1.2,
-    letterSpacing: '0.14em',
-    textTransform: 'uppercase',
-    color: tokens.color.uv300,
-});
 
 const IntroHeadline = styled('h2')(({ theme }) => ({
     margin: 0,
@@ -514,7 +504,6 @@ export default function StatsSection() {
                 <IntroStage ref={introRef} data-stats-stage>
                     <IntroInner>
                         <DecorLine />
-                        <Eyebrow>Chapter 01 — The Prism</Eyebrow>
                         <IntroHeadline>
                             One idea, a<br />thousand facets.
                         </IntroHeadline>
@@ -528,7 +517,6 @@ export default function StatsSection() {
 
                 <KeyFactsStage ref={keyFactsRef} data-stats-stage>
                     <KeyFactsInner>
-                        <Eyebrow>Chapter 02 — What We Build</Eyebrow>
                         <KeyFactsHeadline>Our Work</KeyFactsHeadline>
                         <KeyFactsBody>
                             Mobile apps, AI tools, custom software and websites.

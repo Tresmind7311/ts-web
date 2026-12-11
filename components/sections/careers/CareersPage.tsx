@@ -263,7 +263,7 @@ export default function CareersPage({ positions }: { positions: readonly CareerP
 
     return <Main ref={pageRef}>
         <Hero aria-labelledby="careers-heading" data-careers-hero><Container maxWidth="xl"><Split>
-            <div><Eyebrow data-careers-hero-text>Careers</Eyebrow><HeroHeading id="careers-heading" variant="h1" gradient={false} data-careers-hero-text>Build Your Future With <BrandName>Tresmind</BrandName></HeroHeading><Copy data-careers-hero-text>Join a team where your ideas matter, your skills grow, and your contributions help shape the future of technology.</Copy><Actions data-careers-hero-text><PrimaryButton href="#open-positions">Explore Open Positions</PrimaryButton><SecondaryButton href={`#${APPLICATION_TARGET}`} onClick={navigateToApplication}>Submit Your CV</SecondaryButton></Actions></div>
+            <div><Eyebrow data-careers-hero-text>Careers</Eyebrow><HeroHeading id="careers-heading" variant="h1" gradient={false} data-careers-hero-text>Build Your Future With <BrandName>Tresmind</BrandName></HeroHeading><Copy data-careers-hero-text>Join a team where your ideas matter, your skills grow, and your contributions help shape the future of technology.</Copy><Actions data-careers-hero-text><PrimaryButton href="#open-positions">{getOpenPositions(positions).length > 0 ? 'Explore Open Positions' : 'Check Hiring Status'}</PrimaryButton><SecondaryButton href={`#${APPLICATION_TARGET}`} onClick={navigateToApplication}>Submit Your CV</SecondaryButton></Actions></div>
             <PhotoFrame data-careers-hero-image><Image src="/images/Portfolio/portfolio-about-2.png" alt="People discussing ideas around a meeting table" fill sizes="(max-width: 959px) 100vw, 46vw" /></PhotoFrame>
         </Split></Container></Hero>
 

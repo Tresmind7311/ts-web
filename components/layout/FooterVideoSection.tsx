@@ -82,15 +82,18 @@ const InlineGif = styled('img')({
     '@media (prefers-reduced-motion: reduce)': { visibility: 'hidden' },
 });
 
-const Scrim = styled('div')({
+const Scrim = styled('div')(({ theme }) => ({
     position: 'absolute',
     inset: 0,
     zIndex: 1,
     background: 'linear-gradient(to top, transparent 12%, #020305d3 82%, #000000 100%)',
+    [theme.breakpoints.between('sm', 'md')]: {
+        background: `linear-gradient(${alpha(tokens.color.uv800, 0.94)}, ${alpha(tokens.color.uv800, 0.94)})`,
+    },
     pointerEvents: 'none',
     borderTopRightRadius: '70px',
     borderTopLeftRadius: '70px',
-});
+}));
 
 const ContentWrap = styled('div')({
     position: 'relative',
@@ -116,14 +119,15 @@ const AnimSlot = styled('div')({
     justifyContent: 'center',
 });
 
-const Eyebrow = styled('span')({
+const Eyebrow = styled('span')(({ theme }) => ({
     fontSize: '11px',
     fontWeight: 500,
     letterSpacing: '0.18em',
     textTransform: 'uppercase',
     color: alpha(tokens.color.neutral50, 0.40),
+    [theme.breakpoints.between('sm', 'md')]: { color: tokens.color.neutral50 },
     fontFamily: 'var(--font-mono)',
-});
+}));
 
 const Headline = styled('h2')({
     fontFamily: tokens.font.display,
@@ -137,15 +141,16 @@ const Headline = styled('h2')({
     textAlign: 'center',
 });
 
-const SubHead = styled('p')({
+const SubHead = styled('p')(({ theme }) => ({
     margin: 0,
     fontSize: 'clamp(14px, 1.15vw, 18px)',
     fontWeight: 400,
     lineHeight: 1.7,
     color: alpha(tokens.color.neutral50, 0.52),
+    [theme.breakpoints.between('sm', 'md')]: { color: tokens.color.neutral50 },
     maxWidth: '500px',
     textAlign: 'center',
-});
+}));
 
 const ContactPanel = styled('div')({
     width: '100%',
@@ -195,14 +200,15 @@ const ContactTitle = styled('h3')({
     color: tokens.color.neutral50,
 });
 
-const ContactCopy = styled('p')({
+const ContactCopy = styled('p')(({ theme }) => ({
     margin: 0,
     maxWidth: '24ch',
     fontFamily: tokens.font.body,
     fontSize: '13px',
     lineHeight: 1.6,
     color: alpha(tokens.color.neutral50, 0.48),
-});
+    [theme.breakpoints.between('sm', 'md')]: { color: tokens.color.neutral50 },
+}));
 
 const QueryForm = styled('form')({
     display: 'grid',
@@ -225,7 +231,7 @@ const FieldFull = styled(Field)({
     gridColumn: '1 / -1',
 });
 
-const FieldLabel = styled('span')({
+const FieldLabel = styled('span')(({ theme }) => ({
     fontFamily: tokens.font.body,
     fontSize: '11px',
     fontWeight: 600,
@@ -233,7 +239,8 @@ const FieldLabel = styled('span')({
     letterSpacing: '0.08em',
     textTransform: 'uppercase',
     color: alpha(tokens.color.neutral50, 0.58),
-});
+    [theme.breakpoints.between('sm', 'md')]: { color: tokens.color.neutral50 },
+}));
 
 const fieldBase = {
     width: '100%',
@@ -254,6 +261,7 @@ const fieldBase = {
 
     '&::placeholder': {
         color: alpha(tokens.color.neutral50, 0.28),
+        '@media (min-width: 640px) and (max-width: 959.95px)': { color: tokens.color.neutral50 },
     },
 
     '&:hover': {
@@ -345,16 +353,17 @@ const NavRow = styled('nav')({
     gap: '10px 32px',
 });
 
-const NavLink = styled('a')({
+const NavLink = styled('a')(({ theme }) => ({
     display: 'inline-flex', alignItems: 'center', minWidth: '44px', minHeight: '44px',
     fontSize: '13px',
     fontWeight: 500,
     letterSpacing: '0.05em',
     color: alpha(tokens.color.neutral50, 0.55),
+    [theme.breakpoints.between('sm', 'md')]: { color: tokens.color.neutral50 },
     textDecoration: 'none',
     transition: 'color 180ms',
     '&:hover': { color: tokens.color.neutral50 },
-});
+}));
 
 const BottomRow = styled('div')({
     display: 'flex',
@@ -364,22 +373,24 @@ const BottomRow = styled('div')({
     gap: '10px 28px',
 });
 
-const BottomLink = styled('a')({
+const BottomLink = styled('a')(({ theme }) => ({
     display: 'inline-flex', alignItems: 'center', minWidth: '44px', minHeight: '44px',
     fontSize: '12px',
     fontWeight: 400,
     letterSpacing: '0.03em',
     color: alpha(tokens.color.neutral50, 0.38),
+    [theme.breakpoints.between('sm', 'md')]: { color: tokens.color.neutral50 },
     textDecoration: 'none',
     transition: 'color 180ms',
     '&:hover': { color: alpha(tokens.color.neutral50, 0.7) },
-});
+}));
 
-const Copyright = styled('span')({
+const Copyright = styled('span')(({ theme }) => ({
     fontSize: '12px',
     color: alpha(tokens.color.neutral50, 0.25),
+    [theme.breakpoints.between('sm', 'md')]: { color: tokens.color.neutral50 },
     letterSpacing: '0.02em',
-});
+}));
 
 // ─── Component ────────────────────────────────────────────────────────────────
 export default function FooterVideoSection() {

@@ -194,6 +194,8 @@ test('Careers CTAs share first-step target and handler; vacancy prefills before 
     });
     const nodes = node => !node || typeof node !== 'object' ? [] : Array.isArray(node) ? node.flatMap(nodes) : [node, ...nodes(node.props?.children)];
     const tree = nodes(page.default({ positions: [] }));
+    assert.equal(tree.find(node => node.props?.href === '#open-positions').props.children, 'Check Hiring Status');
+    assert.equal(nodes(page.default({ positions: [{ status: 'open' }] })).find(node => node.props?.href === '#open-positions').props.children, 'Explore Open Positions');
     const section = tree.find(node => node.type === page.OpenPositionsSection);
     const event = { button: 0, preventDefault: () => calls.push('preventDefault') };
     const vacancy = compile('app/careers/page.tsx', { '@/components/sections/careers/CareersPage': { default: 'CareersPage' } }, { process: { env: { NODE_ENV: 'development' } } }).default().props.positions;

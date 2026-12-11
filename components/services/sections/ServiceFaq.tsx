@@ -1,7 +1,7 @@
 'use client';
 
 import Container from '@mui/material/Container';
-import { styled } from '@mui/material/styles';
+import { alpha, styled } from '@mui/material/styles';
 
 import Heading from '@/components/common/Heading';
 import type { ServiceFaqData } from '@/data/services/types';
@@ -18,12 +18,20 @@ const Question = styled('summary')({
     fontWeight: 600,
     fontSize: '20px',
     lineHeight: 1.4,
+    padding: tokens.space[5],
+    color: tokens.color.uv800,
+    borderRadius: tokens.radius.lg,
+    '&:hover': { backgroundColor: alpha(tokens.color.uv300, 0.06) },
+    '&:focus-visible': { outline: `3px solid ${tokens.color.uv500}`, outlineOffset: 3 },
+    '&::marker': { color: tokens.color.uv800 },
 });
 
 const Item = styled('details')({
-    borderBottom: `1px solid ${tokens.color.neutral100}`,
-    padding: '20px 0',
-    '& p': { margin: '12px 0 0', lineHeight: 1.6 },
+    border: `1px solid ${tokens.color.borderSubtle}`,
+    borderRadius: tokens.radius.lg,
+    marginTop: tokens.space[4],
+    '&[open]': { borderColor: tokens.color.uv800, backgroundColor: alpha(tokens.color.uv300, 0.04) },
+    '& p': { margin: 0, padding: `0 ${tokens.space[5]} ${tokens.space[5]}`, maxWidth: '80ch', color: tokens.color.neutral700, fontFamily: tokens.font.body, lineHeight: 1.7 },
 });
 
 export default function ServiceFaq({ data }: { data: ServiceFaqData }) {

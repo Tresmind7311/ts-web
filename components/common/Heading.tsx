@@ -80,6 +80,8 @@ const StyledHeading = styled(Typography, {
     };
 });
 
+const OperatingSystemName = styled('span')({ textTransform: 'none' });
+
 export default function Heading({
     variant = 'h2',
     gradient = DEFAULT_GRADIENT,
@@ -95,7 +97,11 @@ export default function Heading({
             gradient={gradient}
             {...props}
         >
-            {children}
+            {typeof children === 'string' && /\biOS\b/.test(children)
+                ? children.split(/(\biOS\b)/).map((part, index) => part === 'iOS'
+                    ? <OperatingSystemName key={index}>iOS</OperatingSystemName>
+                    : part)
+                : children}
         </StyledHeading>
     );
 }

@@ -12,7 +12,10 @@ const css = new Proxy({}, { get: (_target, key) => String(key) });
 const styles = { styled: tag => () => tag, alpha: () => '#071463', keyframes: () => '' };
 
 function load(file, dependencies = {}, globals = {}) {
-    const code = ts.transpileModule(read(file), {
+    const source = ts.createSourceFile(file, read(file), ts.ScriptTarget.ES2022, true, ts.ScriptKind.TSX);
+    // CommonJS fixtures must preserve ES module import hoisting, including late imports.
+    const statements = [...source.statements.filter(ts.isImportDeclaration), ...source.statements.filter(statement => !ts.isImportDeclaration(statement))];
+    const code = ts.transpileModule(statements.map(statement => statement.getFullText(source)).join('\n'), {
         compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX, esModuleInterop: true },
     }).outputText;
     const exports = {};
@@ -267,4 +270,34 @@ test('failed chunks retain fallback; successful replacement waits for focus to l
         if (!fails) { listeners.get('focusout')({ relatedTarget: null }); assert.equal(updates.length, 1); }
         cleanup(); assert.equal(listeners.size, 0);
     }
+});
+
+
+test('Navbar marks exactly the matching route family on desktop and mobile', () => {
+    for (const [pathname, expected] of [
+        ['/', '/'], ['/services', '/services'], ['/services/web-development', '/services'],
+        ['/services/web-development/ecommerce', '/services'], ['/portfolio', '/portfolio'],
+        ['/projects/transparent', '/portfolio'], ['/about', '/about'], ['/careers', '/careers'],
+        ['/contact', '/contact'], ['/services-unrelated', null], ['/privacy-policy', null],
+    ]) {
+        const navbar = load('components/layout/Navbar.tsx', {
+            ...common,
+            react: { useState: initial => [initial, () => {}], useEffect() {}, useCallback: fn => fn, useRef: value => ({ current: value }) },
+            'next/navigation': { usePathname: () => pathname },
+            '@/data/services/menu': load('data/services/menu.ts'),
+        });
+        const current = nodes(navbar.default()).filter(node => node.props?.['aria-current']);
+        assert.deepEqual(current.map(node => node.props.href), expected ? [expected, expected] : [], pathname);
+    }
+});
+
+test('Heading preserves iOS casing without changing surrounding uppercase styling or content', () => {
+    const heading = load('components/common/Heading.tsx', common);
+    const tree = heading.default({ children: 'Native iOS app development' });
+    const children = tree.props.children;
+    assert.equal(children[0], 'Native ');
+    assert.equal(children[1].type, 'span');
+    assert.equal(children[1].props.children, 'iOS');
+    assert.equal(children[2], ' app development');
+    assert.equal(heading.default({ children: 'Other heading' }).props.children, 'Other heading');
 });

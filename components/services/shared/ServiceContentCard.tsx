@@ -31,7 +31,8 @@ const ImageWrap = styled(Box)({
     position: 'relative',
     width: '100%',
     aspectRatio: '3 / 2',
-    marginTop: '22px',
+    marginTop: 'auto',
+    flexShrink: 0,
     overflow: 'hidden',
     borderRadius: '18px',
     backgroundColor: tokens.color.neutral100,
@@ -63,7 +64,6 @@ const Arrow = styled(Box)({
 
 const Title = styled(Typography)<{ component?: React.ElementType }>(({ theme }) => ({
     margin: 0,
-    maxWidth: '240px',
     fontFamily: tokens.font.display,
     fontSize: 'clamp(22px, 1.75vw, 30px)',
     fontWeight: 700,
@@ -76,7 +76,6 @@ const Title = styled(Typography)<{ component?: React.ElementType }>(({ theme }) 
     },
 }));
 const AboutTitle = styled(Heading)({
-    maxWidth: '240px',
     fontSize: 'clamp(22px, 1.75vw, 30px)',
     lineHeight: 1.06,
     letterSpacing: '-0.035em',
@@ -113,6 +112,8 @@ const cardBaseStyles = {
     minWidth: 0,
     height: '100%',
     padding: '26px 22px 22px',
+    '& > p:last-of-type': { marginBottom: '22px' },
+    '& > span': { marginBottom: '22px' },
     borderRadius: '22px',
     backgroundColor: tokens.color.neutral0,
     color: tokens.color.ink900,
