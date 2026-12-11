@@ -1,47 +1,78 @@
-
-name: Deploy Tresmind to Namecheap
+name: Namecheap staging
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   workflow_dispatch:
+    inputs:
+      operation:
+        description: Deploy main or restore the last CI recovery archive
+        type: choice
+        options: [deploy, rollback]
+        default: deploy
 
 permissions:
   contents: read
 
 concurrency:
-  group: namecheap-staging-deploy
+  group: namecheap-staging
   cancel-in-progress: false
-
+  queue: max
 
 jobs:
-  verify-ssh:
-    name: Verify Namecheap SSH Connection
-    runs-on: ubuntu-latest
-
+  build:
+    if: github.ref == 'refs/heads/main' && inputs.operation != 'rollback'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
     steps:
-      - name: Configure SSH
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Build and verify EL8 standalone runtime
         env:
-          SSH_KEY: ${{ secrets.NAMECHEAP_SSH_KEY }}
-          SSH_KNOWN_HOSTS: ${{ secrets.NAMECHEAP_SSH_KNOWN_HOSTS }}
+          BUILD_REVISION: ${{ github.sha }}
         run: |
-          install -m 700 -d ~/.ssh
-          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_deploy
-          chmod 600 ~/.ssh/id_deploy
-          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
-          chmod 600 ~/.ssh/known_hosts
+          docker run --rm --platform linux/amd64 \
+            -e BUILD_REVISION -e CI=true -e NEXT_TELEMETRY_DISABLED=1 \
+            -v "$GITHUB_WORKSPACE:/workspace" -w /workspace \
+            rockylinux@sha256:d4eb7e54a7d6ca9b6409975c94fea6f03b351f9da7806808601f548b2a881d5b \
+            bash .github/scripts/build-namecheap.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: namecheap-runtime
+          path: ci-package/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+          overwrite: true
 
-      - name: Test SSH connection
+  deploy:
+    needs: build
+    if: >-
+      always() && !cancelled() && github.ref == 'refs/heads/main' &&
+      vars.NAMECHEAP_STAGING_DEPLOY_ENABLED == 'true' &&
+      (needs.build.result == 'success' ||
+       (github.event_name == 'workflow_dispatch' && inputs.operation == 'rollback'))
+    environment:
+      name: namecheap-staging
+      url: https://ts-preview.peekalo.com/
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        if: inputs.operation != 'rollback'
+        with:
+          name: namecheap-runtime
+          path: ci-package
+      - name: Deploy only to existing Namecheap staging application
         env:
-          SSH_HOST: ${{ secrets.NAMECHEAP_SSH_HOST }}
-          SSH_USER: ${{ secrets.NAMECHEAP_SSH_USER }}
-          SSH_PORT: ${{ secrets.NAMECHEAP_SSH_PORT }}
-        run: |
-          ssh -i ~/.ssh/id_deploy \
-            -o BatchMode=yes \
-            -o StrictHostKeyChecking=yes \
-            -o ConnectTimeout=15 \
-            -p "$SSH_PORT" \
-            "$SSH_USER@$SSH_HOST" \
-            'echo "Namecheap SSH connection successful"'
+          NAMECHEAP_SSH_KEY: ${{ secrets.NAMECHEAP_SSH_KEY }}
+          NAMECHEAP_SSH_HOST: ${{ secrets.NAMECHEAP_SSH_HOST }}
+          NAMECHEAP_SSH_USER: ${{ secrets.NAMECHEAP_SSH_USER }}
+          NAMECHEAP_SSH_PORT: ${{ secrets.NAMECHEAP_SSH_PORT }}
+          NAMECHEAP_SSH_KNOWN_HOSTS: ${{ secrets.NAMECHEAP_SSH_KNOWN_HOSTS }}
+          DEPLOY_OPERATION: ${{ inputs.operation || 'deploy' }}
+        run: bash .github/scripts/deploy-namecheap.sh
