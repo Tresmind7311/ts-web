@@ -52,9 +52,11 @@ The pre-existing `tresmind-deploy.tar.gz` archive is never modified or deleted.
 
 Actions builds inside an immutable-digest Rocky Linux 8 x86_64 container, verifies
 glibc 2.28/SSE4.2, and installs the official checksummed Node.js 22.24.0 distribution
-and npm 10.9.9. `npm ci` includes optional native dependencies; SWC, Sharp, Tailwind
-Oxide, and Lightning CSS must actually load. There is no assumed Turbopack or WASM
-fallback. TypeScript, ESLint, focused existing test files, `npm run build -- --webpack`,
+and npm 10.9.9. `npm ci` includes optional native dependencies; Sharp, Tailwind
+Oxide, and Lightning CSS must actually load. Next.js selects SWC itself and can
+download its matching WASM fallback when native SWC cannot load on glibc 2.28.
+The build therefore needs npm registry access for that fallback. Native SWC is not
+a prerequisite, and Turbopack is not used. TypeScript, ESLint, existing test files, `npm run build -- --webpack`,
 and a standalone HTTP/build-ID check run before artifact upload. No build runs on
 Namecheap, and no SMTP secrets are given to the build job.
 

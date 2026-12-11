@@ -19,8 +19,9 @@ if test "$(npm --version)" != 10.9.9; then npm install --global npm@10.9.9 --no-
 test "$(npm --version)" = 10.9.9
 
 npm ci --include=dev --include=optional
+# Let Next.js select SWC and fall back to WASM when native SWC cannot load on EL8.
 node - <<'NODE'
-for (const dependency of ['@next/swc-linux-x64-gnu', '@tailwindcss/oxide-linux-x64-gnu', 'lightningcss-linux-x64-gnu', 'sharp']) {
+for (const dependency of ['@tailwindcss/oxide-linux-x64-gnu', 'lightningcss-linux-x64-gnu', 'sharp']) {
   require(dependency);
   console.log(`Native dependency loaded: ${dependency}`);
 }

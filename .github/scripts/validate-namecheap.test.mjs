@@ -37,6 +37,19 @@ test('all deployment shell scripts pass Bash syntax validation', () => {
     }
 });
 
+test('EL8 preflight leaves SWC selection to Next and retains the webpack build', () => {
+    const script = read('.github/scripts/build-namecheap.sh');
+    const preflight = script.match(/node - <<'NODE'\n([\s\S]*?)\nNODE/)[1];
+    const loaded = [];
+    new Function('require', 'console', preflight)(dependency => {
+        if (dependency.startsWith('@next/swc')) throw new Error('GLIBC_2.29 not found');
+        loaded.push(dependency);
+    }, { log() {} });
+    assert.deepEqual(loaded, ['@tailwindcss/oxide-linux-x64-gnu', 'lightningcss-linux-x64-gnu', 'sharp']);
+    assert.match(script, /npm run build -- --webpack/);
+    assert.doesNotMatch(script, /NEXT_DISABLE_SWC_WASM|NEXT_TEST_WASM/);
+});
+
 function fixture() {
     fs.mkdirSync('tmp', { recursive: true });
     const root = fs.mkdtempSync(path.resolve('tmp/namecheap-package-'));
