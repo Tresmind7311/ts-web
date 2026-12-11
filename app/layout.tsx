@@ -1,4 +1,4 @@
-import { Inter, Plus_Jakarta_Sans, Nunito_Sans, JetBrains_Mono } from 'next/font/google';
+import localFont from 'next/font/local';
 import ThemeRegistry from '@/theme/ThemeRegistry';
 import Navbar from '@/components/layout/Navbar';
 import './globals.css';
@@ -7,33 +7,59 @@ import FooterVideoSection from '@/components/layout/FooterVideoSection';
 
 // ─── Fonts ────────────────────────────────────────────────────────
 // Inter — body copy and UI text
-const inter = Inter({
-  subsets: ['latin'],
+const inter = localFont({
+  src: './fonts/inter/Inter.ttf',
+  weight: '100 900',
+  style: 'normal',
+  adjustFontFallback: false,
+  fallback: ['Inter Fallback'],
   variable: '--font-inter',
   display: 'swap',
 });
 
 // Plus Jakarta Sans — display / headings
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ['latin'],
+const plusJakartaSans = localFont({
+  src: [
+    { path: './fonts/plusjakartasans/PlusJakartaSans.ttf', weight: '400' },
+    { path: './fonts/plusjakartasans/PlusJakartaSans.ttf', weight: '500' },
+    { path: './fonts/plusjakartasans/PlusJakartaSans.ttf', weight: '600' },
+    { path: './fonts/plusjakartasans/PlusJakartaSans.ttf', weight: '700' },
+    { path: './fonts/plusjakartasans/PlusJakartaSans.ttf', weight: '800' },
+  ],
+  style: 'normal',
   variable: '--font-plus-jakarta-sans',
-  weight: ['400', '500', '600', '700', '800'],
+  adjustFontFallback: false,
+  fallback: ['Plus Jakarta Sans Fallback'],
   display: 'swap',
 });
 
 // Nunito Sans — hero body copy
-const nunitoSans = Nunito_Sans({
-  subsets: ['latin'],
+const nunitoSans = localFont({
+  src: [
+    { path: './fonts/nunitosans/NunitoSans.ttf', weight: '400' },
+    { path: './fonts/nunitosans/NunitoSans.ttf', weight: '500' },
+    { path: './fonts/nunitosans/NunitoSans.ttf', weight: '600' },
+    { path: './fonts/nunitosans/NunitoSans.ttf', weight: '700' },
+    { path: './fonts/nunitosans/NunitoSans.ttf', weight: '800' },
+  ],
+  style: 'normal',
   variable: '--font-nunito-sans',
-  weight: ['400', '500', '600', '700', '800'],
+  adjustFontFallback: false,
+  fallback: ['Nunito Sans Fallback'],
   display: 'swap',
 });
 
 // JetBrains Mono — code and mono accents
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
+const jetbrainsMono = localFont({
+  src: [
+    { path: './fonts/jetbrainsmono/JetBrainsMono.ttf', weight: '400' },
+    { path: './fonts/jetbrainsmono/JetBrainsMono.ttf', weight: '500' },
+    { path: './fonts/jetbrainsmono/JetBrainsMono.ttf', weight: '600' },
+  ],
+  style: 'normal',
   variable: '--font-jetbrains',
-  weight: ['400', '500', '600'],
+  adjustFontFallback: false,
+  fallback: ['JetBrains Mono Fallback'],
   display: 'swap',
 });
 

@@ -3,7 +3,46 @@
    Source: design-system token files
    ═══════════════════════════════════════════════════════════════════ */
 
+/* Preserve next/font/google's fallback metrics during font-display: swap. */
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial');
+  ascent-override: 90.44%;
+  descent-override: 22.52%;
+  line-gap-override: 0%;
+  size-adjust: 107.12%;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans Fallback';
+  src: local('Arial');
+  ascent-override: 98.88%;
+  descent-override: 21.15%;
+  line-gap-override: 0%;
+  size-adjust: 104.98%;
+}
+
+@font-face {
+  font-family: 'Nunito Sans Fallback';
+  src: local('Arial');
+  ascent-override: 99.71%;
+  descent-override: 34.82%;
+  line-gap-override: 0%;
+  size-adjust: 101.39%;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono Fallback';
+  src: local('Arial');
+  ascent-override: 75.79%;
+  descent-override: 22.29%;
+  line-gap-override: 0%;
+  size-adjust: 134.59%;
+}
+
 :root {
+  /* Match the fixed optical-size defaults previously served by Google Fonts. */
+  font-optical-sizing: none;
   /* ── Fonts ──────────────────────────────────────────────────── */
   --font-display: var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', system-ui, sans-serif;
   --font-hero-body: var(--font-nunito-sans), 'Nunito Sans', system-ui, sans-serif;
@@ -116,6 +155,7 @@ body {
   color: var(--ink-900);
   font-family: var(--font-body);
   font: var(--font-body-base);
+  font-optical-sizing: none;
   overflow-x: hidden;
   min-height: 100dvh;
 }
@@ -157,6 +197,7 @@ body {
 /* Eyebrow label */
 .eyebrow {
   font: var(--font-eyebrow);
+  font-optical-sizing: none;
   text-transform: uppercase;
   letter-spacing: var(--tracking-eyebrow);
   color: var(--uv-600);
