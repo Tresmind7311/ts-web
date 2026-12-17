@@ -11,7 +11,7 @@ import { gsap } from '@/lib/gsap';
 import { tokens } from '@/theme/theme';
 import { PrimaryButton } from '../common/Button';
 import { submitFooterForm, type ContactFormState } from '@/app/contact/actions';
-import { PHONE_DISPLAY, PHONE_HREF } from '@/data/contact';
+import { PHONE_DISPLAY, PHONE_HREF, PHONE_LABEL } from '@/data/contact';
 
 const initialContactFormState: ContactFormState = { status: 'idle', message: '' };
 
@@ -559,7 +559,7 @@ export default function FooterVideoSection() {
                 <AnimSlot ref={element => { slotRefs.current[7] = element; }}>
                     <BottomRow>
                         <BottomLink href={`mailto:${EMAIL}`}>{EMAIL}</BottomLink>
-                        <BottomLink href={PHONE_HREF}>{PHONE_DISPLAY}</BottomLink>
+                        <BottomLink href={PHONE_HREF}>{PHONE_LABEL} {PHONE_DISPLAY}</BottomLink>
                         {SOCIAL_LINKS.map(({ label, href }) => href ? (
                             <BottomLink key={label} href={href}>{label}</BottomLink>
                         ) : null)}

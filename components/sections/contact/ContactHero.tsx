@@ -13,7 +13,7 @@ import Heading from '@/components/common/Heading';
 import { PrimaryButton, SecondaryButton } from '@/components/common/Button';
 import { tokens } from '@/theme/theme';
 import { submitContactForm, type ContactFormState } from '@/app/contact/actions';
-import { PHONE_DISPLAY, PHONE_HREF } from '@/data/contact';
+import { PHONE_DISPLAY, PHONE_HREF, PHONE_LABEL } from '@/data/contact';
 
 const initialContactFormState: ContactFormState = { status: 'idle', message: '' };
 const CONTACT_ITEMS = [
@@ -28,7 +28,7 @@ const CONTACT_ITEMS = [
         href: 'mailto:hello@tresmind.com',
     },
     {
-        label: 'Call us',
+        label: PHONE_LABEL,
         value: PHONE_DISPLAY,
         href: PHONE_HREF,
     },

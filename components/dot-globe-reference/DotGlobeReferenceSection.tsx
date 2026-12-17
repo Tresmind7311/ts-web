@@ -19,7 +19,7 @@ import DotGlobeReferenceCanvasRenderer, {
 } from "./DotGlobeReferenceCanvas";
 import styles from "./DotGlobeReference.module.css";
 import { PrimaryButton } from "../common/Button";
-import { PHONE_DISPLAY } from "@/data/contact";
+import { PHONE_DISPLAY, PHONE_LABEL } from "@/data/contact";
 
 // Scroll distances in viewport-height equivalents (not seconds).
 const CONTACT_FADE_IN_VH = 70;
@@ -498,7 +498,7 @@ export default function DotGlobeReferenceSection({
             />
 
             <div className={styles.srOnly}>
-                {phoneNumber ? <p>Phone: {phoneNumber}</p> : null}
+                {phoneNumber ? <p>{PHONE_LABEL} {phoneNumber}</p> : null}
                 <p>Email: {emailAddress}</p>
             </div>
 
@@ -561,7 +561,7 @@ export default function DotGlobeReferenceSection({
                     {[
                         { label: "Markets we serve", value: locationText, href: undefined, icon: "location" },
                         phoneNumber
-                            ? { label: "Call us", value: phoneNumber, href: `tel:${phoneNumber.replace(/[^+\d]/g, "")}`, icon: "phone" }
+                            ? { label: PHONE_LABEL, value: phoneNumber, href: `tel:${phoneNumber.replace(/[^+\d]/g, "")}`, icon: "phone" }
                             : { label: "Send an enquiry", value: "Use the contact form", href: "#contact", icon: "phone" },
                         { label: "Email us", value: emailAddress, href: `mailto:${emailAddress}`, icon: "email" },
                     ].map((item, index) => (
