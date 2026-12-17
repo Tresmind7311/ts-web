@@ -19,6 +19,7 @@ import DotGlobeReferenceCanvasRenderer, {
 } from "./DotGlobeReferenceCanvas";
 import styles from "./DotGlobeReference.module.css";
 import { PrimaryButton } from "../common/Button";
+import { PHONE_DISPLAY } from "@/data/contact";
 
 // Scroll distances in viewport-height equivalents (not seconds).
 const CONTACT_FADE_IN_VH = 70;
@@ -109,7 +110,7 @@ export interface DotGlobeReferenceSectionProps {
 }
 
 export default function DotGlobeReferenceSection({
-    phoneNumber = "",
+    phoneNumber = PHONE_DISPLAY,
     emailAddress = "hello@tresmind.com",
     locationText = "US · UK · Europe · Australia · UAE · Saudi Arabia",
     textColor,
