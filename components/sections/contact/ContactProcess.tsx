@@ -12,7 +12,7 @@ const Card = styled('div')(({ theme }) => ({
     }
 }));
 export default function ContactProcess() {
-    return <Card><h3>Book a 15-minute call</h3><p>Not sure where to start? Book a short call and we will talk through your idea, no commitment.</p><PrimaryButton component="a" href="#contact-form" sx={{
+    return <Card><h3>Tell us about your project</h3><p>Not sure where to start? Send us a message about your idea, no commitment.</p><PrimaryButton component="a" href="#contact-form" sx={{
             width: '100%', minHeight: 46, fontSize: 14
-        }}>Book a free call</PrimaryButton></Card>;
+        }}>Send an enquiry</PrimaryButton></Card>;
 }
